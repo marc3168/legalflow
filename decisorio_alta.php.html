@@ -1,0 +1,1573 @@
+﻿<html>
+<head>
+<!----------------------------------------------------------------->
+<!-- Declaracion de la pagina de estilos utilizada -->
+<link href="css/decisorios-1.css" media="screen" rel="stylesheet" type="text/css" />
+<script src="js/jquery-3.4.1.js"></script>
+<script>
+
+<!----------------------------------------------------------------->
+function Principal () 
+{
+	document.form1.action="menu_principal.php";
+	document.form1.submit();
+	return true;
+}
+
+///////////////////////////////////////////////
+//Rutina para saltar entre campors pulsando ENTER
+//nombre del primer campo en la secuencia
+siguienteCampo = "txtfechar_digital";
+//nombre del formlario
+nombreForm = "form1";
+
+document.onkeydown=function(){
+if(window.event && window.event.keyCode == 116){
+window.event.keyCode = 505;
+}
+
+if(window.event && window.event.keyCode == 505){
+return false;
+}
+
+if(window.event && window.event.keyCode == 13){
+//se asigna el foco al siguiente campo			
+		eval('document.' + nombreForm + '.' + siguienteCampo + '.focus()')
+		if (siguienteCampo=="guardar")
+		{
+			return true
+		}
+		else
+		{
+			return false
+		}	
+}
+if (window.event && (window.event.keyCode == 8)) 
+{ 
+valor = document.activeElement.value; 
+if (valor==undefined) { return false; }} //Evita Back en página
+}
+
+
+
+function Enviar () 
+{
+	document.form1.target='';
+	document.form1.action="decisorio_alta.php";
+	return true
+}
+
+function Involucrado () 
+{
+	window.open('decisorio_involucrados.php?txtiddec='+document.form1.txtiddec.value+'&p_empleado='+document.form1.p_empleado.value +'','Involucrados','top=10,left=10,width=750,height=450,scrollbars=YES')
+	return true
+}
+
+function Intervencion () 
+{
+
+	window.open('','Ventanita','width=1000, height=650, top=0, left=0, scrollbars=yes,');
+	document.form1.target='Ventanita';
+	document.form1.action='intervencion_alta.php?editar=Editar';
+	document.form1.submit ();
+	return true;
+}
+
+function Partes () 
+{
+	window.open('decisorio_agregar_partes.php?txtiddec='+document.form1.txtiddec.value+'&p_nomjur='+document.form1.p_nomjur.value+'&p_empleado='+document.form1.p_empleado.value +'','Partes','top=10,left=10,width=750,height=450,scrollbars=YES');
+	return true;
+}
+
+
+//	FUNCIONES DE VALIDACION	//
+function VerifyOne () 
+{
+	var tam_archivo = document.form1.elements['tam_archivo'].value;
+	var siezekiloByte = tam_archivo*1024*1024;
+		
+	//Si se cargo un archivo
+	if ($('#archivo')[0].files[0])
+	{
+		var fileSize = $('#archivo')[0].files[0].size;
+
+		if($('#archivo')[0].files[0].type != "application/pdf")
+		{
+			alert("El archivo digital seleccionado no tiene la extensión correcta, debe ser PDF");
+			return false;
+		}
+				
+		if (siezekiloByte <  fileSize ) {
+			alert("El archivo digital seleccionado es muy grande, recuerde que el máximo permitido es "+tam_archivo+"M");
+			return false;
+		}
+	}
+	
+	x=confirm("¿Esta seguro de la operación a realizar?");
+	return x;
+
+}
+
+function confirmarAnexo () 
+{
+	x=confirm("Esta por eliminar un archivo asociado, ¿Esta seguro de la operación a realizar?");
+	return x;
+}
+
+function control_comunicado_con_antecedentes()
+{
+	if(document.form1.elements['anteced_digital'].checked==true)
+	{
+	document.form1.elements['anteced'].value='SI';
+	document.form1.elements['anteced'].checked=true;
+	}
+	if(document.form1.elements['anteced_digital'].checked==false)
+	{
+		document.form1.elements['anteced'].value='SI';
+		document.form1.elements['anteced'].checked=true;
+	}
+	
+}
+
+
+function control_antecendente_digital()
+{
+	if(document.form1.elements['anteced'].checked==false)
+	{
+		document.form1.elements['anteced_digital'].value='NO';
+		document.form1.elements['anteced_digital'].checked=false;
+	}
+	
+}
+
+
+</script>
+
+<script language='javascript' src="js/popcalendar.js"></script> 
+</head>
+<SCRIPT LANGUAGE="JavaScript">
+
+// ---------------------------------------------------------------------- //
+//           FormCheq.js (c) ChaTo@usa.net, simplificacion/traduccion     //
+//              para Tejedores del Web http://www.dic.uchile.cl/~manual/  //
+//              FormChek.js (c) Eric Krock (c) 1997 Netscape              //
+// ---------------------------------------------------------------------- //
+// Rutinas para verificacion de formularios, basado en FormChek.js
+// 18 Feb 97 creado por Eric Krock (c) 1997
+//   Netscape Communications Corporation
+// 18 Aug 98 modificado por Carlos Castillo (c) 1998 ChaTo
+//   Los principales cambios son: esta version es simplificada, para
+//   propositos de ensennanza y validacion basica de formularios, y esta
+//   adaptada para recibir caracteres del alfabeto espannol (acentos, etc.)
+// 
+// ---------------------------------------------------------------------- //
+//                             RESUMEN                                    //
+// ---------------------------------------------------------------------- //
+// 
+// El objetivo de las siguientes FUNCIONES en JavaScript es
+// validar los ingresos del usuario en un formulario antes
+// de que estos datos vayan al servidor.
+//
+// Varias de ellas toman un parametro opcional E.O.K (eok) (emptyOK
+// - true si se acepta que el valor este vacio, false si no
+// se acepta). El valor por omision es el que indique la
+// variable global defaultEmptyOK definida mas abajo.
+//
+// ---------------------------------------------------------------------- //
+//                      SINTAXIS DE LAS FUNCIONES                         //
+// ---------------------------------------------------------------------- //
+//
+// FUNCION PARA CHEQUEAR UN CAMPO DE INGRESO:
+//
+// checkField (theField, theFunction, [, s] [,eok])
+//        verifica que el campo de ingreso theField cumpla con la
+//        condicion indicada en la funcion theFunction (que puede ser
+//        una de las descritas en "FUNCIONES DE VALIDACION" o cualquier
+//        otra provista por el usuario). En caso contrario despliega el
+//        string "s" (opcional, hay mensajes por default para las
+//        FUNCIONES de validacion provistas aqui).
+//
+// FUNCIONES DE VALIDACION:
+//
+// isInteger (s [,eok])                s representa un entero
+// isNumber (s [,eok])                 s es entero o tiene punto decimal
+// isAlphabetic (s [,eok])             s tiene solo letras
+// isAlphanumeric (s [,eok])           s tiene solo letras y/o numeros
+// isPhoneNumber (s [,eok])            s tiene solo numeros, (,),-
+// isEmail (s [,eok])                  s es una direccion de e-mail
+//
+// FUNCIONES INTERNAS:
+//
+// isWhitespace (s)                    s es vacio o solo son espacios
+// isLetter (c)                        c es una letra
+// isDigit (c)                         c es un digito
+// isLetterOrDigit (c)                 c es letra o digito
+//
+// FUNCIONES PARA REFORMATEAR DATOS:
+//
+// stripCharsInBag (s, bag)            quita de s los caracteres en bag
+// stripCharsNotInBag (s, bag)         quita de s los caracteres NO en bag
+// stripWhitespace (s)                 quita el espacio dentro de s
+// stripInitialWhitespace (s)          quita el espacio al principio de s
+//
+// FUNCIONES PARA PREGUNTARLE AL USUARIO:
+//
+// statBar (s)                         pone s en la barra de estado
+// warnEmpty (theField, s)             indica que theField esta vacio
+// warnInvalid (theField, s)           indica que theField es invalido
+//
+// ---------------------------------------------------------------------- //
+//                                VARIABLES                               //
+// ---------------------------------------------------------------------- //
+
+// Esta variable indica si est� bien dejar las casillas
+// en blanco como regla general
+var defaultEmptyOK = false
+
+// listas de caracteres
+var digits = "0123456789";
+var lowercaseLetters = "abcdefghijklmnopqrstuvwxyz�������"
+var uppercaseLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ������"
+var whitespace = " \t\n\r";
+
+// caracteres admitidos en nos de telefono
+var phoneChars = "()-+ ";
+
+// ---------------------------------------------------------------------- //
+//                     TEXTOS PARA LOS MENSAJES                           //
+// ---------------------------------------------------------------------- //
+
+// m abrevia "missing" (faltante)
+var mMessage = "Error: no puede dejar este espacio vacio"
+
+// p abrevia "prompt"
+var pPrompt = "Error: ";
+var pAlphanumeric = "ingrese un texto que contenga solo letras y/o numeros";
+var pAlphabetic   = "ingrese un texto que contenga solo letras";
+var pInteger = "ingrese un numero entero";
+var pNumber = "ingrese un numero";
+var pPhoneNumber = "ingrese un n�mero de tel�fono";
+var pEmail = "ingrese una direcci�n de correo electr�nico v�lida";
+var pName = "ingrese un texto que contenga solo letras, numeros o espacios";
+
+// ---------------------------------------------------------------------- //
+//                FUNCIONES PARA MANEJO DE ARREGLOS                       //
+// ---------------------------------------------------------------------- //
+
+// JavaScript 1.0 (Netscape 2.0) no tenia un constructor para arreglos,
+// asi que ellos tenian que ser hechos a mano. Desde JavaScript 1.1 
+// (Netscape 3.0) en adelante, las FUNCIONES de manejo de arreglos no
+// son necesarias.
+
+function makeArray(n) {
+//*** BUG: If I put this line in, I get two error messages:
+//(1) Window.length can't be set by assignment
+//(2) daysInMonth has no property indexed by 4
+//If I leave it out, the code works fine.
+//   this.length = n;
+   for (var i = 1; i <= n; i++) {
+      this[i] = 0
+   } 
+   return this
+}
+
+// ---------------------------------------------------------------------- //
+//                  CODIGO PARA FUNCIONES BASICAS                         //
+// ---------------------------------------------------------------------- //
+
+
+// s es vacio
+function isEmpty(s)
+{   return ((s == null) || (s.length == 0))
+}
+
+// s es vacio o solo caracteres de espacio
+function isWhitespace (s)
+{   var i;
+    if (isEmpty(s)) return true;
+    for (i = 0; i < s.length; i++)
+    {   
+        var c = s.charAt(i);
+        // si el caracter en que estoy no aparece en whitespace,
+        // entonces retornar falso
+        if (whitespace.indexOf(c) == -1) return false;
+    }
+    return true;
+}
+
+// Quita todos los caracteres que que estan en "bag" del string "s" s.
+function stripCharsInBag (s, bag)
+{   var i;
+    var returnString = "";
+
+    // Buscar por el string, si el caracter no esta en "bag", 
+    // agregarlo a returnString
+    
+    for (i = 0; i < s.length; i++)
+    {   var c = s.charAt(i);
+        if (bag.indexOf(c) == -1) returnString += c;
+    }
+
+    return returnString;
+}
+
+// Lo contrario, quitar todos los caracteres que no estan en "bag" de "s"
+function stripCharsNotInBag (s, bag)
+{   var i;
+    var returnString = "";
+    for (i = 0; i < s.length; i++)
+    {   
+        var c = s.charAt(i);
+        if (bag.indexOf(c) != -1) returnString += c;
+    }
+
+    return returnString;
+}
+
+// Quitar todos los espacios en blanco de un string
+function stripWhitespace (s)
+{   return stripCharsInBag (s, whitespace)
+}
+
+// La rutina siguiente es para cubrir un bug en Netscape
+// 2.0.2 - seria mejor usar indexOf, pero si se hace
+// asi stripInitialWhitespace() no funcionaria
+
+function charInString (c, s)
+{   for (i = 0; i < s.length; i++)
+    {   if (s.charAt(i) == c) return true;
+    }
+    return false
+}
+
+// Quita todos los espacios que antecedan al string
+function stripInitialWhitespace (s)
+{   var i = 0;
+    while ((i < s.length) && charInString (s.charAt(i), whitespace))
+       i++;
+    return s.substring (i, s.length);
+}
+
+// c es una letra del alfabeto espanol
+function isLetter (c)
+{
+    return( ( uppercaseLetters.indexOf( c ) != -1 ) ||
+            ( lowercaseLetters.indexOf( c ) != -1 ) )
+}
+
+// c es un digito
+function isDigit (c)
+{   return ((c >= "0") && (c <= "9"))
+}
+
+// c es letra o digito
+function isLetterOrDigit (c)
+{   return (isLetter(c) || isDigit(c))
+}
+
+// ---------------------------------------------------------------------- //
+//                          NUMEROS                                       //
+// ---------------------------------------------------------------------- //
+
+// s es un numero entero (con o sin signo)
+function isInteger (s)
+{   var i;
+    if (isEmpty(s)) 
+       if (isInteger.arguments.length == 1) return defaultEmptyOK;
+       else return (isInteger.arguments[1] == true);
+    
+    for (i = 0; i < s.length; i++)
+    {   
+        var c = s.charAt(i);
+        if( i != 0 ) {
+            if (!isDigit(c)) return false;
+        } else { 
+            if (!isDigit(c) && (c != "-") || (c == "+")) return false;
+        }
+    }
+    return true;
+}
+
+// s es un numero (entero o flotante, con o sin signo)
+function isNumber (s)
+{   var i;
+    var dotAppeared;
+    dotAppeared = false;
+    if (isEmpty(s)) 
+       if (isNumber.arguments.length == 1) return defaultEmptyOK;
+       else return (isNumber.arguments[1] == true);
+    
+    for (i = 0; i < s.length; i++)
+    {   
+        var c = s.charAt(i);
+        if( i != 0 ) {
+            if ( c == "." ) {
+                if( !dotAppeared )
+                    dotAppeared = true;
+                else
+                    return false;
+            } else     
+                if (!isDigit(c)) return false;
+        } else { 
+            if ( c == "." ) {
+                if( !dotAppeared )
+                    dotAppeared = true;
+                else
+                    return false;
+            } else     
+                if (!isDigit(c) && (c != "-") || (c == "+")) return false;
+        }
+    }
+    return true;
+}
+
+// ---------------------------------------------------------------------- //
+//                        STRINGS SIMPLES                                 //
+// ---------------------------------------------------------------------- //
+
+// s tiene solo letras
+function isAlphabetic (s)
+{   var i;
+
+    if (isEmpty(s)) 
+       if (isAlphabetic.arguments.length == 1) return defaultEmptyOK;
+       else return (isAlphabetic.arguments[1] == true);
+    for (i = 0; i < s.length; i++)
+    {   
+        // Check that current character is letter.
+        var c = s.charAt(i);
+
+        if (!isLetter(c))
+        return false;
+    }
+    return true;
+}
+
+
+// s tiene solo letras y numeros
+function isAlphanumeric (s)
+{   var i;
+
+    if (isEmpty(s)) 
+       if (isAlphanumeric.arguments.length == 1) return defaultEmptyOK;
+       else return (isAlphanumeric.arguments[1] == true);
+
+    for (i = 0; i < s.length; i++)
+    {   
+        var c = s.charAt(i);
+        if (! (isLetter(c) || isDigit(c) ) )
+        return false;
+    }
+
+    return true;
+}
+
+// s tiene solo letras, numeros o espacios en blanco
+function isName (s)
+{
+    if (isEmpty(s)) 
+       if (isName.arguments.length == 1) return defaultEmptyOK;
+       else return (isAlphanumeric.arguments[1] == true);
+    
+    return( isAlphanumeric( stripCharsInBag( s, whitespace ) ) );
+}
+
+// ---------------------------------------------------------------------- //
+//                           FONO o EMAIL                                 //
+// ---------------------------------------------------------------------- //
+
+// s es numero de telefono valido
+function isPhoneNumber (s)
+{   var modString;
+    if (isEmpty(s)) 
+       if (isPhoneNumber.arguments.length == 1) return defaultEmptyOK;
+       else return (isPhoneNumber.arguments[1] == true);
+    modString = stripCharsInBag( s, phoneChars );
+    return (isInteger(modString))
+}
+
+// s es una direccion de correo valida
+function isEmail (s)
+{
+    if (isEmpty(s)) 
+       if (isEmail.arguments.length == 1) return defaultEmptyOK;
+       else return (isEmail.arguments[1] == true);
+    if (isWhitespace(s)) return false;
+    var i = 1;
+    var sLength = s.length;
+    while ((i < sLength) && (s.charAt(i) != "@"))
+    { i++
+    }
+
+    if ((i >= sLength) || (s.charAt(i) != "@")) return false;
+    else i += 2;
+
+    while ((i < sLength) && (s.charAt(i) != "."))
+    { i++
+    }
+
+    if ((i >= sLength - 1) || (s.charAt(i) != ".")) return false;
+    else return true;
+}
+
+// ---------------------------------------------------------------------- //
+//                  FUNCIONES PARA RECLAMARLE AL USUARIO                  //
+// ---------------------------------------------------------------------- //
+
+// pone el string s en la barra de estado
+function statBar (s)
+{   window.status = s
+}
+
+// notificar que el campo theField esta vacio
+function warnEmpty (theField)
+{   theField.focus()
+    alert(mMessage)
+    statBar(mMessage)
+    return false
+}
+
+// notificar que el campo theField es invalido
+function warnInvalid (theField, s)
+{   theField.focus()
+    theField.select()
+    alert(s)
+    statBar(pPrompt + s)
+    return false
+}
+
+// el corazon de todo: checkField
+function checkField (theField, theFunction, emptyOK, s)
+{   
+    var msg;
+    if (checkField.arguments.length < 3) emptyOK = defaultEmptyOK;
+    if (checkField.arguments.length == 4) {
+        msg = s;
+    } else {
+        if( theFunction == isAlphabetic ) msg = pAlphabetic;
+        if( theFunction == isAlphanumeric ) msg = pAlphanumeric;
+        if( theFunction == isInteger ) msg = pInteger;
+        if( theFunction == isNumber ) msg = pNumber;
+        if( theFunction == isEmail ) msg = pEmail;
+        if( theFunction == isPhoneNumber ) msg = pPhoneNumber;
+        if( theFunction == isName ) msg = pName;
+    }
+    
+    if ((emptyOK == true) && (isEmpty(theField.value))) return true;
+
+    if ((emptyOK == false) && (isEmpty(theField.value))) 
+        return warnEmpty(theField);
+
+    if (theFunction(theField.value) == true) 
+        return true;
+    else
+        return warnInvalid(theField,msg);
+
+}
+
+// ---------------------------------------------------------------------- //
+//                  FUNCIONES PARA VALIDAR F E C H A S                    //
+// ---------------------------------------------------------------------- //
+
+function IsNumero(valor) 
+{ 
+var log=valor.length; var sw="S"; 
+for (x=0; x<log; x++) 
+{ v1=valor.substr(x,1); 
+v2 = parseInt(v1); 
+//Compruebo si es un valor num�rico 
+if (isNaN(v2)) { sw= "N";} 
+} 
+if (sw=="S") {return true;} else {return false; } 
+} 
+
+var primerslap=false; 
+var segundoslap=false; 
+function formateafecha(fecha) 
+{ 
+var long = fecha.length; 
+var dia; 
+var mes; 
+var ano; 
+
+if ((long>=2) && (primerslap==false)) { dia=fecha.substr(0,2); 
+if ((IsNumero(dia)==true) && (dia<=31) && (dia!="00")) { fecha=fecha.substr(0,2)+"/"+fecha.substr(3,7); primerslap=true; } 
+else { fecha=""; primerslap=false;} 
+} 
+else 
+{ dia=fecha.substr(0,1); 
+if (IsNumero(dia)==false) 
+{fecha="";} 
+if ((long<=2) && (primerslap=true)) {fecha=fecha.substr(0,1); primerslap=false; } 
+} 
+if ((long>=5) && (segundoslap==false)) 
+{ mes=fecha.substr(3,2); 
+if ((IsNumero(mes)==true) &&(mes<=12) && (mes!="00")) { fecha=fecha.substr(0,5)+"/"+fecha.substr(6,4); segundoslap=true; } 
+else { fecha=fecha.substr(0,3);; segundoslap=false;} 
+} 
+else { if ((long<=5) && (segundoslap=true)) { fecha=fecha.substr(0,4); segundoslap=false; } } 
+if (long>=7) 
+{ ano=fecha.substr(6,4); 
+if (IsNumero(ano)==false) { fecha=fecha.substr(0,6); } 
+else { if (long==10){ if ((ano==0) || (ano<1900) || (ano>2100)) { fecha=fecha.substr(0,6); } } } 
+} 
+
+if (long>=10) 
+{ 
+fecha=fecha.substr(0,10); 
+dia=fecha.substr(0,2); 
+mes=fecha.substr(3,2); 
+ano=fecha.substr(6,4); 
+// A�o no viciesto y es febrero y el dia es mayor a 28 
+if ( (ano%4 != 0) && (mes ==02) && (dia > 28) ) { fecha=fecha.substr(0,2)+"/"; } 
+} 
+return (fecha); 
+} 
+
+//* Valida formato dd-mm-aaaa y que sea fecha valida de calendario
+
+function isFormat(dateVal){
+      re=/^\d{1,2}\/\d{1,2}\/\d{4}$/
+      if(re.test(dateVal)){
+		alert('dateval '+dateVal)	
+		isValid(dateVal)
+	  	return true;
+	  }	 
+      else { 
+	  	alert('Formato de Fecha Incorrecto'); 
+		return false;
+	  }
+}
+</SCRIPT>
+
+<!-- <SCRIPT LANGUAGE="VBScript">
+function isValid(dateStr)
+        msgbox isDate(dateStr)
+		
+/*
+    x=isDate(dateStr)
+	if x=false then
+		msgbox "Fecha Calendario Incorrecta"
+	end if
+*/	
+end function
+</SCRIPT>
+ -->
+ 
+<BODY BGCOLOR="#FFEEDD">
+<div align="center">
+<FORM NAME="form1" METHOD="post" action="decisorio_alta.php" enctype="multipart/form-data" accept-charset="UTF-8">
+
+<table align="center" width="90%" border="0" cellspacing="2" cellpadding="1" bgcolor="#EFF7FF">
+	<tr BGCOLOR="#8FCBCA">
+		<td colspan="3"><hr color="#EFF7FF" ></td>
+	</tr>	
+	
+	<tr><td colspan="3" align="center"><strong>ALTA DE DECISORIOS</strong></td></tr>
+
+	<tr>
+		<input type="hidden" name="p_jurisdiccion" size="3" value="24"> 
+		<input type="hidden" name="p_oficina" size="3" value="24"> 
+		<input type="hidden" name="p_empleado" size="20" value="184">			
+					</td>
+	</tr>
+
+	<tr>
+		<td colspan="3"><hr color="#8FCBCA" ></td>
+	</tr>	
+
+	<tr><td colspan="3" align="center"><b>DATOS DEL DECISORIO DIGITAL</b></td></tr>
+	
+	<tr>
+		<td>&nbsp;</td>
+		<td width="30%" align="right">Seleccionar archivo:</td>
+		<td>
+			
+		
+			<input type="file" class="input-file" name="archivo" id="archivo" size="1" accept="application/pdf">
+			<span>&nbsp;(el tamaño máximo permitido es <b>100M</b>)</span>
+			
+						
+			<input type="hidden" name="tam_archivo" id="tam_archivo" value="100">
+		</td>  
+		
+	</tr>
+	
+	
+	
+		
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Recepción del correo electrónico:</td>
+		<td>
+			<input placeholder="dd/mm/aaaa" TYPE="text" name="txtfechar_digital" size="15" maxlength="10" value="" onKeyUp = "this.value=formateafecha(this.value);" onFocus="siguienteCampo ='cmbsector';">
+	   	 <a id="enlace"  href="#" onClick="popUpCalendar(this, form1.txtfechar_digital, 'dd/mm/yyyy');return false" TITLE='Elegir fecha'>
+				<IMG style="vertical-align:middle" height=20 width="20" src="imagenes/show-calendar.gif" border=0></a>	</td>
+	</tr>
+		
+		
+	<tr>
+	<td colspan="2">&nbsp;</td>
+	<td>
+			<input class="boton"  type="button" name="partes" id="partes" value="Añadir más archivos"  disabled			onClick="Partes ();"
+		   	onMouseOver="this.style.backgroundColor='#FFCC99'" 
+			onMouseOut="this.style.backgroundColor='#8FCBCA'"
+			style="width: auto; height: 23px;">
+	</td>
+	</tr>
+	
+	
+	<tr>
+		<td colspan="3"><hr color="#8FCBCA" ></td>
+	</tr>	
+	
+	<TR><td colspan="3" align="center"><b>DATOS DEL DECISORIO GENERAL</b></td></TR>
+	
+	
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Jurisdicción:</td>
+		<td>
+			<input TYPE="hidden" name="txtiddec" readonly size="10" value="">
+			<input TYPE="hidden" name="txtidint" readonly size="10" value="">
+			<input TYPE="TEXT" name="p_nomjur" readonly size="90" value="Empresa Provincial de la Energía (EPE)">				
+		</td>
+	</tr>
+	
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Sector:</td>
+		<td>
+			<select class="seleccion" name="cmbsector" width="500px" onFocus="siguienteCampo ='cmbcontador';">
+			<option value=402>Area Abastecimiento (EPE - Rosario)</option>
+<option value=269>Area Abastecimiento (EPE - SFE)</option>
+<option value=404>Area Contaduría (EPE - Rosario)</option>
+<option value=173>Area Contaduria (EPE Santa Fe)</option>
+<option value=829>Área de Relaciones Laborales</option>
+<option value=172>Area Finanzas (EPE Santa Fe)</option>
+<option value=783>Area Gestion Operativa de Recuersos Humanos</option>
+<option value=403>Area Logistica (EPE - Rosario)</option>
+<option value=167>Area Logistica (EPE - SFE)</option>
+<option value=830>Área Medio Ambiente, Seguridad y Salud Ocupacional</option>
+<option value=487>Area Obras (EPE - SFE)</option>
+<option value=164>Area Proyectos (Ex Ingenieria) (EPE Santa Fe)</option>
+<option value=271>Directorio</option>
+<option value=174>Ejecutivo  (EPE - SFE)</option>
+<option value=168>Gerencia Comercial (EPE Santa Fe)</option>
+<option value=175>Gerencia de Administración (EPE Santa Fe)</option>
+<option value=421>Gerencia de Asuntos Jurídicos (EPE Santa Fe)</option>
+<option value=169>Gerencia de Desarrollo (EPE Santa Fe)</option>
+<option value=330>Gerencia de Desarrollo Tecnológico  (EPE - SFE)</option>
+<option value=432>Gerencia de Explotación</option>
+<option value=329>Gerencia de Infraestructura (EPE - SFE)</option>
+<option value=170>Gerencia de Recursos Humanos (EPE Santa Fe)</option>
+<option value=771>Gerencia Ejecutiva de Desarrollo Organizacional</option>
+<option value=785>Gerencia Ejecutiva de Desarrollo Organizacional y Capital Humano</option>
+<option value=770>Gerencia Ejecutiva de Gestion Tecnica</option>
+<option value=171>Gerencia Gral. (EPE Santa Fe)</option>
+<option value=784>Gestion Operativa de Recursos Humanos y Relaciones Laborales</option>
+<option value=166>Interventor  (EPE - SFE)</option>
+<option value=273>Presidente del Directorio  (EPE - SFE)</option>
+<option value=165>Unidad Cooperativas y Electrificación Rural (EPE Santa Fe)</option>
+<option value=0> </option>
+</select><SCRIPT>document.form1.cmbsector.selectedIndex = 30;</SCRIPT><SCRIPT>document.form1.cmbsector.options[document.form1.cmbsector.selectedIndex].selected;</SCRIPT>		</td>
+	</tr>
+	
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Contador Fiscal:</td>
+		<td>
+			<select class="seleccion" name="cmbcontador" width="500px" onFocus="siguienteCampo ='cmbtipodec';">
+				<option value=2>Aguirre Sergio Fabian</option>
+<option value=360>Ajun Paula</option>
+<option value=298>Alconchel Manuel Ignacio</option>
+<option value=418>Alfano Romina Andrea</option>
+<option value=446>Arietti María Cecilia</option>
+<option value=607>Baccega Yanet Maribel</option>
+<option value=27>Becerra Pablo Daniel</option>
+<option value=32>Besaccia Juan Pablo</option>
+<option value=469>Bolcatto María Victoria</option>
+<option value=42>Brunet Jorge Luis</option>
+<option value=53>Carignano Mauricio Sebastián</option>
+<option value=387>Dallaglio Matias Hugo Alejandr</option>
+<option value=78>Defagot Martin Ignacio</option>
+<option value=389>Dellacqua Juan Pablo</option>
+<option value=325>Dipangrasio Diego Raúl</option>
+<option value=391>Donda María Laura</option>
+<option value=300>Fantini María Lucila</option>
+<option value=390>Fassero Laura Teresa</option>
+<option value=99>Feraudo Ariel Luis</option>
+<option value=394>Fernández Sandra Mariela</option>
+<option value=434>Fumo Roberto Carlos</option>
+<option value=533>Ghisolfi Bruno</option>
+<option value=118>Giani Marcelo Gustavo</option>
+<option value=121>Giudici Angel Luis</option>
+<option value=123>Godino María Gabriela</option>
+<option value=353>Illescas Valeria Susana</option>
+<option value=137>Ingaramo Gustavo Marcelo</option>
+<option value=323>Izquierdo Débora</option>
+<option value=383>Letieri Farias Mariela Mercedes</option>
+<option value=393>López María Agustina</option>
+<option value=152>Lotto Gómez Karina</option>
+<option value=154>Madoery Hector Marcelo</option>
+<option value=544>Mahieu Josefina</option>
+<option value=528>Mancinelli María Agustina</option>
+<option value=164>Micheletti Eduardo Javier</option>
+<option value=392>Milt Pablo Ariel</option>
+<option value=178>Moya María Alejandra</option>
+<option value=184>Noriega Marcelo Hector</option>
+<option value=397>Oitana Marcela Alicia</option>
+<option value=400>Ordiz Antonio Carlos G</option>
+<option value=196>Palud Pablo Fabián</option>
+<option value=201>Pedriel Mónica del Valle</option>
+<option value=368>Perren Fernando Germán</option>
+<option value=211>Quintana Claudia Patricia</option>
+<option value=395>Rabellino Mariano Sebastián</option>
+<option value=333>Ré Patricia Inés</option>
+<option value=499>Ricci Lizet Daiana</option>
+<option value=223>Ringa Maria Belen</option>
+<option value=334>Rogiano Betania</option>
+<option value=632>Rosatti Mercedes</option>
+<option value=241>Salzman Diego</option>
+<option value=637>San Martin Giuliani Gonzalo Sebastian</option>
+<option value=247>Santa Cruz Gustavo Enrique</option>
+<option value=386>Savant Rosana Gabriela</option>
+<option value=359>Scarafia María Mercedes</option>
+<option value=361>Soriano Angel Francisco</option>
+<option value=260>Tavernier Maria del Huerto</option>
+<option value=326>Thomas Ana Carla</option>
+<option value=265>Trejo Maria Laura</option>
+<option value=529>Vassallo Mauro Edgardo</option>
+<option value=521>Vicentini Juan Pablo</option>
+<option value=343>Walpen Dario Luis</option>
+<option value=279>Zuchiatti Riestra Nestor Luis</option>
+<option value=0>   </option>
+</select><SCRIPT>document.form1.cmbcontador.selectedIndex = 63;</SCRIPT><SCRIPT>document.form1.cmbcontador.options[document.form1.cmbcontador.selectedIndex].selected;</SCRIPT>			</select>
+		</td>  
+	</tr>
+	
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Tipo Decisorio:</td>
+		<td>
+				<select class="seleccion" name="cmbtipodec" width="500px" onFocus="siguienteCampo ='txtnumero';">
+					<option value=7>Acta</option>
+<option value=3>Actos</option>
+<option value=6>Decisiones</option>
+<option value=4>Decreto</option>
+<option value=2>Disposicion</option>
+<option value=5>Ordenes</option>
+<option value=1>Resolucion</option>
+<option value=0> </option>
+</select><SCRIPT>document.form1.cmbtipodec.selectedIndex = 7;</SCRIPT><SCRIPT>document.form1.cmbtipodec.options[document.form1.cmbtipodec.selectedIndex].selected;</SCRIPT>				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Número
+				<INPUT TYPE="TEXT" name="txtnumero" VALUE="" SIZE=15  maxlength=5 onFocus="siguienteCampo='txtgestion';">
+				&nbsp;&nbsp;&nbsp;Gestión:&nbsp;
+				<input TYPE="TEXT" name="txtgestion" size="2" maxlength="2" value="0" onFocus="siguienteCampo ='txtidentificador';">
+				&nbsp;&nbsp;&nbsp;Identificador:&nbsp;
+				<input TYPE="TEXT" name="txtidentificador" size="7" maxlength="5" value="" onFocus="siguienteCampo ='txtfechae';">
+		</td>
+	</tr>
+	
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Emisión:</td>
+		<td>
+				<input placeholder="dd/mm/aaaa"  TYPE="TEXT" name="txtfechae" size="15" maxlength="10" value="" onKeyUp = "this.value=formateafecha(this.value);" onFocus="siguienteCampo ='txtfechar';">
+	   	   		<a id="enlace"  href="#" onClick="popUpCalendar(this, form1.txtfechae, 'dd/mm/yyyy');return false" TITLE='Elegir fecha'>
+				<IMG style="vertical-align: middle;" align="middle" height=20 width="20" src="imagenes/show-calendar.gif" border=0></A>		
+				&nbsp;&nbsp;Recepción <b>DEFINITIVA</b>:
+				<input placeholder="dd/mm/aaaa" TYPE="TEXT" name="txtfechar" size="15" maxlength="10" value="" onKeyUp = "this.value=formateafecha(this.value);" onFocus="siguienteCampo ='txtconcepto';">
+	   	   		<a id="enlace"  href="#" onClick="popUpCalendar(this, form1.txtfechar, 'dd/mm/yyyy');return false" TITLE='Elegir fecha'>
+				<IMG style="vertical-align: middle;" align="middle" height=20 width="20" src="imagenes/show-calendar.gif" border=0></A>			
+				
+		</td>
+	</tr>
+	
+	
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Concepto: </td>
+		<td>
+			<TEXTAREA NAME="txtconcepto" ROWS=3 COLS=90 onFocus="siguienteCampo ='cmbmoneda';" ></TEXTAREA>
+		</td>
+	</tr>
+	
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Moneda:</td>
+		<td>
+			<select class="seleccion" name="cmbmoneda" width="500px" onFocus="siguienteCampo ='txtimporte';">
+				<option value="PESOS" selected>PESOS</option>
+			</select>
+			&nbsp;&nbsp;Importe:
+			<input type="text" name="txtimporte" value="0" size="15" maxlength="15" onFocus="siguienteCampo ='chkimputado';">
+			&nbsp;(1234.56)&nbsp;&nbsp;&nbsp;
+			<input type="checkbox" name="chkimputado" value="NO"  onFocus="siguienteCampo ='txtexptejur';">	Imput. Presep. Def
+		</td>
+	</tr>
+	
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Expte. Jurisdiccional:</td>
+		<td>
+			<input TYPE="TEXT" name="txtexptejur" size="18" maxlength="30" value="" onFocus="siguienteCampo ='txtexptetcp';">
+			Expte. T.C.P.:
+			<input TYPE="TEXT" name="txtexptetcp" size="18" maxlength="30" value="" onFocus="siguienteCampo ='txtexptearchivo';">
+			Expte. Archivo:
+			<input TYPE="TEXT" name="txtexptearchivo" size="18" maxlength="30" value="" onFocus="siguienteCampo ='txtresconj';">
+		</td> 
+	</tr>
+	
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Resolución Conjunta:</td>
+		<td>
+				<input TYPE="TEXT" name="txtresconj" size="85" maxlength="100" value="" onFocus="siguienteCampo ='cmbtema';">
+		</td>  
+	</tr>
+	
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Tema:</td>
+		<td>
+			<select class="seleccion" name="cmbtema" width="400px"  onFocus="siguienteCampo ='anteced';">
+				<option value=0></option>
+<option value=179>Abonar</option>
+<option value=91>Accidente de Trabajo</option>
+<option value=95>Acciones Judiciales</option>
+<option value=279>Acciones Legales (Fisc.Est.)</option>
+<option value=145>Acepta</option>
+<option value=171>Acordar por ancianidad</option>
+<option value=172>Acordar por invalidez</option>
+<option value=173>Acordar por Madre</option>
+<option value=174>Acordar por menores</option>
+<option value=393>Acta Acuerdo</option>
+<option value=423>Acta de Neutralización</option>
+<option value=13>Actualización Monetaria</option>
+<option value=267>Acuerdo</option>
+<option value=109>Ad Referendum</option>
+<option value=105>Adhesiones</option>
+<option value=394>Adicional de Obra</option>
+<option value=358>Adicional Especial</option>
+<option value=425>Adicional por Antigüedad</option>
+<option value=254>Adicional por Titulo</option>
+<option value=128>Adjudicaciones</option>
+<option value=376>Admite Reclamos</option>
+<option value=377>Admite Recursos</option>
+<option value=414>Admitir inscripción</option>
+<option value=443>Adopción</option>
+<option value=440>Adoptar medida</option>
+<option value=69>Adscripciones</option>
+<option value=259>Afectacion Bienes</option>
+<option value=395>Afectar a Servidumbre</option>
+<option value=216>Afectar Personal</option>
+<option value=204>Agencias de Vigilancias</option>
+<option value=35>Alquileres</option>
+<option value=263>Amparos</option>
+<option value=280>Amplia Decreto</option>
+<option value=339>Amplía, Modifica Decisorio</option>
+<option value=391>Ampliación de plazos </option>
+<option value=138>Ampliacion Plazo Obra</option>
+<option value=225>Ampliar cálculo de recursos</option>
+<option value=220>Ampliar Funciones</option>
+<option value=4>Anticipo de Fondos</option>
+<option value=432>Anula</option>
+<option value=127>Ap. Pliegos</option>
+<option value=118>Aplicación Multa</option>
+<option value=411>Aportes No Reintegrables</option>
+<option value=281>Apoyo Economico</option>
+<option value=444>Aprobar Pliego</option>
+<option value=102>Aprueba</option>
+<option value=431>Aprueba Actualización</option>
+<option value=422>Aprueba circular</option>
+<option value=430>Aprueba Documentación Técnica</option>
+<option value=428>Aprueba Obra</option>
+<option value=416>Aprueba Padrones</option>
+<option value=426>Aprueba planillas - INDEC</option>
+<option value=265>Arbitraje</option>
+<option value=282>Archivo (Reglamentacion)</option>
+<option value=194>Archivo de actuaciones</option>
+<option value=237>Art. 108</option>
+<option value=201>Ascenso</option>
+<option value=441>Asignación de Fondos</option>
+<option value=362>Asignación de funciones</option>
+<option value=136>Asignar</option>
+<option value=135>Asignar definitivamente en Compra-Venta</option>
+<option value=370>Asignar en Compra-Venta</option>
+<option value=283>Asueto - Receso</option>
+<option value=420>Asumir competencia</option>
+<option value=433>Audiencia</option>
+<option value=43>Auditorias</option>
+<option value=142>Auspicia</option>
+<option value=29>Automotores</option>
+<option value=88>Autoridades</option>
+<option value=229>Autoridades de SAMCOS</option>
+<option value=103>Autoriza</option>
+<option value=285>Autoriza Ausentarse</option>
+<option value=286>Autoriza Compra</option>
+<option value=287>Autoriza Pago</option>
+<option value=288>Autoriza Viaje</option>
+<option value=188>Autorización Rifas</option>
+<option value=206>Autos</option>
+<option value=289>Autos Oficiales (movilidad)</option>
+<option value=290>Autoseguro</option>
+<option value=189>Baja</option>
+<option value=215>Baja Establecimiento de Salud</option>
+<option value=396>Balance Conforme a Obra</option>
+<option value=16>Balances</option>
+<option value=115>Banco Nacion</option>
+<option value=116>Banco Santa Fe SAPEM</option>
+<option value=10>Becas</option>
+<option value=65>Becas Pasantias</option>
+<option value=211>Beneficio de excepción</option>
+<option value=261>Beneficio de excepcion por amparo</option>
+<option value=260>Beneficio de excepcion por reintegro</option>
+<option value=262>Beneficio de excepcion por transplante</option>
+<option value=15>Bonificaciones</option>
+<option value=390>Bonos Previsionales</option>
+<option value=291>Calendario Impositivo</option>
+<option value=429>Califica como empresa</option>
+<option value=133>Cancelación Deudas</option>
+<option value=359>Carga Horaria</option>
+<option value=71>Cargos</option>
+<option value=63>Categorias</option>
+<option value=448>Categorizar</option>
+<option value=256>Caza de Animales</option>
+<option value=292>Cesante para jubilarse</option>
+<option value=294>Cesante por incapacidad fisica</option>
+<option value=293>Cesante por incompatibilidad</option>
+<option value=295>Cesante por medida disciplinaria</option>
+<option value=73>Cesantias</option>
+<option value=434>Cierre de Expediente</option>
+<option value=436>Cierre Definitivo</option>
+<option value=296>Clasificadores</option>
+<option value=233>Clausura Estab. de Salud</option>
+<option value=208>Cobro judicial</option>
+<option value=83>Comisión</option>
+<option value=52>Comision de Cuentas</option>
+<option value=397>Comisión de Estudios</option>
+<option value=438>Comisión de Servicios</option>
+<option value=398>Comisión Recepción Obra</option>
+<option value=297>Comité de cuencas</option>
+<option value=36>Comodatos</option>
+<option value=222>Compensación mensual sustituviva</option>
+<option value=379>Compensación salarial</option>
+<option value=298>Complementaria de Presupuesto</option>
+<option value=25>Compras</option>
+<option value=236>Compulsa de Precios</option>
+<option value=147>Computa</option>
+<option value=168>Computo Diferenciado</option>
+<option value=113>Comunas</option>
+<option value=154>Concede</option>
+<option value=121>Concesión Extracción Arena</option>
+<option value=266>Concilicacion</option>
+<option value=44>Conclusion Auditoria</option>
+<option value=51>Conclusion Juicio Responsabilidad</option>
+<option value=54>Conclusión Sumario</option>
+<option value=26>Concurso de precios</option>
+<option value=181>Concurso Preventivo</option>
+<option value=62>Concursos</option>
+<option value=299>Confirma personal</option>
+<option value=251>Confirmacion</option>
+<option value=106>Conmuta penas</option>
+<option value=365>Considerar enfermedad laboral</option>
+<option value=399>Contratación Directa</option>
+<option value=27>Contrataciones</option>
+<option value=203>Contrato de Locación</option>
+<option value=79>Contratos de Trabajo</option>
+<option value=241>Convalidar</option>
+<option value=450>Convenio marco</option>
+<option value=38>Convenios</option>
+<option value=5>Coparticipación</option>
+<option value=264>Costas Judiciales</option>
+<option value=239>Cotizacion de Precios</option>
+<option value=301>Crea y finaliza comisión, comité</option>
+<option value=300>Creación de cuenta</option>
+<option value=302>Creación de organismo</option>
+<option value=195>Crear (Comisión, Consejo, etc)</option>
+<option value=382>Crear Programa de Salud</option>
+<option value=9>Creditos</option>
+<option value=182>Créditos Rotativos</option>
+<option value=435>Cuentas Corrientes</option>
+<option value=18>Cuentas de Inversion</option>
+<option value=400>Cuotas Societarias</option>
+<option value=381>Dar de Baja</option>
+<option value=155>Declara</option>
+<option value=97>Declara de Interés</option>
+<option value=238>Declara desierta</option>
+<option value=87>Declaración Jurada Patrimonial</option>
+<option value=317>Decreto - Acuerdo 2695/83</option>
+<option value=304>Decretos varios</option>
+<option value=94>Deja sin efecto</option>
+<option value=384>Delegar</option>
+<option value=176>Denegar</option>
+<option value=234>Denominación</option>
+<option value=305>Depósito Judicial</option>
+<option value=196>Depósitos</option>
+<option value=306>Deroga leyes</option>
+<option value=231>Derogar</option>
+<option value=129>Desadjudicaciones</option>
+<option value=380>Desafectar</option>
+<option value=146>Desestima</option>
+<option value=312>Designa personal político, asesores</option>
+<option value=311>Designa personal temporario(Contrato, Reemplazo, B</option>
+<option value=313>Designa planta permanente</option>
+<option value=314>Designa por ascenso</option>
+<option value=310>Designa por cambio de escalafón</option>
+<option value=307>Designa por promoción automática</option>
+<option value=308>Designa por reintegro, reincorporación</option>
+<option value=309>Designa por reubicación funcional</option>
+<option value=315>Designa por traslado</option>
+<option value=316>Designa representantes</option>
+<option value=361>Designac. Personal Transit. - art. 9º Ley Nº 8525</option>
+<option value=357>Designacion Personal Suplente - Interino</option>
+<option value=356>Designacion Personal Suplente - Reemplazante</option>
+<option value=74>Designaciones</option>
+<option value=202>Destitución</option>
+<option value=8>Deudas</option>
+<option value=454>DIFERENCIA SALARIAL</option>
+<option value=446>Discapacidad</option>
+<option value=151>Dispone</option>
+<option value=235>Distribucion de Fondos</option>
+<option value=111>Docentes</option>
+<option value=37>Donaciones</option>
+<option value=318>Elecciones</option>
+<option value=7>Embargos</option>
+<option value=12>Emergencia</option>
+<option value=47>Emplazamiento</option>
+<option value=107>Enconmienda Despacho</option>
+<option value=207>Encuadre Legal</option>
+<option value=319>Energía</option>
+<option value=200>Escalafón</option>
+<option value=320>Escritura</option>
+<option value=110>Escuelas</option>
+<option value=250>Establecer</option>
+<option value=59>Estructura</option>
+<option value=104>Excepciones</option>
+<option value=392>Exhortar</option>
+<option value=92>Exoneracion</option>
+<option value=33>Expropiación</option>
+<option value=108>Facultades</option>
+<option value=86>Feria TCP</option>
+<option value=85>Feriados</option>
+<option value=252>Fideicomiso</option>
+<option value=271>Fiesta, Exposiciones y Ferias</option>
+<option value=221>Fijar Fecha</option>
+<option value=125>Fondo Estimulo</option>
+<option value=223>Fondo Fijo</option>
+<option value=418>Fondo para atención de necesidades inmediata-FANI</option>
+<option value=3>Fondos Nacionales</option>
+<option value=249>Gasto de Funcionamiento</option>
+<option value=14>Gastos</option>
+<option value=217>Gestion Directa</option>
+<option value=385>Gratificación Decreto Nº 1533/07</option>
+<option value=166>Haberes devengados</option>
+<option value=227>Habilitar</option>
+<option value=214>Habilitar Laboratorios - Establecimiento Salud</option>
+<option value=276>Hacer Lugar Reclamo</option>
+<option value=137>Homologación</option>
+<option value=273>Honorarios profesionales</option>
+<option value=303>Huesped de honor-Monumento histórico</option>
+<option value=257>Impacto Ambiental</option>
+<option value=141>Impone</option>
+<option value=19>Impuestos</option>
+<option value=387>Incapacidad laboral</option>
+<option value=89>Incompatibilidad</option>
+<option value=437>Incorporar</option>
+<option value=213>Incorporar Profesionales - CUDAIO</option>
+<option value=93>Indemnizacion</option>
+<option value=421>Iniciar actuaciones</option>
+<option value=32>Inmueble</option>
+<option value=447>Inscribir</option>
+<option value=321>Insistencia</option>
+<option value=401>Inspección de Obra</option>
+<option value=258>Instalacion Lineas Telefonicas</option>
+<option value=455>INSTRUIR</option>
+<option value=369>Instruir Sumario Adm.</option>
+<option value=198>Interes Provincial</option>
+<option value=20>Intereses</option>
+<option value=49>Interlocutoria</option>
+<option value=355>Intervencion de Fiscalia de Estado</option>
+<option value=224>Intervención SAMCOS</option>
+<option value=48>Intimatoria</option>
+<option value=248>Inversiones</option>
+<option value=247>Inversiones Agropecuarias</option>
+<option value=156>Jubilación Ordinaria</option>
+<option value=159>Jubilación ordinaria anticipada Ley 11.887</option>
+<option value=158>Jubilación por Edad Avanzada</option>
+<option value=157>Jubilación por Invalidez</option>
+<option value=77>Jubilaciones</option>
+<option value=270>Juicio</option>
+<option value=50>Juicio de Responsabilidad</option>
+<option value=199>Junta Ad Hod</option>
+<option value=322>Junta calificación policial</option>
+<option value=150>Justifica</option>
+<option value=232>Ley 12106</option>
+<option value=323>Ley de ministerios</option>
+<option value=375>Ley Nª 12709</option>
+<option value=325>Leyes varias</option>
+<option value=326>Leyes vetadas</option>
+<option value=327>Licencia especial</option>
+<option value=90>Licencias</option>
+<option value=445>Licitación Acelerada</option>
+<option value=328>Licitación de Obras</option>
+<option value=24>Licitacion privada</option>
+<option value=23>Licitacion publica</option>
+<option value=255>Lineas Telefonicas</option>
+<option value=78>Locación de Servicios</option>
+<option value=114>Loteria</option>
+<option value=453>MEDIDA CAUTELAR</option>
+<option value=442>Medida de protección excepcional</option>
+<option value=117>Ministerios</option>
+<option value=242>Misiones al exterior</option>
+<option value=337>Mod.Pres. Amplia Partida</option>
+<option value=336>Mod.Pres. Autoriza Pago</option>
+<option value=331>Mod.Pres. Bs.Capital</option>
+<option value=332>Mod.Pres. Compensación partida</option>
+<option value=333>Mod.Pres. Crea partida</option>
+<option value=338>Mod.Pres. Fondos Nacionales</option>
+<option value=330>Mod.Pres. Gastos de Funcionamiento</option>
+<option value=334>Mod.Pres. Horas Extras</option>
+<option value=335>Mod.Pres. Obras</option>
+<option value=329>Modif. Presupuesto</option>
+<option value=98>Modifica</option>
+<option value=451>Modificación planta de cargos</option>
+<option value=2>Modificacion Presupuestaria</option>
+<option value=31>Movilidad</option>
+<option value=170>Multa</option>
+<option value=112>Municipalidades</option>
+<option value=148>No Computa</option>
+<option value=167>No hacer lugar</option>
+<option value=149>No Justifica</option>
+<option value=55>Notificaciones</option>
+<option value=34>Obras</option>
+<option value=124>Obras Comunas</option>
+<option value=122>Obras Empresa</option>
+<option value=123>Obras Municipalidad</option>
+<option value=402>Orden de Compra Complementaria</option>
+<option value=144>Ordena</option>
+<option value=340>Ordenes de pago</option>
+<option value=56>Organismos</option>
+<option value=153>Otorga</option>
+<option value=191>Pago Derivaciones</option>
+<option value=268>Pago en Cuotas</option>
+<option value=192>Pago Honorarios Médicos - CUDAIO</option>
+<option value=193>Pago honorarios Médicos-Sanatoriales</option>
+<option value=383>Pago Horas Extras</option>
+<option value=341>Paritaria</option>
+<option value=388>Partida de  racionamiento</option>
+<option value=205>Partida Especial</option>
+<option value=386>Pasantías</option>
+<option value=342>Patrimonio</option>
+<option value=243>PEA</option>
+<option value=160>Pensión</option>
+<option value=275>Pension Malvinas</option>
+<option value=343>Pensiones graciables</option>
+<option value=183>Permisionarios</option>
+<option value=126>Permutas</option>
+<option value=344>Persona jurídica</option>
+<option value=58>Personal</option>
+<option value=66>Personal transferido Bco. Sta. Fe</option>
+<option value=452>Personería deportiva</option>
+<option value=219>Plan Forestal Santafesino</option>
+<option value=345>Planes de Estudio</option>
+<option value=389>Plazo Fijo</option>
+<option value=346>Poder Legislativo (reglamentación)</option>
+<option value=417>Política Arancelaría</option>
+<option value=415>Política Salarial</option>
+<option value=246>PPASS</option>
+<option value=6>Prestamos</option>
+<option value=1>Presupuesto</option>
+<option value=348>Programa de Gobierno</option>
+<option value=184>Programación de Sorteos</option>
+<option value=244>PROGRAMAS</option>
+<option value=120>Promoción Industrial</option>
+<option value=96>Promulga Ley</option>
+<option value=152>Prorroga</option>
+<option value=364>Prorrogar plazos</option>
+<option value=245>PROSONU</option>
+<option value=212>Provision de elementos médicos</option>
+<option value=403>Proyecto Electrificación</option>
+<option value=28>Publicidad</option>
+<option value=99>Ratifica</option>
+<option value=163>Reajuste</option>
+<option value=374>Reanudar plazos suspendidos</option>
+<option value=132>Recep. Definitiva</option>
+<option value=131>Recep. Parcial</option>
+<option value=130>Recep. Provisoria</option>
+<option value=143>Rechaza</option>
+<option value=363>Rechaza Recursos - Reclamos</option>
+<option value=419>Recomienda</option>
+<option value=101>Reconoce</option>
+<option value=349>Reconoce gasto (auto, alquiler, viaje)</option>
+<option value=350>Reconoce monto (publicidad, devolución impuestos)</option>
+<option value=186>Reconoce Premios</option>
+<option value=366>Reconocer Autoridades de SAMCOs</option>
+<option value=368>Reconocer Consejo de Adm. de Hospitales</option>
+<option value=367>Reconocer Consejo de Adm. de SAMCOs</option>
+<option value=161>Reconocimiento de Servicios</option>
+<option value=162>Reconocimientos de Deudas</option>
+<option value=100>Rectifica</option>
+<option value=57>Recurso</option>
+<option value=404>Redet. Precios Definitiva</option>
+<option value=405>Redet. Precios Provisoria</option>
+<option value=372>Refinanciacion de Deuda</option>
+<option value=351>Refrendo Legislativo</option>
+<option value=449>Refuerzo Extraordinario</option>
+<option value=67>Régimen disciplinario</option>
+<option value=409>Registro de Desarmadero</option>
+<option value=410>Registro de Mediadores Penales</option>
+<option value=274>Registro de Operadores y Generadores</option>
+<option value=197>Registro Notarial</option>
+<option value=22>Registros Contables</option>
+<option value=352>Reglamenta Decreto</option>
+<option value=353>Reglamenta Ley</option>
+<option value=39>Reglamentacion</option>
+<option value=40>Reglamentacion TCP</option>
+<option value=164>Reinclusión</option>
+<option value=272>Reintegro de gastos</option>
+<option value=371>Reintegros</option>
+<option value=17>Rendiciones de Cuentas</option>
+<option value=190>Renovacion Autorizacion para Funcionar</option>
+<option value=406>Renovar Contrato</option>
+<option value=228>Renovar Habilitacion</option>
+<option value=407>Renovar Licencia Software</option>
+<option value=373>Renuncia por Jubilacion</option>
+<option value=70>Renuncias</option>
+<option value=230>Reparacion Extraordinaria Ley 12183</option>
+<option value=175>Representante</option>
+<option value=169>Res. Conjunta</option>
+<option value=408>Rescisión</option>
+<option value=439>Resolver</option>
+<option value=412>Responsable Cuenta Bancaria</option>
+<option value=75>Retiro  obligatorio</option>
+<option value=76>Retiros Voluntarios</option>
+<option value=177>Revocar</option>
+<option value=226>Sancionar</option>
+<option value=240>Sancionar con apercibimiento</option>
+<option value=139>Seguro</option>
+<option value=360>Seguro Carné</option>
+<option value=424>Seguro de Caución</option>
+<option value=218>Seguro de Salud Provincial</option>
+<option value=165>Sentencia</option>
+<option value=413>Servicio Policia Adicional</option>
+<option value=82>Servicios Extraordinarios</option>
+<option value=72>Sesiones</option>
+<option value=185>Sponsorizaciones</option>
+<option value=61>Subrogancias</option>
+<option value=11>Subsidios</option>
+<option value=84>Sueldos</option>
+<option value=53>Sumarios</option>
+<option value=209>Suplemento por incompatibilidad</option>
+<option value=269>Suplemento por riesgo profesional</option>
+<option value=253>Suplemento por Toxicomania</option>
+<option value=178>Suspender</option>
+<option value=378>Suspender plazos (p/ instucción sumarial)</option>
+<option value=140>Sustitución Fondos de Reparos</option>
+<option value=187>Tarifas</option>
+<option value=354>Texto ordenado</option>
+<option value=119>Transferencia</option>
+<option value=30>Transporte</option>
+<option value=68>Traslados</option>
+<option value=64>Vacante</option>
+<option value=81>Viajes</option>
+<option value=80>Viaticos</option>
+<option value=277>Vuelos</option>
+<SCRIPT>document.form1.cmbtema.selectedIndex = 0;</SCRIPT><SCRIPT>document.form1.cmbtema.options[document.form1.cmbtema.selectedIndex].selected;</SCRIPT>			</select>
+		&nbsp;
+ 	  		
+		
+		</td>	  
+	</tr>
+	
+	<tr>
+	<td>&nbsp;</td>
+	<td align="right"><input type="checkbox" name="anteced" value="SI" checked onClick="control_antecendente_digital()" onFocus="siguienteCampo ='cmbinterv';"></td>
+	<td> Comunicado con Antecedentes?</td>
+	</tr>
+	
+	
+				<tr>
+			<td>&nbsp;</td>
+			<td align="right">
+ 	  		<input type="checkbox" name="anteced_digital" value="NO"  onClick="control_comunicado_con_antecedentes()" onFocus="siguienteCampo ='cmbinterv';"></td>
+			<td> Antecedentes en formato digital?</td>
+				
+	
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Código Intervención:</td>
+		<td>
+			<select class="seleccion" name="cmbinterv" style="width:300px;" onFocus="siguienteCampo ='cmbresponsable';">							
+   				<option value=22>DRA - Devolucion con recomendacion y archivo</option>
+<option value=1>I-1 - Sin Reparo u Observación (Archivo)</option>
+<option value=39>I-2OL - Pasible de Observación Legal</option>
+<option value=40>I-2RA - Pasible de Reparo Administrativo</option>
+<option value=30>I-3 - Sin Reparo u Observación</option>
+<option value=18>I-4 - Pendientes (Ampliacion de Antecedentes)</option>
+<option value=19>I-5 - Sin Analizar</option>
+<option value=9>II - Sin Efecto Hacendal (Archivo)</option>
+<option value=11>IV - Comunicado (Sin Analisis del Contador Fiscal)</option>
+<option value=24>RS - Respuesta a sequimiento</option>
+<SCRIPT>document.form1.cmbinterv.selectedIndex = 8;</SCRIPT><SCRIPT>document.form1.cmbinterv.options[document.form1.cmbinterv.selectedIndex].selected;</SCRIPT>			</select>
+			&nbsp;
+		</td>		
+		
+	</tr>
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Responsable de Comunicación:</td>
+		<td>
+			<select class="seleccion" name="cmbresponsable" style="width:400px;" onFocus="siguienteCampo ='txtorifinan';">							
+   				<option value=21>AIELLO ANTONIO DANIEL</option>
+<option value=571>ALLEGRANZA RUBEN O.</option>
+<option value=1035>ARANCIBIA GINO ALEJANDRO</option>
+<option value=499>BADALONI RAQUEL</option>
+<option value=564>BALDOMIR JOSE MARÍA</option>
+<option value=671>BERRINO CRISTIAN HUGO</option>
+<option value=308>BETTATI CESAR</option>
+<option value=23>BOENTE BOTTAI ARTURO FÉLIX</option>
+<option value=417>BONASSI ARIEL</option>
+<option value=773>BRANCATTO DIEGO</option>
+<option value=656>BRISELLI BLAS</option>
+<option value=212>BRIZUELA DANIEL ALEJANDR</option>
+<option value=408>BURGOS MARIA JOSE</option>
+<option value=307>BUSTOS CLAUDIO</option>
+<option value=332>CAPOVILLA MARCELO ORLANDO</option>
+<option value=833>CARBONE MARIA BELEN</option>
+<option value=565>CASAZZA ARTURO DIEGO</option>
+<option value=653>CASSIN MARCELO FABIAN</option>
+<option value=25>CATINOT REINALDO FRANCI</option>
+<option value=888>COLLA PABLO ARIEL</option>
+<option value=498>COLLA DIEGO</option>
+<option value=320>CORNAGLIA LUIS ALBERTO</option>
+<option value=500>COSTAMAGNA  MARTA</option>
+<option value=214>COTRONEO NILDA ADRIANA</option>
+<option value=805>CURET CARLOS HéCTOR</option>
+<option value=331>DE LEóN CARLOS HORACIO</option>
+<option value=576>DE SANTIS MARIA SOLEDAD</option>
+<option value=844>DE SANTIS   MARíA SOLEDAD</option>
+<option value=737>DON FABIO ERNESTO</option>
+<option value=672>DUARTE GUSTAVO MARTIN</option>
+<option value=654>ESPINDOLA MARIA EUGENIA</option>
+<option value=28>GARCIA RAUL</option>
+<option value=757>GARZA MARIELA</option>
+<option value=30>GASPARRINI JUAN RICARDO</option>
+<option value=26>GASPOZ RUBEN</option>
+<option value=213>GELMETTI JORGE ALEJANDRO</option>
+<option value=1017>GENNARI NICOLAS SERGIO</option>
+<option value=942>GIACOSA RODOLFO</option>
+<option value=401>GOBERNATORI ANDRES JOSE</option>
+<option value=27>HUBER JORGE OMAR</option>
+<option value=370>IUCCI HUGO EDGARDO SA</option>
+<option value=577>LOPEZ MAURO NICOLAS</option>
+<option value=887>MARCUCCI HUGO MARíA </option>
+<option value=631>NAVARRO HUENS MELINA </option>
+<option value=889>NOVERO HUGO ALBERTO</option>
+<option value=617>OLCESE ROBERTO</option>
+<option value=673>ORZEKOWSKY GUSTAVO ANTONIO</option>
+<option value=803>PAGANIN CARLOS GUILLERMO</option>
+<option value=29>PALACIOS OMAR</option>
+<option value=434>PAVAN LAURA</option>
+<option value=655>PERETTI OSCAR REINALDO</option>
+<option value=1016>PEREYRA MONICA</option>
+<option value=24>PEROTTI ANDRES ANGEL</option>
+<option value=281>PERRETA JUAN HECTOR</option>
+<option value=22>PERRUNE RICARDO IVAN</option>
+<option value=20>RISSO ANTONIO</option>
+<option value=967>ROPOLO FEDERICO</option>
+<option value=636>RUIZ MARCELO</option>
+<option value=412>SALEMME MARIA CRISTINA</option>
+<option value=409>TARCHINI JORGE</option>
+<option value=19>TORRES LUIS OSCAR</option>
+<option value=570>VITANTONIO  HUGO A.</option>
+<option value=0>   </option>
+<SCRIPT>document.form1.cmbresponsable.selectedIndex = 62;</SCRIPT><SCRIPT>document.form1.cmbresponsable.options[document.form1.cmbresponsable.selectedIndex].selected;</SCRIPT>			</select>
+			&nbsp;
+		</td>	  
+	</tr>
+	<tr>
+		<td>&nbsp;</td>
+		<td align="right">Origen Fte. Financ.:</td>
+		<td>
+			<input name="txtorifinan" size="18" maxlength="15" value="" onFocus="siguienteCampo ='txtftefinan';">
+			&nbsp;&nbsp;&nbsp;Fuente de Financ.:
+			<input name="txtftefinan" size="18" maxlength="15" value="" onFocus="siguienteCampo ='guardar';">
+		</td> 
+	</tr>
+	
+	<tr>
+		<td colspan="3"><hr color="#8FCBCA" ></td>
+	</tr>	
+	
+	<tr><td colspan="3" align="center"><b>CALCULO DEL PLAZO GENERAL</b></td></tr>
+	
+			
+	<tr>
+		<td colspan="3" align="center">
+			Plazo General:&nbsp;<INPUT TYPE=text readonly NAME=int_fechap SIZE=10 value="">
+		</td>
+	</tr>
+	
+	
+	<tr>
+		<td colspan="3"><hr color="#8FCBCA"></td>
+	</tr>
+
+</table>
+
+<table align="center" width="90%" border="0" cellspacing="0" cellpadding="0" bgcolor="#EFF7FF">
+	<tr>
+		<td>
+			<div align="center"> 
+	  
+				<INPUT class="boton" TYPE="submit" NAME="guardar" VALUE="Guardar" enabled				onclick="Enviar(); return VerifyOne()"
+				onMouseOver="this.style.backgroundColor='#FFCC99'" 
+				onMouseOut="this.style.backgroundColor='#8FCBCA'" 
+				style="width: 90px; height: 23px">
+				&nbsp; 
+
+				<INPUT class="boton" type="submit"  name="nuevo" value="Nuevo" disabled				onclick="Enviar()"
+				onMouseOver="this.style.backgroundColor='#FFCC99'" 
+				onMouseOut="this.style.backgroundColor='#8FCBCA'"
+				style="width: 90px; height: 23px">
+				&nbsp; 
+				
+				<INPUT class="boton" TYPE="submit" NAME="modificar" VALUE="Modificar" disabled				onclick="Enviar(); return VerifyOne()"
+				onMouseOver="this.style.backgroundColor='#FFCC99'" 
+				onMouseOut="this.style.backgroundColor='#8FCBCA'"
+				style="width: 90px; height: 23px">
+				&nbsp;
+				
+				<INPUT class="boton" TYPE="button" NAME="involucrado" VALUE="Involucrado" disabled				onClick="Involucrado ()" 
+				onMouseOver="this.style.backgroundColor='#FFCC99'" 
+				onMouseOut="this.style.backgroundColor='#8FCBCA'"
+				style="width: 90px; height: 23px">
+				&nbsp;
+				
+				<INPUT class="boton" TYPE="button" NAME="intervencion" VALUE="Intervencion" disabled				onClick="Intervencion ()" 
+				onMouseOver="this.style.backgroundColor='#FFCC99'" 
+				onMouseOut="this.style.backgroundColor='#8FCBCA'"
+				style="width: 90px; height: 23px">
+				&nbsp;
+				
+				<INPUT class="boton" TYPE="button" NAME="principal" VALUE="Menu Principal"
+				onClick="Principal ()" 
+				onMouseOver="this.style.backgroundColor='#FFCC99'" 
+				onMouseOut="this.style.backgroundColor='#8FCBCA'"
+				style="width: 90px; height: 23px">
+
+				<INPUT class="boton" TYPE="submit" NAME="agregarPartes" VALUE="agregarPartes" hidden>
+			</div>
+		</td>
+	</tr>
+	
+	<tr><td>&nbsp;</td></tr>	
+	
+	<tr BGCOLOR="#8FCBCA"><td><hr color="#EFF7FF"></td></tr>	
+	
+</table>	
+</FORM>
+<script>document.form1.cmbsector.focus();</script>
+</BODY>
+</html>

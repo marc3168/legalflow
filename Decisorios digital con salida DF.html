@@ -1,0 +1,164 @@
+﻿<html>
+<head>
+<title>Decisorios</title>
+<meta http-equiv="Content-Type" content="text/html;">
+<!----------------------------------------------------------------->
+<!-- Declaracion de la pagina de estilos utilizada -->
+<link href="css/decisorios-1.css" media="screen" rel="stylesheet" type="text/css">
+<link href="css/estilos.css" rel="stylesheet" type="text/css" media="print"> 
+<!----------------------------------------------------------------->
+<SCRIPT LANGUAGE="JavaScript">
+//Rutina para saltar entre campors pulsando ENTER
+//nombre del primer campo en la secuencia
+siguienteCampo = "cmbjurisdiccion"
+//nombre del formlario
+nombreForm = "form1"
+//Asigna el evento pulsacion tecla a la funcion
+document.onkeydown = TeclaPulsada			
+
+//Funcion que gestiona el evento
+function TeclaPulsada() 
+{
+//guarda en tecla la tecla pulsada
+ tecla = window.event.keyCode
+//si se pulso ENTER
+ if (tecla == 13) { 				
+	//se asigna el foco al siguiente campo
+    eval('document.' + nombreForm + '.' + siguienteCampo + '.focus()')
+    return false
+ }
+}
+
+function verificar()
+{
+if(document.form1.opcion1.checked)
+{
+		document.form1.cmbjurisdiccion.disabled=true;	
+}	
+else
+		document.form1.cmbjurisdiccion.disabled=false;	
+}
+
+function Anterior () 
+{
+  	document.form2.action="menu_principal.php"
+	document.form2.submit ()
+	return true
+}
+</script>
+</head>
+<body bgcolor="#F0F0F0">
+<div align="center">
+<font face="verdana" size="-1" color="#006699"><strong>Consulta de Decisorios con Expediente TCP Digital con Salida de Delegación Fiscal</strong></font>
+</div>
+<hr noshade color=#819CBE>
+<!--------------------------------------------------------------------------------------->
+<div align="center">
+<table align="center" width="90%" border="0" cellspacing="0" cellpadding="0" bgcolor="#EFF7FF">
+<tr BGCOLOR="#8FCBCA">
+	<td colspan="2"><hr color="#EFF7FF" ></td>
+</tr>	
+<tr>
+	<td colspan="2">Este listado muestra todos los decisorios que tienen expediente TCP digital y que tuvieron tratamiento en Delegación Fiscal, cuyas fechas de salida están dentro del rango ingresado.<br>
+	</td>
+</tr>
+<tr>
+	<td colspan="2">&nbsp;</td>
+</tr>
+<form name="form1" method="post" action="listado_detalle_decisorios_expte_tcp_digital_salida_df.php">
+<tr align="center">
+
+<td colspan="2">Jurisdicción:&nbsp;&nbsp;
+
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+<input TYPE="TEXT" name="txtnomjurisdiccion" readonly size="50" value=" Empresa Provincial de la Energía (EPE) ">	  
+</tr>
+
+<tr><td colspan="2">&nbsp;</td></tr>
+
+<tr align="center">
+	<td colspan="2">Fecha de Salida:&nbsp;&nbsp;
+		<input name="dia_ini" size="2" maxlength="2" value="01" onFocus="siguienteCampo ='mes_ini';">
+	   	<SELECT name="mes_ini" onFocus="siguienteCampo ='anio_ini';">
+			<option value="01">Enero</option>
+	        <option value="02">Febrero</option>
+			<option value="03">Marzo</option>
+			<option value="04">Abril</option>
+			<option value="05">Mayo</option>
+			<option value="06">Junio</option>
+			<option value="07">Julio</option>
+			<option value="08">Agosto</option>
+			<option value="09">Septiembre</option>
+			<option value="10">Octubre</option>
+			<option value="11">Noviembre</option>
+			<option value="12">Diciembre</option>
+		</select>
+		<script>
+		  document.form1.elements["mes_ini"].selectedIndex = ((08) - 1);
+		  document.form1.elements["mes_ini"].options[document.form1.elements["mes_ini"].selectedIndex].selected;
+		</script>
+		<input name="anio_ini" size="4" maxlength="4" value="2025" onFocus="siguienteCampo ='dia_fin';">&nbsp;&nbsp;al&nbsp;&nbsp;
+		<input name="dia_fin" size="2" maxlength="2" value="20" onFocus="siguienteCampo ='mes_fin';">
+	   	<SELECT class="seleccion" name="mes_fin" onFocus="siguienteCampo ='anio_fin';">
+    	    <option value="01">Enero</option>
+			<option value="02">Febrero</option>
+			<option value="03">Marzo</option>
+			<option value="04">Abril</option>
+			<option value="05">Mayo</option>
+			<option value="06">Junio</option>
+			<option value="07">Julio</option>
+			<option value="08">Agosto</option>
+			<option value="09">Septiembre</option>
+			<option value="10">Octubre</option>
+			<option value="11">Noviembre</option>
+			<option value="12">Diciembre</option>
+	    </select>
+		<script>
+		  document.form1.elements["mes_fin"].selectedIndex = ((08) - 1);
+		  document.form1.elements["mes_fin"].options[document.form1.elements["mes_fin"].selectedIndex].selected;
+		</script>
+  		<input name="anio_fin" size="4" maxlength="4" value="2025" onFocus="siguienteCampo ='';">
+	</td>
+</tr>
+
+<tr><td colspan="2">&nbsp;</td></tr>
+
+<tr><td colspan="2" align="center">
+<img src="imagenes/search.gif">
+<input class="boton" type="submit" name="listado2" value="Resultados" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'">
+</td></tr>
+
+<tr><td colspan="2">&nbsp;</td></tr>
+
+	
+</table>
+</form>
+</div>
+<script language="JavaScript">
+document.form1.cmbjurisdiccion.selectedIndex = 0;
+document.form1.cmbjurisdiccion.options[document.form1.cmbjurisdiccion.selectedIndex].selected;
+</script>
+
+<! -- Botones de comando disponibles -->
+<table align="center" border="0" width="90%" height="15%">
+ <tr>
+    <td style="border-bottom: 2px dashed  #CCCCCC" align="left" valign="top" colspan="2">&nbsp;</td>
+ </tr>
+<tr>
+	<td colspan="2" align="center">
+	<form name="form2">
+		<img src="imagenes/home2.gif" width='25' height='25' align='absmiddle' border='0' alt='Menu Principal'>
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+		<input class="boton" type="submit" name="menuppal" value="Menu Principal" onClick="Anterior ()" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'">
+	</form>
+	</td>
+</tr>
+</table>
+</body>
+</html>

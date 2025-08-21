@@ -1,0 +1,1682 @@
+﻿<html>
+<head>
+<title>Consultas y Listados</title>
+<meta http-equiv="Content-Type" content="text/html;">
+<!----------------------------------------------------------------->
+<!-- Declaracion de la pagina de estilos utilizada -->
+<link href="css/decisorios-1.css" media="screen" rel="stylesheet" type="text/css">
+<link href="css/estilos.css" rel="stylesheet" type="text/css" media="print"> 
+<!----------------------------------------------------------------->
+<SCRIPT LANGUAGE="JavaScript">
+function Anterior () 
+{
+  	document.form6.action="menu_principal.php"
+	document.form6.submit ()
+	return true
+}
+
+function Carga(valor, formulario){ 
+var febrero;
+
+if ( 0 == 0 ) {
+	febrero = 29; }
+else { febrero = 28; }
+
+  if (valor==01) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==02) { 
+   eval("document."+formulario+".elements['dia_fin'].value = febrero;"); }
+  if (valor==03) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==04) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==05) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==06) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==07) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==08) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==09) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==10) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==11) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==12) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+
+  eval("document."+formulario+".elements['mes_fin'].selectedIndex = valor - 1;");
+ // eval("document."+formulario+".elements['mes_fin'].options[document."+formulario+".elements['mes_fin'].selectedIndex].selected;";
+
+} 
+</script>
+</head>
+<body bgcolor="#F0F0F0">
+
+<div align="center">
+<font face="verdana" size="-1" color="#006699"><strong>Consulta de Decisorios por Fecha de Emisión- Agrupados por:</strong></font>
+</div>
+<hr noshade color=#819CBE>
+
+<table width="100%" border="1" cellspacing="0" cellpadding="0" align="center" bgcolor="#F2EFEE" height="20">
+  <tr>
+    <td width="16%" align="center">
+      <div align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="1">
+        <a class="enlace" href="#delegacion">Delegación</a></font></div>
+    </td>
+    <td width="16%" align="center">
+      <div align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="1">
+        <a class="enlace" href="#jurisdiccion">Jurisdicción</a></font></div>
+    </td>
+    <td width="10%" align="center">
+	      <div align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="1">
+        <a class="enlace" href="#tipo">Tipo</a></font></div>
+    </td>		
+    <td width="10%" align="center">
+	      <div align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="1">
+        <a class="enlace" href="#tema">Tema</a></font></div>
+	</td>
+    <td width="16%" align="center">
+	      <div align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="1">
+	  <a class="enlace" href="#contador">Cont.Fiscal</a></font></div>
+    </td>
+    <td width="12%" align="center">
+	      <div align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="1">
+<a class='enlace' href='menu_principal.php?p_jurisdiccion=24&p_nomjur=Empresa Provincial de la Energía (EPE)&p_empleado=184&p_oficina=24'TITLE='Volver al Menu Principal'>Menú</a></font></div>	  
+    </td>
+
+  </tr>
+</table>
+
+<!--------------------------------------------------------------------------------------->
+<table width="90%" border="0" cellspacing="0" cellpadding="0" align="center">
+  <tr><td colspan="4">&nbsp;</td></tr>
+  <tr>
+    <td align="left" valign="top" colspan="4">
+      <table width='95%'><tr><td><img src="imagenes/flecha.gif"><b><a name="delegacion"></a>1) Por Delegación Fiscal </b></td></tr></table></td>
+  </tr>
+	<tr><td colspan="4">&nbsp;</td></tr>
+</table>
+<div align="center">
+<table align="center" width="90%" border="0" cellspacing="0" cellpadding="0" bgcolor="#EFF7FF">
+<tr BGCOLOR="#8FCBCA">
+	<td colspan="4"><hr color="#EFF7FF" ></td>
+	<td><img src="imagenes/bullethelp.gif"></td>
+	<td>&nbsp;</td>
+</tr>	
+<tr>
+<td width="2%"></td>
+<td colspan="3">Seleccione la Delegación Fiscal, la fecha de emisión desde-hasta y presione el botón Consultar 
+para obtener los resultados.</td>
+</tr>
+<tr><td colspan="4">&nbsp;</td></tr>
+<tr>
+<form name="form1" method="POST" action="listado_menu_detalle.php" target="">
+<td width="2%"></td>
+<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Delegación Fiscal:</td>
+<td width="70%">
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+	    <select name="delegfiscal" style= "width:372px;">
+        <option value=437>DF.  Ambiente y Cambio Climático</option>
+<option value=10>DF. Aeropuerto Internacional Rosario</option>
+<option value=428>DF. Aeropuerto Sauce Viejo</option>
+<option value=429>DF. Aguas Santafesinas S.A.</option>
+<option value=18>DF. API</option>
+<option value=392>DF. ASSAL</option>
+<option value=55>DF. Asuntos Hídricos</option>
+<option value=26>DF. Bco SF SAPEM</option>
+<option value=272>DF. Bromatologia y Quimica</option>
+<option value=20>DF. Caja Jubilaciones</option>
+<option value=4>DF. CAS Loteria</option>
+<option value=19>DF. Catastro</option>
+<option value=425>DF. CEMAFE</option>
+<option value=37>DF. Colonia Psiquiatrica Dr. Irigoyen Freyre - Oliveros</option>
+<option value=436>DF. Cultura</option>
+<option value=50>DF. Defensoria del Pueblo</option>
+<option value=453>DF. Desarrollo Productivo</option>
+<option value=65>DF. DIPOS</option>
+<option value=49>DF. Diputados</option>
+<option value=5>DF. Educacion</option>
+<option value=25>DF. ENRESS</option>
+<option value=401>DF. Ente Zona Franca Santafesina</option>
+<option value=24>DF. EPE</option>
+<option value=299>DF. EPE (Urquiza)</option>
+<option value=52>DF. EPE Rosario</option>
+<option value=399>DF. EPE SFE-RAF</option>
+<option value=11>DF. Fiscalia de Estado</option>
+<option value=431>DF. Gestión Pública</option>
+<option value=451>DF. Gobierno e Innovación Pública</option>
+<option value=2>DF. Gobierno Justicia y Culto</option>
+<option value=444>DF. Gobierno, Justicia y Derechos Humanos</option>
+<option value=432>DF. Gobierno, Justicia, Derechos Humanos y Diversidad</option>
+<option value=3>DF. Hacienda y Finanzas</option>
+<option value=59>DF. Hospital Agudo Avila - Rosario</option>
+<option value=56>DF. Hospital Central - Reconquista</option>
+<option value=422>DF. Hospital Ceres</option>
+<option value=57>DF. Hospital de Helvecia</option>
+<option value=43>DF. Hospital de Niños Dr. Orlando Alassia - Santa Fe</option>
+<option value=35>DF. Hospital de Niños Ricardo Gutierrez (Residual) - Santa Fe</option>
+<option value=40>DF. Hospital de Niños Zona Norte - Rosario</option>
+<option value=41>DF. Hospital de Rehabilitacion Dr. Vera Candioti - Santa Fe</option>
+<option value=448>DF. Hospital de San Javier Dr. Guillermo Rawson</option>
+<option value=58>DF. Hospital de Vera</option>
+<option value=423>DF. Hospital Dr.Gutierrez - Venado Tuerto</option>
+<option value=36>DF. Hospital Escuela Eva Peron - G.Baigorria</option>
+<option value=447>DF. Hospital Especializado Oncología José Bernardo Iturraspe</option>
+<option value=450>DF. Hospital General San Martín de Firmat</option>
+<option value=39>DF. Hospital Geriatrico - Rosario</option>
+<option value=31>DF. Hospital Iturraspe - Santa Fe</option>
+<option value=30>DF. Hospital Jose Maria Cullen - Santa Fe</option>
+<option value=442>DF. Hospital Julio César Villanueva - San Cristóbal</option>
+<option value=32>DF. Hospital Protomedico Dr. Manuel Rodriguez - Santa Fe</option>
+<option value=38>DF. Hospital Provincial - Rosario</option>
+<option value=42>DF. Hospital Provincial del Centenario - Rosario</option>
+<option value=45>DF. Hospital Provincial San Carlos - Casilda</option>
+<option value=33>DF. Hospital Psiquiatrico Mira y Lopez - Santa Fe</option>
+<option value=44>DF. Hospital San Jose - Cañada de Gomez</option>
+<option value=34>DF. Hospital SAYAGO - Santa Fe</option>
+<option value=16>DF. IAPIP</option>
+<option value=22>DF. IAPOS</option>
+<option value=454>DF. Igualdad y Desarrollo Humano</option>
+<option value=443>DF. Igualdad, Género y Diversidad</option>
+<option value=433>DF. Infraestructura, Servicios Públicos y Hábitat</option>
+<option value=455>DF. Justicia y Seguridad</option>
+<option value=412>DF. Laboratorio Industrial Farmacéutico-LIF</option>
+<option value=46>DF. Laboratorio Prod. de Farmacos Medicinales</option>
+<option value=14>DF. Ley 5110</option>
+<option value=418>DF. Min. Ciencia, Tec. e Innovación Productiva</option>
+<option value=376>DF. Min. de Desarrollo Social</option>
+<option value=374>DF. Min. de Economía</option>
+<option value=372>DF. Min. de Justicia y Derechos Humanos</option>
+<option value=373>DF. Min. de Seguridad</option>
+<option value=375>DF. Min. de Trabajo y Seguridad Social</option>
+<option value=416>DF. Min. Infraestructura y Transporte</option>
+<option value=378>DF. Min. Innovación y Cultura</option>
+<option value=419>DF. Min. Medio Ambiente</option>
+<option value=417>DF. Min. Obras Públicas (hasta 2019)</option>
+<option value=377>DF. Min. Obras Públicas y Vivienda</option>
+<option value=410>DF. Min. Público de la Acusación</option>
+<option value=371>DF. Min.Gob.y Ref.del Estado</option>
+<option value=381>DF. Ministerio Aguas y Serv. Publicos</option>
+<option value=64>DF. Ministerio Coordinador</option>
+<option value=7>DF. MOSPyV</option>
+<option value=394>DF. NODO REG.RAFAELA</option>
+<option value=395>DF. NODO REG.RECONQUISTA</option>
+<option value=398>DF. NODO REG.ROSARIO</option>
+<option value=396>DF. NODO REG.STA.FE</option>
+<option value=397>DF. NODO REG.VENADO TUERTO</option>
+<option value=452>DF. Obras Públicas</option>
+<option value=1>DF. Poder Ejecutivo - Gobernacion</option>
+<option value=17>DF. Poder Judicial</option>
+<option value=8>DF. Producción</option>
+<option value=434>DF. Producción, Ciencia y Tecnología</option>
+<option value=51>DF. PROMIN SFE</option>
+<option value=274>DF. PROMUDI (M.HyF)</option>
+<option value=441>DF. Radio y Televisión Santafesina Sociedad del Estado</option>
+<option value=47>DF. S.P.A.R.</option>
+<option value=6>DF. Salud</option>
+<option value=341>DF. SAMCO Carcaraña "Dr. Carlos Goytia"</option>
+<option value=331>DF. SAMCO Esperanza "Dr. Daniel Alonso Criado"</option>
+<option value=330>DF. SAMCO Galvez "Dr. Alfredo Baetti"</option>
+<option value=340>DF. SAMCO Gobernador Galvez "Dr. Anselmo P. Gamen"</option>
+<option value=333>DF. SAMCO Las Rosas</option>
+<option value=325>DF. SAMCO Rafaela "Dr. Jaime Ferre"</option>
+<option value=337>DF. SAMCO Rufino</option>
+<option value=328>DF. SAMCO San  Javier "Dr. G. Rawson"</option>
+<option value=326>DF. SAMCO San Cristobal "Julio Cesar Villanueva"</option>
+<option value=329>DF. SAMCO San Jorge</option>
+<option value=338>DF. SAMCO San Lorenzo "Granaderos a caballo"</option>
+<option value=332>DF. SAMCO Tostado</option>
+<option value=334>DF. SAMCO Venado Tuerto "Dr. Alejandro Gutierrez"</option>
+<option value=339>DF. SAMCO Villa Constitucion "Dr. Juan Esteban Milich"</option>
+<option value=327>DF. SAMCO Villa Ocampo</option>
+<option value=362>DF. SAMCO ZONA SALUD I</option>
+<option value=363>DF. SAMCO ZONA SALUD II</option>
+<option value=364>DF. SAMCO ZONA SALUD III</option>
+<option value=365>DF. SAMCO ZONA SALUD IV</option>
+<option value=370>DF. SAMCO ZONA SALUD IX</option>
+<option value=366>DF. SAMCO ZONA SALUD V</option>
+<option value=367>DF. SAMCO ZONA SALUD VI</option>
+<option value=368>DF. SAMCO ZONA SALUD VII</option>
+<option value=369>DF. SAMCO ZONA SALUD VIII</option>
+<option value=427>DF. Santa Fe Gas y Energías Renovables</option>
+<option value=380>DF. Sec.de Estado de Ciencia, Tec. e Innovación</option>
+<option value=61>DF. Secretaria de Estado de Derechos Humanos</option>
+<option value=438>DF. Secretaría de Estado de Igualdad de Género</option>
+<option value=404>DF. Secretaria de Estado de la Energia</option>
+<option value=63>DF. Secretaria de Estado de Medio Ambiente y Des. Sustentable</option>
+<option value=403>DF. Secretaria de Estado del Habitat</option>
+<option value=48>DF. Senadores</option>
+<option value=15>DF. SEPC</option>
+<option value=411>DF. Servicio Público de la Defensa Penal</option>
+<option value=13>DF. SETSS</option>
+<option value=382>DF. SIGEPRO</option>
+<option value=273>DF. SUPCE (M.HyF)</option>
+<option value=9>DF. TCP</option>
+<option value=276>DF. Tesorería Gral Pcia</option>
+<option value=435>DF. Trabajo, Empleo y Seguridad Social</option>
+<option value=275>DF. Túnel Subfluvial</option>
+<option value=270>DF. U.Ejecutora Recup.Emerg.Hidrica y Pluvial (UERHyP)</option>
+<option value=449>DF. UEBAI SFE-CBA</option>
+<option value=271>DF. UEP - Saneamiento Finaciero</option>
+<option value=458>DF. Unidad Ejecutora de Infraestructura</option>
+<option value=23>DF. Vialidad</option>
+<option value=21>DF. Vivienda</option>
+</select>      </select></td>
+<td width="8%">&nbsp;</td>	  
+</tr>
+<tr>
+		<td width="2%"></td>
+		<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Desde:</td>
+		<td colspan="2">
+  		<input name="dia_ini" size="2" maxlength="2" value="01" >
+      	<SELECT name="mes_ini">
+<!--       	<SELECT name="mes_ini" onChange="Carga(this.value, 'form1');"> -->
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form1.elements["mes_ini"].selectedIndex = ((08) - 1);
+		  document.form1.elements["mes_ini"].options[document.form1.elements["mes_ini"].selectedIndex].selected;
+		</script>
+  		<input name="anio_ini" size="4" maxlength="4" value="2025" >&nbsp;&nbsp;al&nbsp;&nbsp;
+		<input name="dia_fin" size="2" maxlength="2" value="20" >
+      	<SELECT class="seleccion" name="mes_fin" >
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form1.elements["mes_fin"].selectedIndex = ((08) - 1);
+		  document.form1.elements["mes_fin"].options[document.form1.elements["mes_fin"].selectedIndex].selected;
+		</script>
+  		<input name="anio_fin" size="4" maxlength="4" value="2025" >
+		&nbsp;&nbsp;&nbsp;&nbsp;<img src="imagenes/search.gif">
+		<input type="hidden" name="opcion" value="opcion1"> 
+		<input class="boton" type="submit" name="listado1" value="Resultados" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'"o"];">
+</td>
+</tr>
+<tr>
+<td colspan="4">&nbsp;</td>
+</tr>
+<tr BGCOLOR="#8FCBCA">
+	 <td colspan="4"></td>
+	 <TD></TD><TD></TD>
+</tr>	
+</table>
+</form>
+</div>
+
+<!--------------------------------------------------------------------------------------->
+<table width="90%" border="0" cellspacing="0" cellpadding="0" align="center">
+	<tr><td colspan="4">&nbsp;</td></tr>
+	<tr>
+		<td align="left" valign="top" colspan="4">
+		<table width='95%'><tr><td><img src="imagenes/flecha.gif"><b><a name="jurisdiccion"></a>2) Por Jurisdicción </b></td></tr></table></td>
+	</tr>
+	<tr><td colspan="4">&nbsp;</td></tr>
+</table>
+
+<div align="center">
+<table align="center" width="90%" border="0" cellspacing="0" cellpadding="0" bgcolor="#EFF7FF">
+<tr BGCOLOR="#8FCBCA">
+	<td colspan="4"><hr color="#EFF7FF" ></td>
+	<td><img src="imagenes/bullethelp.gif"></td>
+	<td>&nbsp;</td>
+</tr>	
+<tr>
+<td width="2%"></td>
+<td colspan="3">Seleccione la Jurisdicción, la fecha de emisión desde-hasta y presione el botón Consultar 
+para obtener los resultados.</td>
+</tr>
+<tr>
+<td colspan="4">&nbsp;</td>
+</tr>
+<tr>
+<form name="form7" method="POST" action="listado_menu_detalle.php" target="">
+<td width="2%"></td>
+<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jurisdicción:</td>
+<td width="70%">
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+	    <select name="jurisdiccion" style= "width:372px;">
+        <option value=18>Adminstración Provincial de Impuestos</option>
+<option value=10>Aeropuerto Internacional de Rosario</option>
+<option value=125>Aeropuerto Sauce Viejo - Ente Autárquico</option>
+<option value=104>Agencia Santafesina de Seguridad Alimentaria</option>
+<option value=126>Aguas Santafesinas S.A.</option>
+<option value=147002>APRAD LEY 13579</option>
+<option value=26>Banco de Santa Fe SAPEM (e.l.)</option>
+<option value=4>Caja de Asistencia Social (Lotería)</option>
+<option value=20>Caja de Jubilaciones y Pensiones de la Provincia</option>
+<option value=14>Caja Ley 5110 - Dirección Provincial</option>
+<option value=49>Cámara de Diputados</option>
+<option value=48>Cámara de Senadores</option>
+<option value=123>Centro de Especialidades Médicas Ambulatorias de Santa Fe-CEMAFE</option>
+<option value=37>Colonia Psiquiátrica Dr. Irigoyen Freyre - Oliveros</option>
+<option value=50>Defensoría del Pueblo</option>
+<option value=64>Dirección General de Bromatología y Química</option>
+<option value=23>Dirección Provincial de Vialidad</option>
+<option value=21>Dirección Provincial de Vivienda y Urbanismo</option>
+<option value=24>Empresa Provincial de la Energía (EPE)</option>
+<option value=25>Ente Regulador de Servicios Sanitarios(ENRESS)</option>
+<option value=11>Fiscalía de Estado</option>
+<option value=148001>Fondo KUWAIT para el Desarrollo Económico Árabe (MOP)</option>
+<option value=59>Hospital Agudo Ávila - Rosario</option>
+<option value=56>Hospital Central - Reconquista</option>
+<option value=121>Hospital Ceres</option>
+<option value=57>Hospital de Helvecia</option>
+<option value=43>Hospital de Niños Dr. Orlando Alassia - Santa Fe</option>
+<option value=35>Hospital de Niños Ricardo Gutiérrez (Residual) - Santa Fe</option>
+<option value=40>Hospital de Niños Zona Norte - Rosario</option>
+<option value=41>Hospital de Rehabilitación Dr. Vera Candioti - Santa Fe</option>
+<option value=144>Hospital de San Javier Dr. Guillermo Rawson</option>
+<option value=58>Hospital de Vera</option>
+<option value=42>Hospital del Centenario - Rosario</option>
+<option value=122>Hospital Dr. Alejandro Gutiérrez - Venado Tuerto</option>
+<option value=36>Hospital Escuela Eva Perón - G.Baigorria</option>
+<option value=143>Hospital Especializado Oncología José Bernardo Iturraspe</option>
+<option value=146>Hospital General San Martín de Firmat</option>
+<option value=39>Hospital Geriátrico - Rosario</option>
+<option value=31>Hospital Iturraspe - Santa Fe</option>
+<option value=30>Hospital José María Cullen - Santa Fe</option>
+<option value=135>Hospital Julio César Villanueva - San Cristóbal</option>
+<option value=32>Hospital Protomédico Dr. Manuel Rodríguez - Santa Fe</option>
+<option value=38>Hospital Provincial - Rosario</option>
+<option value=45>Hospital Provincial San Carlos - Casilda</option>
+<option value=33>Hospital Psiquiátrico Mira y López - Santa Fe</option>
+<option value=44>Hospital San José - Cañada de Gómez</option>
+<option value=34>Hospital Sayago - Santa Fe</option>
+<option value=16>Instituto Autárquico Provincial de Industrias Penitenciarias</option>
+<option value=22>Instituto Autárquico Provincial de Obra Social</option>
+<option value=115>Laboratorio Industrial Farmacéutico S.E</option>
+<option value=46>Laboratorio Productor de Fármacos Medicinales S.E.</option>
+<option value=147001>LEY 12969 BOMBEROS</option>
+<option value=100>Ministerio de Aguas Servicios Públicos y Medio Ambiente</option>
+<option value=133>Ministerio de Ambiente y Cambio Climático</option>
+<option value=54>Ministerio de Asuntos Hídricos</option>
+<option value=118>Ministerio de Ciencia, Tecnología e Innovación Productiva</option>
+<option value=132>Ministerio de Cultura</option>
+<option value=149>Ministerio de Desarrollo Productivo</option>
+<option value=95>Ministerio de Desarrollo Social</option>
+<option value=97>Ministerio de Economía</option>
+<option value=5>Ministerio de Educación</option>
+<option value=127>Ministerio de Gestión Pública</option>
+<option value=147>Ministerio de Gobierno e Innovación Pública</option>
+<option value=96>Ministerio de Gobierno y Reforma del Estado</option>
+<option value=2>Ministerio de Gobierno, Justicia y Culto</option>
+<option value=137>Ministerio de Gobierno, Justicia y Derechos Humanos</option>
+<option value=128>Ministerio de Gobierno, Justicia, Derechos Humanos y Diversidad</option>
+<option value=3>Ministerio de Hacienda y Finanzas</option>
+<option value=150>Ministerio de Igualdad y Desarrollo Humano</option>
+<option value=136>Ministerio de Igualdad, Género y Diversidad</option>
+<option value=116>Ministerio de Infraestructura y Transporte</option>
+<option value=129>Ministerio de Infraestructura, Servicios Públicos y Hábitat</option>
+<option value=101>Ministerio de Innovación y Cultura</option>
+<option value=93>Ministerio de Justicia y Derechos Humanos</option>
+<option value=151>Ministerio de Justicia y Seguridad</option>
+<option value=8>Ministerio de la Producción</option>
+<option value=119>Ministerio de Medio Ambiente</option>
+<option value=148>Ministerio de Obras Públicas</option>
+<option value=117>Ministerio de Obras Públicas (hasta 2019)</option>
+<option value=7>Ministerio de Obras, Servicios Públicos y Vivienda</option>
+<option value=130>Ministerio de Producción, Ciencia y Tecnología</option>
+<option value=6>Ministerio de Salud</option>
+<option value=94>Ministerio de Seguridad</option>
+<option value=98>Ministerio de Trabajo y Seguridad Social</option>
+<option value=131>Ministerio de Trabajo, Empleo y Seguridad Social</option>
+<option value=99>Ministerio Obras Públicas y Vivienda</option>
+<option value=113>Ministerio Público de la Acusación</option>
+<option value=1>Poder Ejecutivo - Gobernación</option>
+<option value=17>Poder Judicial de la Provincia</option>
+<option value=51>Programa Materno Infantil (PROMIN)</option>
+<option value=120>Radio y Televisión Santafesina Sociedad del Estado</option>
+<option value=147003>REGISTRO CIVIL</option>
+<option value=82>SAMCO Carcarañá Dr. Carlos Goytia </option>
+<option value=74>SAMCO Esperanza Dr. Daniel Alonso Criado </option>
+<option value=73>SAMCO Gálvez Dr. Alfredo Baetti</option>
+<option value=81>SAMCO Gobernador Gálvez Dr. Anselmo P. Gamen </option>
+<option value=76>SAMCO Las Rosas </option>
+<option value=69>SAMCO Rafaela Dr. Jaime Ferre </option>
+<option value=78>SAMCO Rufino</option>
+<option value=70>SAMCO San Cristóbal Julio César Villanueva</option>
+<option value=71>SAMCO San Javier Dr. G. Rawson </option>
+<option value=72>SAMCO San Jorge </option>
+<option value=79>SAMCO San Lorenzo Granaderos a caballo </option>
+<option value=75>SAMCO Tostado </option>
+<option value=77>SAMCO Venado Tuerto Dr. Alejandro Gutiérrez </option>
+<option value=80>SAMCO Villa Constitución Dr. Juan Esteban Milich </option>
+<option value=68>SAMCO Villa Ocampo</option>
+<option value=84>SAMCO ZONA SALUD I</option>
+<option value=85>SAMCO ZONA SALUD II</option>
+<option value=86>SAMCO ZONA SALUD III</option>
+<option value=87>SAMCO ZONA SALUD IV</option>
+<option value=92>SAMCO ZONA SALUD IX</option>
+<option value=88>SAMCO ZONA SALUD V</option>
+<option value=89>SAMCO ZONA SALUD VI</option>
+<option value=90>SAMCO ZONA SALUD VII</option>
+<option value=91>SAMCO ZONA SALUD VIII</option>
+<option value=124>Santa Fe Gas y Energías Renovables SAPEM</option>
+<option value=102>Secretaría de Estado de Ciencia, Tecnología e Innovación</option>
+<option value=61>Secretaría de Estado de Derechos Humanos</option>
+<option value=134>Secretaría de Estado de Igualdad de Género</option>
+<option value=112>Secretaría de Estado de la Energía</option>
+<option value=63>Secretaría de Estado de Medio Ambiente y Des. Sustentable</option>
+<option value=15>Secretaría de Estado de Promoción Comunitaria</option>
+<option value=13>Secretaría de Estado de Trabajo y Seguridad Social</option>
+<option value=111>Secretaría de Estado del Hábitat</option>
+<option value=19>Servicio de Catastro e Información Territorial</option>
+<option value=148003>Servicio Prov. de Agua Potable y Saneamiento Rural SPAR (MOP)</option>
+<option value=47>Servicio Provincial de Agua Potable y Saneamiento Rural (SPAR)</option>
+<option value=114>Servicio Público de la Defensa Penal</option>
+<option value=103>Sindicatura General de la Provincia</option>
+<option value=62>Tesorería General de la Provincia</option>
+<option value=9>Tribunal de Cuentas de la Provincia</option>
+<option value=110>Túnel Subfluvial</option>
+<option value=66>UEP (Programa de Saneamiento de las Pcias. Argentinas) (HACIENDA)</option>
+<option value=145>Unidad Ejecutora Biprovincial Acueducto Interprovincial SFE-CBA</option>
+<option value=152>Unidad Ejecutora de Infraestructura</option>
+<option value=60>Unidad Ejecutora de Recup de la Emergencia Hídrica y Pluvial</option>
+</select>      </select></td>
+<td width="8%">&nbsp;</td>	  
+</tr>
+<tr>
+		<td width="2%"></td>
+		<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Desde:</td>
+		<td colspan="2">
+  		<input name="dia_ini" size="2" maxlength="2" value="01" >
+      	<SELECT name="mes_ini" >
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form7.elements["mes_ini"].selectedIndex = ((08) - 1);
+		  document.form7.elements["mes_ini"].options[document.form7.elements["mes_ini"].selectedIndex].selected;
+		</script>
+  		<input name="anio_ini" size="4" maxlength="4" value="2025" >&nbsp;&nbsp;al&nbsp;&nbsp;
+		<input name="dia_fin" size="2" maxlength="2" value="20" >
+      	<SELECT class="seleccion" name="mes_fin" >
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form7.elements["mes_fin"].selectedIndex = ((08) - 1);
+		  document.form7.elements["mes_fin"].options[document.form7.elements["mes_fin"].selectedIndex].selected;
+		</script>
+  		<input name="anio_fin" size="4" maxlength="4" value="2025" >
+		&nbsp;&nbsp;&nbsp;&nbsp;<img src="imagenes/search.gif">
+		<input type="hidden" name="opcion" value="opcion6"> 
+		<input class="boton" type="submit" name="listado6" value="Resultados" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'"o"];">
+</td>
+</tr>
+<tr>
+<td colspan="4">&nbsp;</td>
+</tr>
+<tr BGCOLOR="#8FCBCA">
+	 <td colspan="4"></td>
+	 <TD></TD><TD></TD>
+</tr>	
+</table>
+</form>
+</div>
+
+<!---------------------------------------------------------------------------------------------------->
+<table width="90%" border="0" cellspacing="0" cellpadding="0" align="center">
+	<tr><td colspan="4">&nbsp;</td></tr>
+	<tr>
+		<td align="left" valign="top" colspan="4">
+		<table width='95%'><tr><td><img src="imagenes/flecha.gif"><b><a name="tipo"></a>3) Por Tipo de Decisorio </b></td></tr></table></td>
+	</tr>
+	<tr><td colspan="4">&nbsp;</td></tr>
+</table>
+
+<div align="center">
+<table align="center" width="90%" border="0" cellspacing="0" cellpadding="0" bgcolor="#EFF7FF">
+<tr BGCOLOR="#8FCBCA">
+	<td colspan="4"><hr color="#EFF7FF" ></td>
+	<td><img src="imagenes/bullethelp.gif"></td>
+	<td>&nbsp;</td>
+</tr>	
+<tr>
+<td width="2%"></td>
+<td colspan="3">Seleccione el Tipo de Decisorio, la Jurisdicción, la fecha de emisión desde-hasta y presione el botón Consultar 
+para obtener los resultados.</td>
+</tr>
+<tr>
+<td colspan="4">&nbsp;</td>
+</tr>
+<tr>
+<form name="form2" method="POST" action="listado_menu_detalle.php">
+<td width="2%"></td>
+<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tipo de Decisorio:</td>
+<td width="70%">
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+      	<select name="tipodec" >
+        <option value=7>Acta</option>
+<option value=3>Actos</option>
+<option value=6>Decisiones</option>
+<option value=4>Decreto</option>
+<option value=2>Disposicion</option>
+<option value=5>Ordenes</option>
+<option value=1>Resolucion</option>
+</select>      </select></td>
+<td width="8%" >&nbsp;</td>	  
+</tr>
+<td width="2%"></td>
+<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jursidicción:</td>
+<td width="70%">
+      <select name="jurisdiccion" style= "width:372px;">
+        <option value=18>Adminstración Provincial de Impuestos</option>
+<option value=10>Aeropuerto Internacional de Rosario</option>
+<option value=125>Aeropuerto Sauce Viejo - Ente Autárquico</option>
+<option value=104>Agencia Santafesina de Seguridad Alimentaria</option>
+<option value=126>Aguas Santafesinas S.A.</option>
+<option value=147002>APRAD LEY 13579</option>
+<option value=26>Banco de Santa Fe SAPEM (e.l.)</option>
+<option value=4>Caja de Asistencia Social (Lotería)</option>
+<option value=20>Caja de Jubilaciones y Pensiones de la Provincia</option>
+<option value=14>Caja Ley 5110 - Dirección Provincial</option>
+<option value=49>Cámara de Diputados</option>
+<option value=48>Cámara de Senadores</option>
+<option value=123>Centro de Especialidades Médicas Ambulatorias de Santa Fe-CEMAFE</option>
+<option value=37>Colonia Psiquiátrica Dr. Irigoyen Freyre - Oliveros</option>
+<option value=50>Defensoría del Pueblo</option>
+<option value=64>Dirección General de Bromatología y Química</option>
+<option value=23>Dirección Provincial de Vialidad</option>
+<option value=21>Dirección Provincial de Vivienda y Urbanismo</option>
+<option value=24>Empresa Provincial de la Energía (EPE)</option>
+<option value=25>Ente Regulador de Servicios Sanitarios(ENRESS)</option>
+<option value=11>Fiscalía de Estado</option>
+<option value=148001>Fondo KUWAIT para el Desarrollo Económico Árabe (MOP)</option>
+<option value=59>Hospital Agudo Ávila - Rosario</option>
+<option value=56>Hospital Central - Reconquista</option>
+<option value=121>Hospital Ceres</option>
+<option value=57>Hospital de Helvecia</option>
+<option value=43>Hospital de Niños Dr. Orlando Alassia - Santa Fe</option>
+<option value=35>Hospital de Niños Ricardo Gutiérrez (Residual) - Santa Fe</option>
+<option value=40>Hospital de Niños Zona Norte - Rosario</option>
+<option value=41>Hospital de Rehabilitación Dr. Vera Candioti - Santa Fe</option>
+<option value=144>Hospital de San Javier Dr. Guillermo Rawson</option>
+<option value=58>Hospital de Vera</option>
+<option value=42>Hospital del Centenario - Rosario</option>
+<option value=122>Hospital Dr. Alejandro Gutiérrez - Venado Tuerto</option>
+<option value=36>Hospital Escuela Eva Perón - G.Baigorria</option>
+<option value=143>Hospital Especializado Oncología José Bernardo Iturraspe</option>
+<option value=146>Hospital General San Martín de Firmat</option>
+<option value=39>Hospital Geriátrico - Rosario</option>
+<option value=31>Hospital Iturraspe - Santa Fe</option>
+<option value=30>Hospital José María Cullen - Santa Fe</option>
+<option value=135>Hospital Julio César Villanueva - San Cristóbal</option>
+<option value=32>Hospital Protomédico Dr. Manuel Rodríguez - Santa Fe</option>
+<option value=38>Hospital Provincial - Rosario</option>
+<option value=45>Hospital Provincial San Carlos - Casilda</option>
+<option value=33>Hospital Psiquiátrico Mira y López - Santa Fe</option>
+<option value=44>Hospital San José - Cañada de Gómez</option>
+<option value=34>Hospital Sayago - Santa Fe</option>
+<option value=16>Instituto Autárquico Provincial de Industrias Penitenciarias</option>
+<option value=22>Instituto Autárquico Provincial de Obra Social</option>
+<option value=115>Laboratorio Industrial Farmacéutico S.E</option>
+<option value=46>Laboratorio Productor de Fármacos Medicinales S.E.</option>
+<option value=147001>LEY 12969 BOMBEROS</option>
+<option value=100>Ministerio de Aguas Servicios Públicos y Medio Ambiente</option>
+<option value=133>Ministerio de Ambiente y Cambio Climático</option>
+<option value=54>Ministerio de Asuntos Hídricos</option>
+<option value=118>Ministerio de Ciencia, Tecnología e Innovación Productiva</option>
+<option value=132>Ministerio de Cultura</option>
+<option value=149>Ministerio de Desarrollo Productivo</option>
+<option value=95>Ministerio de Desarrollo Social</option>
+<option value=97>Ministerio de Economía</option>
+<option value=5>Ministerio de Educación</option>
+<option value=127>Ministerio de Gestión Pública</option>
+<option value=147>Ministerio de Gobierno e Innovación Pública</option>
+<option value=96>Ministerio de Gobierno y Reforma del Estado</option>
+<option value=2>Ministerio de Gobierno, Justicia y Culto</option>
+<option value=137>Ministerio de Gobierno, Justicia y Derechos Humanos</option>
+<option value=128>Ministerio de Gobierno, Justicia, Derechos Humanos y Diversidad</option>
+<option value=3>Ministerio de Hacienda y Finanzas</option>
+<option value=150>Ministerio de Igualdad y Desarrollo Humano</option>
+<option value=136>Ministerio de Igualdad, Género y Diversidad</option>
+<option value=116>Ministerio de Infraestructura y Transporte</option>
+<option value=129>Ministerio de Infraestructura, Servicios Públicos y Hábitat</option>
+<option value=101>Ministerio de Innovación y Cultura</option>
+<option value=93>Ministerio de Justicia y Derechos Humanos</option>
+<option value=151>Ministerio de Justicia y Seguridad</option>
+<option value=8>Ministerio de la Producción</option>
+<option value=119>Ministerio de Medio Ambiente</option>
+<option value=148>Ministerio de Obras Públicas</option>
+<option value=117>Ministerio de Obras Públicas (hasta 2019)</option>
+<option value=7>Ministerio de Obras, Servicios Públicos y Vivienda</option>
+<option value=130>Ministerio de Producción, Ciencia y Tecnología</option>
+<option value=6>Ministerio de Salud</option>
+<option value=94>Ministerio de Seguridad</option>
+<option value=98>Ministerio de Trabajo y Seguridad Social</option>
+<option value=131>Ministerio de Trabajo, Empleo y Seguridad Social</option>
+<option value=99>Ministerio Obras Públicas y Vivienda</option>
+<option value=113>Ministerio Público de la Acusación</option>
+<option value=1>Poder Ejecutivo - Gobernación</option>
+<option value=17>Poder Judicial de la Provincia</option>
+<option value=51>Programa Materno Infantil (PROMIN)</option>
+<option value=120>Radio y Televisión Santafesina Sociedad del Estado</option>
+<option value=147003>REGISTRO CIVIL</option>
+<option value=82>SAMCO Carcarañá Dr. Carlos Goytia </option>
+<option value=74>SAMCO Esperanza Dr. Daniel Alonso Criado </option>
+<option value=73>SAMCO Gálvez Dr. Alfredo Baetti</option>
+<option value=81>SAMCO Gobernador Gálvez Dr. Anselmo P. Gamen </option>
+<option value=76>SAMCO Las Rosas </option>
+<option value=69>SAMCO Rafaela Dr. Jaime Ferre </option>
+<option value=78>SAMCO Rufino</option>
+<option value=70>SAMCO San Cristóbal Julio César Villanueva</option>
+<option value=71>SAMCO San Javier Dr. G. Rawson </option>
+<option value=72>SAMCO San Jorge </option>
+<option value=79>SAMCO San Lorenzo Granaderos a caballo </option>
+<option value=75>SAMCO Tostado </option>
+<option value=77>SAMCO Venado Tuerto Dr. Alejandro Gutiérrez </option>
+<option value=80>SAMCO Villa Constitución Dr. Juan Esteban Milich </option>
+<option value=68>SAMCO Villa Ocampo</option>
+<option value=84>SAMCO ZONA SALUD I</option>
+<option value=85>SAMCO ZONA SALUD II</option>
+<option value=86>SAMCO ZONA SALUD III</option>
+<option value=87>SAMCO ZONA SALUD IV</option>
+<option value=92>SAMCO ZONA SALUD IX</option>
+<option value=88>SAMCO ZONA SALUD V</option>
+<option value=89>SAMCO ZONA SALUD VI</option>
+<option value=90>SAMCO ZONA SALUD VII</option>
+<option value=91>SAMCO ZONA SALUD VIII</option>
+<option value=124>Santa Fe Gas y Energías Renovables SAPEM</option>
+<option value=102>Secretaría de Estado de Ciencia, Tecnología e Innovación</option>
+<option value=61>Secretaría de Estado de Derechos Humanos</option>
+<option value=134>Secretaría de Estado de Igualdad de Género</option>
+<option value=112>Secretaría de Estado de la Energía</option>
+<option value=63>Secretaría de Estado de Medio Ambiente y Des. Sustentable</option>
+<option value=15>Secretaría de Estado de Promoción Comunitaria</option>
+<option value=13>Secretaría de Estado de Trabajo y Seguridad Social</option>
+<option value=111>Secretaría de Estado del Hábitat</option>
+<option value=19>Servicio de Catastro e Información Territorial</option>
+<option value=148003>Servicio Prov. de Agua Potable y Saneamiento Rural SPAR (MOP)</option>
+<option value=47>Servicio Provincial de Agua Potable y Saneamiento Rural (SPAR)</option>
+<option value=114>Servicio Público de la Defensa Penal</option>
+<option value=103>Sindicatura General de la Provincia</option>
+<option value=62>Tesorería General de la Provincia</option>
+<option value=9>Tribunal de Cuentas de la Provincia</option>
+<option value=110>Túnel Subfluvial</option>
+<option value=66>UEP (Programa de Saneamiento de las Pcias. Argentinas) (HACIENDA)</option>
+<option value=145>Unidad Ejecutora Biprovincial Acueducto Interprovincial SFE-CBA</option>
+<option value=152>Unidad Ejecutora de Infraestructura</option>
+<option value=60>Unidad Ejecutora de Recup de la Emergencia Hídrica y Pluvial</option>
+</select>      </select></td>
+<td width="8%" >&nbsp;</td>	  
+</tr>
+<tr>
+		<td width="2%"></td>
+		<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Desde:</td>
+		<td colspan="2" width="78%">
+  		<input name="dia_ini" size="2" maxlength="2" value="01">
+      	<SELECT name="mes_ini">
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form2.elements["mes_ini"].selectedIndex = ((08) - 1);
+		  document.form2.elements["mes_ini"].options[document.form2.elements["mes_ini"].selectedIndex].selected;
+		</script>
+  		<input name="anio_ini" size="4" maxlength="4" value="2025">&nbsp;&nbsp;al&nbsp;&nbsp;
+		<input name="dia_fin" size="2" maxlength="2" value="20">
+      	<SELECT class="seleccion" name="mes_fin">
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form2.elements["mes_fin"].selectedIndex = ((08) - 1);
+		  document.form2.elements["mes_fin"].options[document.form2.elements["mes_fin"].selectedIndex].selected;
+		</script>
+  		<input name="anio_fin" size="4" maxlength="4" value="2025">
+		&nbsp;&nbsp;&nbsp;&nbsp;<img src="imagenes/search.gif">
+		<input type="hidden" name="opcion" value="opcion2"> 
+		<input class="boton" type="submit" name="listado2" value="Resultados" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'"o"];">
+</td>
+</tr>
+<tr>
+<td colspan="4">&nbsp;</td>
+</tr>
+<tr BGCOLOR="#8FCBCA">
+	 <td colspan="4"></td>
+	 <TD></TD><TD></TD>
+</tr>	
+</table>
+</form>
+</div>
+
+<!---------------------------------------------------------------------------------------------------->
+<table width="90%" border="0" cellspacing="0" cellpadding="0" align="center">
+	<tr><td colspan="4">&nbsp;</td></tr>
+	<tr>
+		<td align="left" valign="top" colspan="4">
+      <table width='95%'><tr><td><img src="imagenes/flecha.gif"><b><a name="tema"></a>4) Por Tema </b></td></tr></table></td>
+	</tr>
+	<tr><td colspan="4">&nbsp;</td></tr>
+</table>
+
+<div align="center">
+<table align="center" width="90%" border="0" cellspacing="0" cellpadding="0" bgcolor="#EFF7FF">
+<tr BGCOLOR="#8FCBCA">
+	<td colspan="4"><hr color="#EFF7FF" ></td>
+	<td><img src="imagenes/bullethelp.gif"></td>
+	<td>&nbsp;</td>
+</tr>	
+<tr>
+<td width="2%"></td>
+<td colspan="3">Seleccione el Tema, la Jurisdicción, la fecha de emisión desde-hasta y presione el botón Consultar 
+para obtener los resultados.</td>
+</tr>
+<tr><td colspan="4">&nbsp;</td></tr>
+<tr>
+<form name="form4" method="POST" action="listado_menu_detalle.php">
+<td width="2%"></td>
+<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tema:</td>
+<td width="70%">
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+      	<select name="tema" style= "width:372px;">
+        <option value=0></option>
+<option value=179>Abonar</option>
+<option value=91>Accidente de Trabajo</option>
+<option value=95>Acciones Judiciales</option>
+<option value=279>Acciones Legales (Fisc.Est.)</option>
+<option value=145>Acepta</option>
+<option value=171>Acordar por ancianidad</option>
+<option value=172>Acordar por invalidez</option>
+<option value=173>Acordar por Madre</option>
+<option value=174>Acordar por menores</option>
+<option value=393>Acta Acuerdo</option>
+<option value=423>Acta de Neutralización</option>
+<option value=13>Actualización Monetaria</option>
+<option value=267>Acuerdo</option>
+<option value=109>Ad Referendum</option>
+<option value=105>Adhesiones</option>
+<option value=394>Adicional de Obra</option>
+<option value=358>Adicional Especial</option>
+<option value=425>Adicional por Antigüedad</option>
+<option value=254>Adicional por Titulo</option>
+<option value=128>Adjudicaciones</option>
+<option value=376>Admite Reclamos</option>
+<option value=377>Admite Recursos</option>
+<option value=414>Admitir inscripción</option>
+<option value=443>Adopción</option>
+<option value=440>Adoptar medida</option>
+<option value=69>Adscripciones</option>
+<option value=259>Afectacion Bienes</option>
+<option value=395>Afectar a Servidumbre</option>
+<option value=216>Afectar Personal</option>
+<option value=204>Agencias de Vigilancias</option>
+<option value=35>Alquileres</option>
+<option value=263>Amparos</option>
+<option value=280>Amplia Decreto</option>
+<option value=339>Amplía, Modifica Decisorio</option>
+<option value=391>Ampliación de plazos </option>
+<option value=138>Ampliacion Plazo Obra</option>
+<option value=225>Ampliar cálculo de recursos</option>
+<option value=220>Ampliar Funciones</option>
+<option value=4>Anticipo de Fondos</option>
+<option value=432>Anula</option>
+<option value=127>Ap. Pliegos</option>
+<option value=118>Aplicación Multa</option>
+<option value=411>Aportes No Reintegrables</option>
+<option value=281>Apoyo Economico</option>
+<option value=444>Aprobar Pliego</option>
+<option value=102>Aprueba</option>
+<option value=431>Aprueba Actualización</option>
+<option value=422>Aprueba circular</option>
+<option value=430>Aprueba Documentación Técnica</option>
+<option value=428>Aprueba Obra</option>
+<option value=416>Aprueba Padrones</option>
+<option value=426>Aprueba planillas - INDEC</option>
+<option value=265>Arbitraje</option>
+<option value=282>Archivo (Reglamentacion)</option>
+<option value=194>Archivo de actuaciones</option>
+<option value=237>Art. 108</option>
+<option value=201>Ascenso</option>
+<option value=441>Asignación de Fondos</option>
+<option value=362>Asignación de funciones</option>
+<option value=136>Asignar</option>
+<option value=135>Asignar definitivamente en Compra-Venta</option>
+<option value=370>Asignar en Compra-Venta</option>
+<option value=283>Asueto - Receso</option>
+<option value=420>Asumir competencia</option>
+<option value=433>Audiencia</option>
+<option value=43>Auditorias</option>
+<option value=142>Auspicia</option>
+<option value=29>Automotores</option>
+<option value=88>Autoridades</option>
+<option value=229>Autoridades de SAMCOS</option>
+<option value=103>Autoriza</option>
+<option value=285>Autoriza Ausentarse</option>
+<option value=286>Autoriza Compra</option>
+<option value=287>Autoriza Pago</option>
+<option value=288>Autoriza Viaje</option>
+<option value=188>Autorización Rifas</option>
+<option value=206>Autos</option>
+<option value=289>Autos Oficiales (movilidad)</option>
+<option value=290>Autoseguro</option>
+<option value=189>Baja</option>
+<option value=215>Baja Establecimiento de Salud</option>
+<option value=396>Balance Conforme a Obra</option>
+<option value=16>Balances</option>
+<option value=115>Banco Nacion</option>
+<option value=116>Banco Santa Fe SAPEM</option>
+<option value=10>Becas</option>
+<option value=65>Becas Pasantias</option>
+<option value=211>Beneficio de excepción</option>
+<option value=261>Beneficio de excepcion por amparo</option>
+<option value=260>Beneficio de excepcion por reintegro</option>
+<option value=262>Beneficio de excepcion por transplante</option>
+<option value=15>Bonificaciones</option>
+<option value=390>Bonos Previsionales</option>
+<option value=291>Calendario Impositivo</option>
+<option value=429>Califica como empresa</option>
+<option value=133>Cancelación Deudas</option>
+<option value=359>Carga Horaria</option>
+<option value=71>Cargos</option>
+<option value=63>Categorias</option>
+<option value=448>Categorizar</option>
+<option value=256>Caza de Animales</option>
+<option value=292>Cesante para jubilarse</option>
+<option value=294>Cesante por incapacidad fisica</option>
+<option value=293>Cesante por incompatibilidad</option>
+<option value=295>Cesante por medida disciplinaria</option>
+<option value=73>Cesantias</option>
+<option value=434>Cierre de Expediente</option>
+<option value=436>Cierre Definitivo</option>
+<option value=296>Clasificadores</option>
+<option value=233>Clausura Estab. de Salud</option>
+<option value=208>Cobro judicial</option>
+<option value=83>Comisión</option>
+<option value=52>Comision de Cuentas</option>
+<option value=397>Comisión de Estudios</option>
+<option value=438>Comisión de Servicios</option>
+<option value=398>Comisión Recepción Obra</option>
+<option value=297>Comité de cuencas</option>
+<option value=36>Comodatos</option>
+<option value=222>Compensación mensual sustituviva</option>
+<option value=379>Compensación salarial</option>
+<option value=298>Complementaria de Presupuesto</option>
+<option value=25>Compras</option>
+<option value=236>Compulsa de Precios</option>
+<option value=147>Computa</option>
+<option value=168>Computo Diferenciado</option>
+<option value=113>Comunas</option>
+<option value=154>Concede</option>
+<option value=121>Concesión Extracción Arena</option>
+<option value=266>Concilicacion</option>
+<option value=44>Conclusion Auditoria</option>
+<option value=51>Conclusion Juicio Responsabilidad</option>
+<option value=54>Conclusión Sumario</option>
+<option value=26>Concurso de precios</option>
+<option value=181>Concurso Preventivo</option>
+<option value=62>Concursos</option>
+<option value=299>Confirma personal</option>
+<option value=251>Confirmacion</option>
+<option value=106>Conmuta penas</option>
+<option value=365>Considerar enfermedad laboral</option>
+<option value=399>Contratación Directa</option>
+<option value=27>Contrataciones</option>
+<option value=203>Contrato de Locación</option>
+<option value=79>Contratos de Trabajo</option>
+<option value=241>Convalidar</option>
+<option value=450>Convenio marco</option>
+<option value=38>Convenios</option>
+<option value=5>Coparticipación</option>
+<option value=264>Costas Judiciales</option>
+<option value=239>Cotizacion de Precios</option>
+<option value=301>Crea y finaliza comisión, comité</option>
+<option value=300>Creación de cuenta</option>
+<option value=302>Creación de organismo</option>
+<option value=195>Crear (Comisión, Consejo, etc)</option>
+<option value=382>Crear Programa de Salud</option>
+<option value=9>Creditos</option>
+<option value=182>Créditos Rotativos</option>
+<option value=435>Cuentas Corrientes</option>
+<option value=18>Cuentas de Inversion</option>
+<option value=400>Cuotas Societarias</option>
+<option value=381>Dar de Baja</option>
+<option value=155>Declara</option>
+<option value=97>Declara de Interés</option>
+<option value=238>Declara desierta</option>
+<option value=87>Declaración Jurada Patrimonial</option>
+<option value=317>Decreto - Acuerdo 2695/83</option>
+<option value=304>Decretos varios</option>
+<option value=94>Deja sin efecto</option>
+<option value=384>Delegar</option>
+<option value=176>Denegar</option>
+<option value=234>Denominación</option>
+<option value=305>Depósito Judicial</option>
+<option value=196>Depósitos</option>
+<option value=306>Deroga leyes</option>
+<option value=231>Derogar</option>
+<option value=129>Desadjudicaciones</option>
+<option value=380>Desafectar</option>
+<option value=146>Desestima</option>
+<option value=312>Designa personal político, asesores</option>
+<option value=311>Designa personal temporario(Contrato, Reemplazo, B</option>
+<option value=313>Designa planta permanente</option>
+<option value=314>Designa por ascenso</option>
+<option value=310>Designa por cambio de escalafón</option>
+<option value=307>Designa por promoción automática</option>
+<option value=308>Designa por reintegro, reincorporación</option>
+<option value=309>Designa por reubicación funcional</option>
+<option value=315>Designa por traslado</option>
+<option value=316>Designa representantes</option>
+<option value=361>Designac. Personal Transit. - art. 9º Ley Nº 8525</option>
+<option value=357>Designacion Personal Suplente - Interino</option>
+<option value=356>Designacion Personal Suplente - Reemplazante</option>
+<option value=74>Designaciones</option>
+<option value=202>Destitución</option>
+<option value=8>Deudas</option>
+<option value=454>DIFERENCIA SALARIAL</option>
+<option value=446>Discapacidad</option>
+<option value=151>Dispone</option>
+<option value=235>Distribucion de Fondos</option>
+<option value=111>Docentes</option>
+<option value=37>Donaciones</option>
+<option value=318>Elecciones</option>
+<option value=7>Embargos</option>
+<option value=12>Emergencia</option>
+<option value=47>Emplazamiento</option>
+<option value=107>Enconmienda Despacho</option>
+<option value=207>Encuadre Legal</option>
+<option value=319>Energía</option>
+<option value=200>Escalafón</option>
+<option value=320>Escritura</option>
+<option value=110>Escuelas</option>
+<option value=250>Establecer</option>
+<option value=59>Estructura</option>
+<option value=104>Excepciones</option>
+<option value=392>Exhortar</option>
+<option value=92>Exoneracion</option>
+<option value=33>Expropiación</option>
+<option value=108>Facultades</option>
+<option value=86>Feria TCP</option>
+<option value=85>Feriados</option>
+<option value=252>Fideicomiso</option>
+<option value=271>Fiesta, Exposiciones y Ferias</option>
+<option value=221>Fijar Fecha</option>
+<option value=125>Fondo Estimulo</option>
+<option value=223>Fondo Fijo</option>
+<option value=418>Fondo para atención de necesidades inmediata-FANI</option>
+<option value=3>Fondos Nacionales</option>
+<option value=249>Gasto de Funcionamiento</option>
+<option value=14>Gastos</option>
+<option value=217>Gestion Directa</option>
+<option value=385>Gratificación Decreto Nº 1533/07</option>
+<option value=166>Haberes devengados</option>
+<option value=227>Habilitar</option>
+<option value=214>Habilitar Laboratorios - Establecimiento Salud</option>
+<option value=276>Hacer Lugar Reclamo</option>
+<option value=137>Homologación</option>
+<option value=273>Honorarios profesionales</option>
+<option value=303>Huesped de honor-Monumento histórico</option>
+<option value=257>Impacto Ambiental</option>
+<option value=141>Impone</option>
+<option value=19>Impuestos</option>
+<option value=387>Incapacidad laboral</option>
+<option value=89>Incompatibilidad</option>
+<option value=437>Incorporar</option>
+<option value=213>Incorporar Profesionales - CUDAIO</option>
+<option value=93>Indemnizacion</option>
+<option value=421>Iniciar actuaciones</option>
+<option value=32>Inmueble</option>
+<option value=447>Inscribir</option>
+<option value=321>Insistencia</option>
+<option value=401>Inspección de Obra</option>
+<option value=258>Instalacion Lineas Telefonicas</option>
+<option value=455>INSTRUIR</option>
+<option value=369>Instruir Sumario Adm.</option>
+<option value=198>Interes Provincial</option>
+<option value=20>Intereses</option>
+<option value=49>Interlocutoria</option>
+<option value=355>Intervencion de Fiscalia de Estado</option>
+<option value=224>Intervención SAMCOS</option>
+<option value=48>Intimatoria</option>
+<option value=248>Inversiones</option>
+<option value=247>Inversiones Agropecuarias</option>
+<option value=156>Jubilación Ordinaria</option>
+<option value=159>Jubilación ordinaria anticipada Ley 11.887</option>
+<option value=158>Jubilación por Edad Avanzada</option>
+<option value=157>Jubilación por Invalidez</option>
+<option value=77>Jubilaciones</option>
+<option value=270>Juicio</option>
+<option value=50>Juicio de Responsabilidad</option>
+<option value=199>Junta Ad Hod</option>
+<option value=322>Junta calificación policial</option>
+<option value=150>Justifica</option>
+<option value=232>Ley 12106</option>
+<option value=323>Ley de ministerios</option>
+<option value=375>Ley Nª 12709</option>
+<option value=325>Leyes varias</option>
+<option value=326>Leyes vetadas</option>
+<option value=327>Licencia especial</option>
+<option value=90>Licencias</option>
+<option value=445>Licitación Acelerada</option>
+<option value=328>Licitación de Obras</option>
+<option value=24>Licitacion privada</option>
+<option value=23>Licitacion publica</option>
+<option value=255>Lineas Telefonicas</option>
+<option value=78>Locación de Servicios</option>
+<option value=114>Loteria</option>
+<option value=453>MEDIDA CAUTELAR</option>
+<option value=442>Medida de protección excepcional</option>
+<option value=117>Ministerios</option>
+<option value=242>Misiones al exterior</option>
+<option value=337>Mod.Pres. Amplia Partida</option>
+<option value=336>Mod.Pres. Autoriza Pago</option>
+<option value=331>Mod.Pres. Bs.Capital</option>
+<option value=332>Mod.Pres. Compensación partida</option>
+<option value=333>Mod.Pres. Crea partida</option>
+<option value=338>Mod.Pres. Fondos Nacionales</option>
+<option value=330>Mod.Pres. Gastos de Funcionamiento</option>
+<option value=334>Mod.Pres. Horas Extras</option>
+<option value=335>Mod.Pres. Obras</option>
+<option value=329>Modif. Presupuesto</option>
+<option value=98>Modifica</option>
+<option value=451>Modificación planta de cargos</option>
+<option value=2>Modificacion Presupuestaria</option>
+<option value=31>Movilidad</option>
+<option value=170>Multa</option>
+<option value=112>Municipalidades</option>
+<option value=148>No Computa</option>
+<option value=167>No hacer lugar</option>
+<option value=149>No Justifica</option>
+<option value=55>Notificaciones</option>
+<option value=34>Obras</option>
+<option value=124>Obras Comunas</option>
+<option value=122>Obras Empresa</option>
+<option value=123>Obras Municipalidad</option>
+<option value=402>Orden de Compra Complementaria</option>
+<option value=144>Ordena</option>
+<option value=340>Ordenes de pago</option>
+<option value=56>Organismos</option>
+<option value=153>Otorga</option>
+<option value=191>Pago Derivaciones</option>
+<option value=268>Pago en Cuotas</option>
+<option value=192>Pago Honorarios Médicos - CUDAIO</option>
+<option value=193>Pago honorarios Médicos-Sanatoriales</option>
+<option value=383>Pago Horas Extras</option>
+<option value=341>Paritaria</option>
+<option value=388>Partida de  racionamiento</option>
+<option value=205>Partida Especial</option>
+<option value=386>Pasantías</option>
+<option value=342>Patrimonio</option>
+<option value=243>PEA</option>
+<option value=160>Pensión</option>
+<option value=275>Pension Malvinas</option>
+<option value=343>Pensiones graciables</option>
+<option value=183>Permisionarios</option>
+<option value=126>Permutas</option>
+<option value=344>Persona jurídica</option>
+<option value=58>Personal</option>
+<option value=66>Personal transferido Bco. Sta. Fe</option>
+<option value=452>Personería deportiva</option>
+<option value=219>Plan Forestal Santafesino</option>
+<option value=345>Planes de Estudio</option>
+<option value=389>Plazo Fijo</option>
+<option value=346>Poder Legislativo (reglamentación)</option>
+<option value=417>Política Arancelaría</option>
+<option value=415>Política Salarial</option>
+<option value=246>PPASS</option>
+<option value=6>Prestamos</option>
+<option value=1>Presupuesto</option>
+<option value=348>Programa de Gobierno</option>
+<option value=184>Programación de Sorteos</option>
+<option value=244>PROGRAMAS</option>
+<option value=120>Promoción Industrial</option>
+<option value=96>Promulga Ley</option>
+<option value=152>Prorroga</option>
+<option value=364>Prorrogar plazos</option>
+<option value=245>PROSONU</option>
+<option value=212>Provision de elementos médicos</option>
+<option value=403>Proyecto Electrificación</option>
+<option value=28>Publicidad</option>
+<option value=99>Ratifica</option>
+<option value=163>Reajuste</option>
+<option value=374>Reanudar plazos suspendidos</option>
+<option value=132>Recep. Definitiva</option>
+<option value=131>Recep. Parcial</option>
+<option value=130>Recep. Provisoria</option>
+<option value=143>Rechaza</option>
+<option value=363>Rechaza Recursos - Reclamos</option>
+<option value=419>Recomienda</option>
+<option value=101>Reconoce</option>
+<option value=349>Reconoce gasto (auto, alquiler, viaje)</option>
+<option value=350>Reconoce monto (publicidad, devolución impuestos)</option>
+<option value=186>Reconoce Premios</option>
+<option value=366>Reconocer Autoridades de SAMCOs</option>
+<option value=368>Reconocer Consejo de Adm. de Hospitales</option>
+<option value=367>Reconocer Consejo de Adm. de SAMCOs</option>
+<option value=161>Reconocimiento de Servicios</option>
+<option value=162>Reconocimientos de Deudas</option>
+<option value=100>Rectifica</option>
+<option value=57>Recurso</option>
+<option value=404>Redet. Precios Definitiva</option>
+<option value=405>Redet. Precios Provisoria</option>
+<option value=372>Refinanciacion de Deuda</option>
+<option value=351>Refrendo Legislativo</option>
+<option value=449>Refuerzo Extraordinario</option>
+<option value=67>Régimen disciplinario</option>
+<option value=409>Registro de Desarmadero</option>
+<option value=410>Registro de Mediadores Penales</option>
+<option value=274>Registro de Operadores y Generadores</option>
+<option value=197>Registro Notarial</option>
+<option value=22>Registros Contables</option>
+<option value=352>Reglamenta Decreto</option>
+<option value=353>Reglamenta Ley</option>
+<option value=39>Reglamentacion</option>
+<option value=40>Reglamentacion TCP</option>
+<option value=164>Reinclusión</option>
+<option value=272>Reintegro de gastos</option>
+<option value=371>Reintegros</option>
+<option value=17>Rendiciones de Cuentas</option>
+<option value=190>Renovacion Autorizacion para Funcionar</option>
+<option value=406>Renovar Contrato</option>
+<option value=228>Renovar Habilitacion</option>
+<option value=407>Renovar Licencia Software</option>
+<option value=373>Renuncia por Jubilacion</option>
+<option value=70>Renuncias</option>
+<option value=230>Reparacion Extraordinaria Ley 12183</option>
+<option value=175>Representante</option>
+<option value=169>Res. Conjunta</option>
+<option value=408>Rescisión</option>
+<option value=439>Resolver</option>
+<option value=412>Responsable Cuenta Bancaria</option>
+<option value=75>Retiro  obligatorio</option>
+<option value=76>Retiros Voluntarios</option>
+<option value=177>Revocar</option>
+<option value=226>Sancionar</option>
+<option value=240>Sancionar con apercibimiento</option>
+<option value=139>Seguro</option>
+<option value=360>Seguro Carné</option>
+<option value=424>Seguro de Caución</option>
+<option value=218>Seguro de Salud Provincial</option>
+<option value=165>Sentencia</option>
+<option value=413>Servicio Policia Adicional</option>
+<option value=82>Servicios Extraordinarios</option>
+<option value=72>Sesiones</option>
+<option value=185>Sponsorizaciones</option>
+<option value=61>Subrogancias</option>
+<option value=11>Subsidios</option>
+<option value=84>Sueldos</option>
+<option value=53>Sumarios</option>
+<option value=209>Suplemento por incompatibilidad</option>
+<option value=269>Suplemento por riesgo profesional</option>
+<option value=253>Suplemento por Toxicomania</option>
+<option value=178>Suspender</option>
+<option value=378>Suspender plazos (p/ instucción sumarial)</option>
+<option value=140>Sustitución Fondos de Reparos</option>
+<option value=187>Tarifas</option>
+<option value=354>Texto ordenado</option>
+<option value=119>Transferencia</option>
+<option value=30>Transporte</option>
+<option value=68>Traslados</option>
+<option value=64>Vacante</option>
+<option value=81>Viajes</option>
+<option value=80>Viaticos</option>
+<option value=277>Vuelos</option>
+</select>      </select></td>
+<td width="8%" >&nbsp;</td>	  
+</tr>
+<td width="2%"></td>
+<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jursidicción:</td>
+<td width="70%">
+      <select name="jurisdiccion" style= "width:372px;">
+        <option value=18>Adminstración Provincial de Impuestos</option>
+<option value=10>Aeropuerto Internacional de Rosario</option>
+<option value=125>Aeropuerto Sauce Viejo - Ente Autárquico</option>
+<option value=104>Agencia Santafesina de Seguridad Alimentaria</option>
+<option value=126>Aguas Santafesinas S.A.</option>
+<option value=147002>APRAD LEY 13579</option>
+<option value=26>Banco de Santa Fe SAPEM (e.l.)</option>
+<option value=4>Caja de Asistencia Social (Lotería)</option>
+<option value=20>Caja de Jubilaciones y Pensiones de la Provincia</option>
+<option value=14>Caja Ley 5110 - Dirección Provincial</option>
+<option value=49>Cámara de Diputados</option>
+<option value=48>Cámara de Senadores</option>
+<option value=123>Centro de Especialidades Médicas Ambulatorias de Santa Fe-CEMAFE</option>
+<option value=37>Colonia Psiquiátrica Dr. Irigoyen Freyre - Oliveros</option>
+<option value=50>Defensoría del Pueblo</option>
+<option value=64>Dirección General de Bromatología y Química</option>
+<option value=23>Dirección Provincial de Vialidad</option>
+<option value=21>Dirección Provincial de Vivienda y Urbanismo</option>
+<option value=24>Empresa Provincial de la Energía (EPE)</option>
+<option value=25>Ente Regulador de Servicios Sanitarios(ENRESS)</option>
+<option value=11>Fiscalía de Estado</option>
+<option value=148001>Fondo KUWAIT para el Desarrollo Económico Árabe (MOP)</option>
+<option value=59>Hospital Agudo Ávila - Rosario</option>
+<option value=56>Hospital Central - Reconquista</option>
+<option value=121>Hospital Ceres</option>
+<option value=57>Hospital de Helvecia</option>
+<option value=43>Hospital de Niños Dr. Orlando Alassia - Santa Fe</option>
+<option value=35>Hospital de Niños Ricardo Gutiérrez (Residual) - Santa Fe</option>
+<option value=40>Hospital de Niños Zona Norte - Rosario</option>
+<option value=41>Hospital de Rehabilitación Dr. Vera Candioti - Santa Fe</option>
+<option value=144>Hospital de San Javier Dr. Guillermo Rawson</option>
+<option value=58>Hospital de Vera</option>
+<option value=42>Hospital del Centenario - Rosario</option>
+<option value=122>Hospital Dr. Alejandro Gutiérrez - Venado Tuerto</option>
+<option value=36>Hospital Escuela Eva Perón - G.Baigorria</option>
+<option value=143>Hospital Especializado Oncología José Bernardo Iturraspe</option>
+<option value=146>Hospital General San Martín de Firmat</option>
+<option value=39>Hospital Geriátrico - Rosario</option>
+<option value=31>Hospital Iturraspe - Santa Fe</option>
+<option value=30>Hospital José María Cullen - Santa Fe</option>
+<option value=135>Hospital Julio César Villanueva - San Cristóbal</option>
+<option value=32>Hospital Protomédico Dr. Manuel Rodríguez - Santa Fe</option>
+<option value=38>Hospital Provincial - Rosario</option>
+<option value=45>Hospital Provincial San Carlos - Casilda</option>
+<option value=33>Hospital Psiquiátrico Mira y López - Santa Fe</option>
+<option value=44>Hospital San José - Cañada de Gómez</option>
+<option value=34>Hospital Sayago - Santa Fe</option>
+<option value=16>Instituto Autárquico Provincial de Industrias Penitenciarias</option>
+<option value=22>Instituto Autárquico Provincial de Obra Social</option>
+<option value=115>Laboratorio Industrial Farmacéutico S.E</option>
+<option value=46>Laboratorio Productor de Fármacos Medicinales S.E.</option>
+<option value=147001>LEY 12969 BOMBEROS</option>
+<option value=100>Ministerio de Aguas Servicios Públicos y Medio Ambiente</option>
+<option value=133>Ministerio de Ambiente y Cambio Climático</option>
+<option value=54>Ministerio de Asuntos Hídricos</option>
+<option value=118>Ministerio de Ciencia, Tecnología e Innovación Productiva</option>
+<option value=132>Ministerio de Cultura</option>
+<option value=149>Ministerio de Desarrollo Productivo</option>
+<option value=95>Ministerio de Desarrollo Social</option>
+<option value=97>Ministerio de Economía</option>
+<option value=5>Ministerio de Educación</option>
+<option value=127>Ministerio de Gestión Pública</option>
+<option value=147>Ministerio de Gobierno e Innovación Pública</option>
+<option value=96>Ministerio de Gobierno y Reforma del Estado</option>
+<option value=2>Ministerio de Gobierno, Justicia y Culto</option>
+<option value=137>Ministerio de Gobierno, Justicia y Derechos Humanos</option>
+<option value=128>Ministerio de Gobierno, Justicia, Derechos Humanos y Diversidad</option>
+<option value=3>Ministerio de Hacienda y Finanzas</option>
+<option value=150>Ministerio de Igualdad y Desarrollo Humano</option>
+<option value=136>Ministerio de Igualdad, Género y Diversidad</option>
+<option value=116>Ministerio de Infraestructura y Transporte</option>
+<option value=129>Ministerio de Infraestructura, Servicios Públicos y Hábitat</option>
+<option value=101>Ministerio de Innovación y Cultura</option>
+<option value=93>Ministerio de Justicia y Derechos Humanos</option>
+<option value=151>Ministerio de Justicia y Seguridad</option>
+<option value=8>Ministerio de la Producción</option>
+<option value=119>Ministerio de Medio Ambiente</option>
+<option value=148>Ministerio de Obras Públicas</option>
+<option value=117>Ministerio de Obras Públicas (hasta 2019)</option>
+<option value=7>Ministerio de Obras, Servicios Públicos y Vivienda</option>
+<option value=130>Ministerio de Producción, Ciencia y Tecnología</option>
+<option value=6>Ministerio de Salud</option>
+<option value=94>Ministerio de Seguridad</option>
+<option value=98>Ministerio de Trabajo y Seguridad Social</option>
+<option value=131>Ministerio de Trabajo, Empleo y Seguridad Social</option>
+<option value=99>Ministerio Obras Públicas y Vivienda</option>
+<option value=113>Ministerio Público de la Acusación</option>
+<option value=1>Poder Ejecutivo - Gobernación</option>
+<option value=17>Poder Judicial de la Provincia</option>
+<option value=51>Programa Materno Infantil (PROMIN)</option>
+<option value=120>Radio y Televisión Santafesina Sociedad del Estado</option>
+<option value=147003>REGISTRO CIVIL</option>
+<option value=82>SAMCO Carcarañá Dr. Carlos Goytia </option>
+<option value=74>SAMCO Esperanza Dr. Daniel Alonso Criado </option>
+<option value=73>SAMCO Gálvez Dr. Alfredo Baetti</option>
+<option value=81>SAMCO Gobernador Gálvez Dr. Anselmo P. Gamen </option>
+<option value=76>SAMCO Las Rosas </option>
+<option value=69>SAMCO Rafaela Dr. Jaime Ferre </option>
+<option value=78>SAMCO Rufino</option>
+<option value=70>SAMCO San Cristóbal Julio César Villanueva</option>
+<option value=71>SAMCO San Javier Dr. G. Rawson </option>
+<option value=72>SAMCO San Jorge </option>
+<option value=79>SAMCO San Lorenzo Granaderos a caballo </option>
+<option value=75>SAMCO Tostado </option>
+<option value=77>SAMCO Venado Tuerto Dr. Alejandro Gutiérrez </option>
+<option value=80>SAMCO Villa Constitución Dr. Juan Esteban Milich </option>
+<option value=68>SAMCO Villa Ocampo</option>
+<option value=84>SAMCO ZONA SALUD I</option>
+<option value=85>SAMCO ZONA SALUD II</option>
+<option value=86>SAMCO ZONA SALUD III</option>
+<option value=87>SAMCO ZONA SALUD IV</option>
+<option value=92>SAMCO ZONA SALUD IX</option>
+<option value=88>SAMCO ZONA SALUD V</option>
+<option value=89>SAMCO ZONA SALUD VI</option>
+<option value=90>SAMCO ZONA SALUD VII</option>
+<option value=91>SAMCO ZONA SALUD VIII</option>
+<option value=124>Santa Fe Gas y Energías Renovables SAPEM</option>
+<option value=102>Secretaría de Estado de Ciencia, Tecnología e Innovación</option>
+<option value=61>Secretaría de Estado de Derechos Humanos</option>
+<option value=134>Secretaría de Estado de Igualdad de Género</option>
+<option value=112>Secretaría de Estado de la Energía</option>
+<option value=63>Secretaría de Estado de Medio Ambiente y Des. Sustentable</option>
+<option value=15>Secretaría de Estado de Promoción Comunitaria</option>
+<option value=13>Secretaría de Estado de Trabajo y Seguridad Social</option>
+<option value=111>Secretaría de Estado del Hábitat</option>
+<option value=19>Servicio de Catastro e Información Territorial</option>
+<option value=148003>Servicio Prov. de Agua Potable y Saneamiento Rural SPAR (MOP)</option>
+<option value=47>Servicio Provincial de Agua Potable y Saneamiento Rural (SPAR)</option>
+<option value=114>Servicio Público de la Defensa Penal</option>
+<option value=103>Sindicatura General de la Provincia</option>
+<option value=62>Tesorería General de la Provincia</option>
+<option value=9>Tribunal de Cuentas de la Provincia</option>
+<option value=110>Túnel Subfluvial</option>
+<option value=66>UEP (Programa de Saneamiento de las Pcias. Argentinas) (HACIENDA)</option>
+<option value=145>Unidad Ejecutora Biprovincial Acueducto Interprovincial SFE-CBA</option>
+<option value=152>Unidad Ejecutora de Infraestructura</option>
+<option value=60>Unidad Ejecutora de Recup de la Emergencia Hídrica y Pluvial</option>
+</select>      </select></td>
+<td width="8%" >&nbsp;</td>	  
+</tr>
+
+<tr>
+		<td width="2%"></td>
+		<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Desde:</td>
+		<td colspan="2" width="78%">
+  		<input name="dia_ini" size="2" maxlength="2" value="01">
+      	<SELECT name="mes_ini">
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form4.elements["mes_ini"].selectedIndex = ((08) - 1);
+		  document.form4.elements["mes_ini"].options[document.form4.elements["mes_ini"].selectedIndex].selected;
+		</script>
+  		<input name="anio_ini" size="4" maxlength="4" value="2025">&nbsp;&nbsp;al&nbsp;&nbsp;
+		<input name="dia_fin" size="2" maxlength="2" value="20">
+      	<SELECT class="seleccion" name="mes_fin">
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form4.elements["mes_fin"].selectedIndex = ((08) - 1);
+		  document.form4.elements["mes_fin"].options[document.form4.elements["mes_fin"].selectedIndex].selected;
+		</script>
+  		<input name="anio_fin" size="4" maxlength="4" value="2025">
+		&nbsp;&nbsp;&nbsp;&nbsp;<img src="imagenes/search.gif">
+		<input type="hidden" name="opcion" value="opcion4"> 		
+		<input class="boton" type="submit" name="listado4" value="Resultados" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'"o"];">
+</td>
+</tr>
+<tr>
+<td colspan="4">&nbsp;</td>
+</tr>
+<tr BGCOLOR="#8FCBCA">
+	 <td colspan="4"></td>
+	 <td></td>	 <td></td>
+</tr>	
+</table>
+</form>
+</div>
+
+<!---------------------------------------------------------------------------------------------------->
+<table width="90%" border="0" cellspacing="0" cellpadding="0" align="center">
+	<tr><td colspan="4">&nbsp;</td></tr>
+	<tr>
+		<td align="left" valign="top" colspan="4">
+		<table width='95%'><tr><td><img src="imagenes/flecha.gif"><b><a name="contador"></a>5) Por Contador Fiscal </b></td></tr></table></td>
+	</tr>
+	<tr><td colspan="4">&nbsp;</td></tr>
+</table>
+
+<div align="center">
+<table align="center" width="90%" border="0" cellspacing="0" cellpadding="0" bgcolor="#EFF7FF">
+<tr BGCOLOR="#8FCBCA">
+	<td colspan="4"><hr color="#EFF7FF" ></td>
+	<td><img src="imagenes/bullethelp.gif"></td>
+	<td>&nbsp;</td>
+</tr>	
+<tr>
+<td width="2%"></td>
+<td colspan="3">Seleccione el Apellido-Nombre de Contador Fiscal, la fecha de emisión desde-hasta y presione el botón Consultar 
+para obtener los resultados.</td>
+</tr>
+<tr>
+<td colspan="4">&nbsp;</td>
+</tr>
+<tr>
+<form name="form5" method="POST" action="listado_menu_detalle.php">
+<td width="2%"></td>
+<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Contador Fiscal:</td>
+<td width="70%">
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">	
+	    <select name="cfiscal" style= "width:372px;">
+        <option value=2>Aguirre, Sergio Fabian</option>
+<option value=360>Ajun, Paula</option>
+<option value=298>Alconchel, Manuel Ignacio</option>
+<option value=418>Alfano, Romina Andrea</option>
+<option value=446>Arietti, María Cecilia</option>
+<option value=607>Baccega, Yanet Maribel</option>
+<option value=27>Becerra, Pablo Daniel</option>
+<option value=32>Besaccia, Juan Pablo</option>
+<option value=469>Bolcatto, María Victoria</option>
+<option value=42>Brunet, Jorge Luis</option>
+<option value=53>Carignano, Mauricio Sebastián</option>
+<option value=387>Dallaglio, Matias Hugo Alejandr</option>
+<option value=78>Defagot, Martin Ignacio</option>
+<option value=389>Dellacqua, Juan Pablo</option>
+<option value=325>Dipangrasio, Diego Raúl</option>
+<option value=391>Donda, María Laura</option>
+<option value=300>Fantini, María Lucila</option>
+<option value=390>Fassero, Laura Teresa</option>
+<option value=99>Feraudo, Ariel Luis</option>
+<option value=394>Fernández, Sandra Mariela</option>
+<option value=434>Fumo, Roberto Carlos</option>
+<option value=533>Ghisolfi, Bruno</option>
+<option value=118>Giani, Marcelo Gustavo</option>
+<option value=121>Giudici, Angel Luis</option>
+<option value=123>Godino, María Gabriela</option>
+<option value=353>Illescas, Valeria Susana</option>
+<option value=137>Ingaramo, Gustavo Marcelo</option>
+<option value=323>Izquierdo, Débora</option>
+<option value=383>Letieri Farias, Mariela Mercedes</option>
+<option value=393>López, María Agustina</option>
+<option value=152>Lotto Gómez, Karina</option>
+<option value=154>Madoery, Hector Marcelo</option>
+<option value=544>Mahieu, Josefina</option>
+<option value=528>Mancinelli, María Agustina</option>
+<option value=164>Micheletti, Eduardo Javier</option>
+<option value=392>Milt, Pablo Ariel</option>
+<option value=178>Moya, María Alejandra</option>
+<option value=184>Noriega, Marcelo Hector</option>
+<option value=397>Oitana, Marcela Alicia</option>
+<option value=400>Ordiz, Antonio Carlos G</option>
+<option value=196>Palud, Pablo Fabián</option>
+<option value=201>Pedriel, Mónica del Valle</option>
+<option value=368>Perren, Fernando Germán</option>
+<option value=211>Quintana, Claudia Patricia</option>
+<option value=395>Rabellino, Mariano Sebastián</option>
+<option value=333>Ré, Patricia Inés</option>
+<option value=499>Ricci, Lizet Daiana</option>
+<option value=223>Ringa, Maria Belen</option>
+<option value=334>Rogiano, Betania</option>
+<option value=632>Rosatti, Mercedes</option>
+<option value=241>Salzman, Diego</option>
+<option value=637>San Martin Giuliani, Gonzalo Sebastian</option>
+<option value=247>Santa Cruz, Gustavo Enrique</option>
+<option value=386>Savant, Rosana Gabriela</option>
+<option value=359>Scarafia, María Mercedes</option>
+<option value=361>Soriano, Angel Francisco</option>
+<option value=260>Tavernier, Maria del Huerto</option>
+<option value=326>Thomas, Ana Carla</option>
+<option value=265>Trejo, Maria Laura</option>
+<option value=529>Vassallo, Mauro Edgardo</option>
+<option value=521>Vicentini, Juan Pablo</option>
+<option value=343>Walpen, Dario Luis</option>
+<option value=279>Zuchiatti Riestra, Nestor Luis</option>
+<option value=0> ,  </option>
+</select>      </select></td>
+<td width="8%" >&nbsp;</td>	  
+</tr>
+<tr>
+		<td width="2%"></td>
+		<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Desde:</td>
+		<td colspan="2" width="78%">
+  		<input name="dia_ini" size="2" maxlength="2" value="01">
+      	<SELECT name="mes_ini">
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form5.elements["mes_ini"].selectedIndex = ((08) - 1);
+		  document.form5.elements["mes_ini"].options[document.form5.elements["mes_ini"].selectedIndex].selected;
+		</script>
+  		<input name="anio_ini" size="4" maxlength="4" value="2025">&nbsp;&nbsp;al&nbsp;&nbsp;
+		<input name="dia_fin" size="2" maxlength="2" value="20">
+      	<SELECT class="seleccion" name="mes_fin">
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form5.elements["mes_fin"].selectedIndex = ((08) - 1);
+		  document.form5.elements["mes_fin"].options[document.form5.elements["mes_fin"].selectedIndex].selected;
+		</script>
+  		<input name="anio_fin" size="4" maxlength="4" value="2025">
+		&nbsp;&nbsp;&nbsp;&nbsp;<img src="imagenes/search.gif">
+		<input type="hidden" name="opcion" value="opcion5"> 		
+		<input class="boton" type="submit" name="listado5" value="Resultados" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'"o"];">
+</td>
+</tr>
+<tr>
+<td colspan="4">&nbsp;</td>
+</tr>
+<tr BGCOLOR="#8FCBCA">
+	 <td colspan="4"></td>
+	 <td></td>	 <td></td>
+</tr>	
+</table>
+</form>
+</div>
+
+<! -- Botones de comando disponibles -->
+<table align="center" border="0" width="100%" height="15%">
+ <tr>
+    <td style="border-bottom: 2px dashed  #CCCCCC" align="left" valign="top" colspan="4">&nbsp;</td>
+ </tr>
+<tr>
+	<td colspan="4" align="center">
+	<form name="form6">
+		<img src="imagenes/home2.gif" width='25' height='25' align='absmiddle' border='0' alt='Menu Principal'>
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+		<input class="boton" type="submit" name="menuppal" value="Menu Principal" onClick="Anterior ()" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'"o"];">
+	</form>
+	</td>
+</tr>
+</table>
+</body>
+</html>

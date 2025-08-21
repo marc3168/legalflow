@@ -1,0 +1,489 @@
+﻿<html>
+<head>
+<title>Listado Resumen Salidas de FG</title>
+<meta http-equiv="Content-Type" content="text/html;">
+<!----------------------------------------------------------------->
+<!-- Declaracion de la pagina de estilos utilizada -->
+<link href="css/decisorios-1.css" media="screen" rel="stylesheet" type="text/css">
+<link href="css/estilos.css" rel="stylesheet" type="text/css" media="print"> 
+<!----------------------------------------------------------------->
+<SCRIPT LANGUAGE="JavaScript">
+function Anterior () 
+{
+  	document.form2.action="menu_principal.php"
+	document.form2.submit ()
+	return true
+}
+
+function Carga(valor, formulario){ 
+var febrero;
+
+if ( 0 == 0 ) {
+	febrero = 29; }
+else { febrero = 28; }
+
+  if (valor==01) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==02) { 
+   eval("document."+formulario+".elements['dia_fin'].value = febrero;"); }
+  if (valor==03) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==04) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==05) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==06) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==07) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==08) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==09) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==10) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==11) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==12) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+
+  eval("document."+formulario+".elements['mes_fin'].selectedIndex = valor - 1;");
+ // eval("document."+formulario+".elements['mes_fin'].options[document."+formulario+".elements['mes_fin'].selectedIndex].selected;";
+
+} 
+
+function verificar(val)
+{
+//if(document.form1.opcion1.checked)
+if(val == '1' || val === true)
+{
+		document.form1.cmbdelegaciones.disabled=true;	
+}	
+else
+		document.form1.cmbdelegaciones.disabled=false;	
+}
+
+function mostrar_opciones(val)
+{
+	if(val=='x')
+		document.getElementById("opcion_importe").style.display = "none";
+	
+	if(val=='a')
+		document.getElementById("opcion_importe").style.display = "none";
+	
+	if(val=='b')
+		document.getElementById("opcion_importe").style.display = "block";
+	
+	if(val=='c')
+		document.getElementById("opcion_importe").style.display = "block";
+	
+}
+
+</script>
+
+</head>
+<body bgcolor="#F0F0F0">
+
+
+<script>
+function carga_lista(formu,list_origen,list_destino,filtro,value,text){
+/* Autor : Carla Periotti */
+/* Fecha de Creaci�n:            Versi�n: 1 */
+	
+	var valor_elegido
+	var vec_filtro = new Array(); 
+	var vec_value = new Array(); 
+	var vec_text = new Array(); 
+
+    string_select="document."+formu+"." + list_origen  /*ej: document.form1.nombreselect_origen*/
+    string_select1="document."+formu+"." + list_destino 
+
+	//valor_elegido = document.form1.sistema[document.form1.sistema.selectedIndex].value
+	valor_elegido=eval(string_select + "[" + string_select + ".selectedIndex].value")
+
+/*    para quitar el ultimo cardinal	*/
+	filtro1 = filtro.substring(0,filtro.length-1);
+	value1 = value.substring(0,value.length-1);
+	text1 = text.substring(0,text.length-1);	
+
+/* separo en partes la cadena buscando las comas	*/
+	vec_filtro = filtro1.split('#'); 
+	vec_value = value1.split('#'); 
+	vec_text = text1.split('#'); 
+	
+	if (valor_elegido != 0) {
+		
+		cant_elem = vec_filtro.length		
+		cont=0
+        /* determino la longitud o cantidad de elementos de la nueva lista a cargar*/
+		for(i=0;i < cant_elem;i++){
+			if (valor_elegido==vec_filtro[i]){
+		   			cont++
+			}
+		   
+		}
+		/* le sumo 1 a cont porque le voy a agregar manualmente a la lista el elemento 'sin_datos' */
+//        cont++
+
+    	/*defino la longitud de la lista destino  ej:document.form1.barra_menu.length = cont*/
+		y=eval(string_select1+".length="+cont)
+		j=0
+
+		//cargo la lista
+		for(i=0;i<cant_elem;i++){
+
+			if (vec_filtro[i] == valor_elegido) {
+			   eval(string_select1 + ".options"+ "[" + j + "].value=vec_value["+i+"]")
+  			   eval(string_select1 + ".options"+ "[" + j + "].text=vec_text["+i+"]")
+			   j++
+			}   
+		}	
+		//luego de haber generado la lista desplegable, le agrego manualmente el elemento 'sin_datos'
+ //       eval(string_select1 + ".options" + "[" + j + "].value=0")
+// 	    eval(string_select1 + ".options" + "[" + j + "].text='sin_datos'")
+// 	    eval(string_select1 + ".options" + "[" + j + "].selected=true")		
+
+	}else{ /* valor seleccionado = 0 */
+		
+     string_select1.length = 1
+	   eval(string_select1 + ".options[0].value=0")
+ 	   eval(string_select1 + ".options[0].text='sin_datos'")
+       eval(string_select1+".options[0].selected=true")
+	}
+
+}
+/************************     Fin de la funci�n : carga_lista()      ***********************/
+</script>
+
+
+
+
+
+<div align="center">
+<font face="verdana" size="-1" color="#006699"><strong>Consulta de Decisorios con Salida de Fiscalía General</strong></font>
+</div>
+<hr noshade color=#819CBE>
+
+<!--------------------------------------------------------------------------------------->
+
+<div align="center">
+<table align="center" width="90%" border="0" cellspacing="0" cellpadding="0" bgcolor="#EFF7FF">
+<tr BGCOLOR="#8FCBCA">
+	<td colspan="4"><hr color="#EFF7FF" ></td>
+	<td><img src="imagenes/bullethelp.gif"></td>
+	<td>&nbsp;</td>
+</tr>	
+<tr>
+<td width="2%"></td>
+<td colspan="3">Este listado muestra todos los decisorios que tuvieron tratamiento en Fiscalía General, cuyas fechas de salida están dentro del rango ingresado.</td>
+</tr>
+<tr>
+<td colspan="4">&nbsp;</td>
+</tr>
+
+<tr>
+<form name="form1" method="POST" action="listado_menu_detalle_sala.php">
+<tr>
+<td width="2%"></td>
+<td width="15%" align="right">Delegaciones Fiscales:&nbsp;&nbsp;</td>
+<td width="45%" bgcolor="#FFFFDB"  style="padding:3px;">
+	<font face="Lucida Sans Unicode" size="1">
+	Usar la tecla (Ctrl o Shift) + Clic para seleccionar varias Delegaciones Fiscales 
+	o tilde la opción que desee desde las permitidas a la derecha.
+	</font>
+	<br>
+	<input type="hidden" name="p_jurisdiccion" value="24">
+	<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+	<input type="hidden" name="p_empleado" value="184">
+	<input type="hidden" name="p_oficina" value="24">
+	<input type="hidden" name="tope_df" value="90000000">
+	<input type="hidden" name="tope_fg" value="180000000">
+	<select name="cmbdelegaciones[]" id="cmbdelegaciones" multiple size=5 style="width=390px" onFocus="siguienteCampo ='dia_ini';">
+		<option value=437>DF.  Ambiente y Cambio Climático</option>
+<option value=10>DF. Aeropuerto Internacional Rosario</option>
+<option value=428>DF. Aeropuerto Sauce Viejo</option>
+<option value=429>DF. Aguas Santafesinas S.A.</option>
+<option value=18>DF. API</option>
+<option value=392>DF. ASSAL</option>
+<option value=55>DF. Asuntos Hídricos</option>
+<option value=26>DF. Bco SF SAPEM</option>
+<option value=272>DF. Bromatologia y Quimica</option>
+<option value=20>DF. Caja Jubilaciones</option>
+<option value=4>DF. CAS Loteria</option>
+<option value=19>DF. Catastro</option>
+<option value=425>DF. CEMAFE</option>
+<option value=37>DF. Colonia Psiquiatrica Dr. Irigoyen Freyre - Oliveros</option>
+<option value=436>DF. Cultura</option>
+<option value=50>DF. Defensoria del Pueblo</option>
+<option value=453>DF. Desarrollo Productivo</option>
+<option value=65>DF. DIPOS</option>
+<option value=49>DF. Diputados</option>
+<option value=5>DF. Educacion</option>
+<option value=25>DF. ENRESS</option>
+<option value=401>DF. Ente Zona Franca Santafesina</option>
+<option value=24>DF. EPE</option>
+<option value=299>DF. EPE (Urquiza)</option>
+<option value=52>DF. EPE Rosario</option>
+<option value=399>DF. EPE SFE-RAF</option>
+<option value=11>DF. Fiscalia de Estado</option>
+<option value=431>DF. Gestión Pública</option>
+<option value=451>DF. Gobierno e Innovación Pública</option>
+<option value=2>DF. Gobierno Justicia y Culto</option>
+<option value=444>DF. Gobierno, Justicia y Derechos Humanos</option>
+<option value=432>DF. Gobierno, Justicia, Derechos Humanos y Diversidad</option>
+<option value=3>DF. Hacienda y Finanzas</option>
+<option value=59>DF. Hospital Agudo Avila - Rosario</option>
+<option value=56>DF. Hospital Central - Reconquista</option>
+<option value=422>DF. Hospital Ceres</option>
+<option value=57>DF. Hospital de Helvecia</option>
+<option value=43>DF. Hospital de Niños Dr. Orlando Alassia - Santa Fe</option>
+<option value=35>DF. Hospital de Niños Ricardo Gutierrez (Residual) - Santa Fe</option>
+<option value=40>DF. Hospital de Niños Zona Norte - Rosario</option>
+<option value=41>DF. Hospital de Rehabilitacion Dr. Vera Candioti - Santa Fe</option>
+<option value=448>DF. Hospital de San Javier Dr. Guillermo Rawson</option>
+<option value=58>DF. Hospital de Vera</option>
+<option value=423>DF. Hospital Dr.Gutierrez - Venado Tuerto</option>
+<option value=36>DF. Hospital Escuela Eva Peron - G.Baigorria</option>
+<option value=447>DF. Hospital Especializado Oncología José Bernardo Iturraspe</option>
+<option value=450>DF. Hospital General San Martín de Firmat</option>
+<option value=39>DF. Hospital Geriatrico - Rosario</option>
+<option value=31>DF. Hospital Iturraspe - Santa Fe</option>
+<option value=30>DF. Hospital Jose Maria Cullen - Santa Fe</option>
+<option value=442>DF. Hospital Julio César Villanueva - San Cristóbal</option>
+<option value=32>DF. Hospital Protomedico Dr. Manuel Rodriguez - Santa Fe</option>
+<option value=38>DF. Hospital Provincial - Rosario</option>
+<option value=42>DF. Hospital Provincial del Centenario - Rosario</option>
+<option value=45>DF. Hospital Provincial San Carlos - Casilda</option>
+<option value=33>DF. Hospital Psiquiatrico Mira y Lopez - Santa Fe</option>
+<option value=44>DF. Hospital San Jose - Cañada de Gomez</option>
+<option value=34>DF. Hospital SAYAGO - Santa Fe</option>
+<option value=16>DF. IAPIP</option>
+<option value=22>DF. IAPOS</option>
+<option value=454>DF. Igualdad y Desarrollo Humano</option>
+<option value=443>DF. Igualdad, Género y Diversidad</option>
+<option value=433>DF. Infraestructura, Servicios Públicos y Hábitat</option>
+<option value=455>DF. Justicia y Seguridad</option>
+<option value=412>DF. Laboratorio Industrial Farmacéutico-LIF</option>
+<option value=46>DF. Laboratorio Prod. de Farmacos Medicinales</option>
+<option value=14>DF. Ley 5110</option>
+<option value=418>DF. Min. Ciencia, Tec. e Innovación Productiva</option>
+<option value=376>DF. Min. de Desarrollo Social</option>
+<option value=374>DF. Min. de Economía</option>
+<option value=372>DF. Min. de Justicia y Derechos Humanos</option>
+<option value=373>DF. Min. de Seguridad</option>
+<option value=375>DF. Min. de Trabajo y Seguridad Social</option>
+<option value=416>DF. Min. Infraestructura y Transporte</option>
+<option value=378>DF. Min. Innovación y Cultura</option>
+<option value=419>DF. Min. Medio Ambiente</option>
+<option value=417>DF. Min. Obras Públicas (hasta 2019)</option>
+<option value=377>DF. Min. Obras Públicas y Vivienda</option>
+<option value=410>DF. Min. Público de la Acusación</option>
+<option value=371>DF. Min.Gob.y Ref.del Estado</option>
+<option value=381>DF. Ministerio Aguas y Serv. Publicos</option>
+<option value=64>DF. Ministerio Coordinador</option>
+<option value=7>DF. MOSPyV</option>
+<option value=394>DF. NODO REG.RAFAELA</option>
+<option value=395>DF. NODO REG.RECONQUISTA</option>
+<option value=398>DF. NODO REG.ROSARIO</option>
+<option value=396>DF. NODO REG.STA.FE</option>
+<option value=397>DF. NODO REG.VENADO TUERTO</option>
+<option value=452>DF. Obras Públicas</option>
+<option value=1>DF. Poder Ejecutivo - Gobernacion</option>
+<option value=17>DF. Poder Judicial</option>
+<option value=8>DF. Producción</option>
+<option value=434>DF. Producción, Ciencia y Tecnología</option>
+<option value=51>DF. PROMIN SFE</option>
+<option value=274>DF. PROMUDI (M.HyF)</option>
+<option value=441>DF. Radio y Televisión Santafesina Sociedad del Estado</option>
+<option value=47>DF. S.P.A.R.</option>
+<option value=6>DF. Salud</option>
+<option value=341>DF. SAMCO Carcaraña "Dr. Carlos Goytia"</option>
+<option value=331>DF. SAMCO Esperanza "Dr. Daniel Alonso Criado"</option>
+<option value=330>DF. SAMCO Galvez "Dr. Alfredo Baetti"</option>
+<option value=340>DF. SAMCO Gobernador Galvez "Dr. Anselmo P. Gamen"</option>
+<option value=333>DF. SAMCO Las Rosas</option>
+<option value=325>DF. SAMCO Rafaela "Dr. Jaime Ferre"</option>
+<option value=337>DF. SAMCO Rufino</option>
+<option value=328>DF. SAMCO San  Javier "Dr. G. Rawson"</option>
+<option value=326>DF. SAMCO San Cristobal "Julio Cesar Villanueva"</option>
+<option value=329>DF. SAMCO San Jorge</option>
+<option value=338>DF. SAMCO San Lorenzo "Granaderos a caballo"</option>
+<option value=332>DF. SAMCO Tostado</option>
+<option value=334>DF. SAMCO Venado Tuerto "Dr. Alejandro Gutierrez"</option>
+<option value=339>DF. SAMCO Villa Constitucion "Dr. Juan Esteban Milich"</option>
+<option value=327>DF. SAMCO Villa Ocampo</option>
+<option value=362>DF. SAMCO ZONA SALUD I</option>
+<option value=363>DF. SAMCO ZONA SALUD II</option>
+<option value=364>DF. SAMCO ZONA SALUD III</option>
+<option value=365>DF. SAMCO ZONA SALUD IV</option>
+<option value=370>DF. SAMCO ZONA SALUD IX</option>
+<option value=366>DF. SAMCO ZONA SALUD V</option>
+<option value=367>DF. SAMCO ZONA SALUD VI</option>
+<option value=368>DF. SAMCO ZONA SALUD VII</option>
+<option value=369>DF. SAMCO ZONA SALUD VIII</option>
+<option value=427>DF. Santa Fe Gas y Energías Renovables</option>
+<option value=380>DF. Sec.de Estado de Ciencia, Tec. e Innovación</option>
+<option value=61>DF. Secretaria de Estado de Derechos Humanos</option>
+<option value=438>DF. Secretaría de Estado de Igualdad de Género</option>
+<option value=404>DF. Secretaria de Estado de la Energia</option>
+<option value=63>DF. Secretaria de Estado de Medio Ambiente y Des. Sustentable</option>
+<option value=403>DF. Secretaria de Estado del Habitat</option>
+<option value=48>DF. Senadores</option>
+<option value=15>DF. SEPC</option>
+<option value=411>DF. Servicio Público de la Defensa Penal</option>
+<option value=13>DF. SETSS</option>
+<option value=382>DF. SIGEPRO</option>
+<option value=273>DF. SUPCE (M.HyF)</option>
+<option value=9>DF. TCP</option>
+<option value=276>DF. Tesorería Gral Pcia</option>
+<option value=435>DF. Trabajo, Empleo y Seguridad Social</option>
+<option value=275>DF. Túnel Subfluvial</option>
+<option value=270>DF. U.Ejecutora Recup.Emerg.Hidrica y Pluvial (UERHyP)</option>
+<option value=449>DF. UEBAI SFE-CBA</option>
+<option value=271>DF. UEP - Saneamiento Finaciero</option>
+<option value=458>DF. Unidad Ejecutora de Infraestructura</option>
+<option value=23>DF. Vialidad</option>
+<option value=21>DF. Vivienda</option>
+	</select>
+</td>
+<td width="38%">
+	<input type="radio" name="opcion1" onClick="verificar(this.checked);" value="todas">&nbsp;<font class="texto">Todas las Delegaciones Fiscales</font>
+	<br>
+	<input type="radio" name="opcion1" onClick="verificar(this.checked);" value="i">&nbsp;<font class="texto">Área I</font>
+	<br>
+	<input type="radio" name="opcion1" onClick="verificar(this.checked);" value="ii">&nbsp;<font class="texto">Área II</font>
+</td>	
+</tr>
+
+<tr><td>&nbsp;</td></tr>
+
+<tr>
+		<td width="2%"></td>
+		<td width="15%" align="right">Fecha de Salida:&nbsp;&nbsp;</td>
+		<td colspan="2">
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+  		<input name="dia_ini" size="2" maxlength="2" value="01" >
+      	<SELECT name="mes_ini">
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form1.elements["mes_ini"].selectedIndex = ((08) - 1);
+		  document.form1.elements["mes_ini"].options[document.form1.elements["mes_ini"].selectedIndex].selected;
+		</script>
+  		<input name="anio_ini" size="4" maxlength="4" value="2025" >&nbsp;&nbsp;al&nbsp;&nbsp;
+		<input name="dia_fin" size="2" maxlength="2" value="20" >
+      	<SELECT class="seleccion" name="mes_fin" >
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form1.elements["mes_fin"].selectedIndex = ((08) - 1);
+		  document.form1.elements["mes_fin"].options[document.form1.elements["mes_fin"].selectedIndex].selected;
+		</script>
+  		<input name="anio_fin" size="4" maxlength="4" value="2025" >
+	</td>
+</tr>
+
+<tr><td>&nbsp;</td></tr>
+
+<tr>
+		<td width="2%"></td>
+		<td width="20%" align="right">Código de Intervención (opcional):&nbsp;&nbsp;</td>
+		<td colspan="2">
+      	<SELECT name="opcion_codigo">
+		<option value="x" onClick="mostrar_opciones(this.value);">Sin seleccionar</option>
+        <option value="a" onClick="mostrar_opciones(this.value);">a- Con Observación Legal TODOS LOS IMPORTES</option>
+        <option value="b" onClick="mostrar_opciones(this.value);">b- Sin Observación Legal SEGÚN IMPORTE</option>
+		<option value="c"onClick="mostrar_opciones(this.value);">c- Con Observación Legal SEGÚN IMPORTE</option>
+		</select>
+		
+		<script>
+		document.form1.elements["opcion_codigo"].selectedIndex = "x";
+		</script>
+  		
+	</td>
+</tr>
+
+<tr><td>&nbsp;</td></tr>
+
+<tr>
+		<td width="2%"></td>
+		<td width="15%" align="right"></td>
+		<td>
+			<div id="opcion_importe" name="opcion_importe"  style="display: none;">
+			Seleccione importe:&nbsp;&nbsp;
+			<SELECT name="opcion_importe1">
+			<option value="bc1">Mayor a $90.000.000,00 y menor o igual a $180.000.000,00</option>
+			<option value="bc2">Mayor a $180.000.000,00</option>
+			</select>	
+			</div>
+		</td>
+</tr>
+
+
+<tr><td>&nbsp;</td></tr>
+
+<tr>
+<td colspan="4" align="center">
+		<img src="imagenes/search.gif">
+		<input type="hidden" name="opcion" value="opcion1"> 
+		<input class="boton" type="submit" name="listado1" value="Resultados" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'">
+</td>
+</tr>
+
+<tr><td>&nbsp;</td></tr>
+
+<tr BGCOLOR="#8FCBCA"><td colspan="4"></td></tr>	
+</table>
+		
+</form>
+</div>
+
+<script language="JavaScript">
+document.form1.cmbdelegaciones.selectedIndex = 0;
+document.form1.cmbdelegaciones.options[document.form1.cmbdelegaciones.selectedIndex].selected;
+</script>
+
+<table align="center" border="0" width="100%" height="15%">
+	<tr>
+		<td style="border-bottom: 2px dashed  #CCCCCC" align="left" valign="top" colspan="4">&nbsp;</td>
+	</tr>
+	<tr>
+		<td colspan="4" align="center">
+		<form name="form2">
+			<img src="imagenes/home2.gif" width='25' height='25' align='absmiddle' border='0' alt='Menu Principal'>
+			<input type="hidden" name="p_jurisdiccion" value="24">
+			<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+			<input type="hidden" name="p_empleado" value="184">
+			<input type="hidden" name="p_oficina" value="24">
+			<input class="boton" type="submit" name="menuppal" value="Menu Principal" onClick="Anterior ()" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'">
+		</form>
+		</td>
+	</tr>
+</table>
+</body>
+</html>

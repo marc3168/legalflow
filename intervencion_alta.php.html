@@ -1,0 +1,2390 @@
+﻿<head>
+<meta http-equiv="Content-Type" content="text/html;">
+<!-- TinyMCE   -->
+<script type="text/javascript" src="/tinymce/jscripts/tiny_mce/tiny_mce.js"></script>
+<script  type="text/javascript" src="/js/tinymce_vista_basica.js"></script>
+<script src="js/jquery-3.4.1.js"></script>
+
+<script>
+///////////////////////////////////////////////
+//Rutina para saltar entre campos pulsando ENTER
+//nombre del primer campo en la secuencia
+siguienteCampo = "txtfrecepcion"
+//nombre del formlario
+nombreForm = "form1"
+//Asigna el evento pulsacion tecla a la funcion
+//document.onkeydown = TeclaPulsada			
+
+
+//Funcion que gestiona el evento
+function TeclaPulsada() 
+{
+	//guarda en tecla la tecla pulsada
+	tecla = window.event.keyCode
+	//si se pulso ENTER
+	if (tecla == 13) 
+	{ 				
+		//se asigna el foco al siguiente campo			
+		eval('document.' + nombreForm + '.' + siguienteCampo + '.focus()')
+		if (siguienteCampo=="guardar")
+		{
+			return true
+		}
+		else
+		{
+			return false
+		}	
+	}
+}
+
+document.onkeydown=function(){
+if(window.event && window.event.keyCode == 116){
+window.event.keyCode = 505;
+}
+
+if(window.event && window.event.keyCode == 505){
+return false;
+}
+
+if(window.event && window.event.keyCode == 13){
+//se asigna el foco al siguiente campo			
+		eval('document.' + nombreForm + '.' + siguienteCampo + '.focus()')
+		if (siguienteCampo=="guardar")
+		{
+			return true
+		}
+		else
+		{
+			return false
+		}	
+}
+if (window.event && (window.event.keyCode == 8)) 
+{ 
+valor = document.activeElement.value; 
+if (valor==undefined) { return false; }} //Evita Back en página
+}
+
+function foco(elemento) { 
+elemento.style.background = "#C9E7E6"; 
+} 
+
+function no_foco(elemento) { 
+elemento.style.background = "#ffffff"; 
+} 
+
+/*function Dictamen () 
+{
+	window.open('intervencion_planilla.php?txtiddec='+document.form1.txtiddec.value+'&txtidint='+document.form1.txtidint.value+'&tipo_dictamen='+document.form1.tipo_dictamen.value+'','Intervencion','top=10,left=10,width=750,height=550,scrollbars=YES')
+	return true
+}*/
+
+function nueva_ventana()
+{
+ // se crea la ventana
+//window.open("", "aviso", "width=1000, height=650, top=0, left=0, scrollbars=yes, resizable=1");
+
+ancho=screen.availWidth;
+alto=screen.availHeight;
+var top = (alto-50)/2;
+var izquierda = (ancho-100)/2;
+
+an = window.open('','abrir_normativa','width=0,height=0, top='+alto+',left='+ancho+'');
+an.blur();
+setTimeout("an.window.close()",3000);
+
+
+}
+
+function obtener_pdf(nom)
+{
+	
+	var nombre_textarea = nom;
+	
+	var texto_dictamen=document.form1.elements[nombre_textarea].value;
+
+	//De acuerdo si es un dictamen o un pedido lo que intenta obtener el pdf
+	//verifico el tema de la fecha ingresada
+	if(nombre_textarea == 'txtdictamen')
+	{
+		//Seteo la variable pdf_pedido = 0 para hacer referencia a que
+		//se pide el pdf del dictamen NO del pedido
+		var pdf_pedido = 0;
+		var palabra_mostrar = 'dictamen';
+	}
+
+	if(nombre_textarea == 'txtpedido')
+	{
+		//Seteo la variable pdf_pedido = 1 para hacer referencia a que
+		//se pide el pdf del pedido NO del dictamen
+		var pdf_pedido = 1;
+		var palabra_mostrar = 'pedido';
+	}
+
+	
+	//Si no existe el texto, muestro msj de error
+	if (texto_dictamen.length == 0)
+	{
+		alert('ERROR: Debe redactar el '+palabra_mostrar+' para luego obtener el PDF.');
+		return false;
+	}
+	
+	ancho=screen.availWidth;
+	alto=screen.availHeight;
+	var top = (alto-50)/2;
+	var izquierda = (ancho-100)/2;
+	var top = 0;
+	var izquierda = 0;
+	ab = window.open('crear_pdf.php?id_intervencion='+document.form1.txtidint.value+'&pdf_pedido='+pdf_pedido+'','aviso_pdf_int','width=0,height=0, top='+alto+',left='+ancho+'');
+	
+	ab.blur();
+	//setTimeout("ab.window.close()",3000);
+}
+
+function verificar_datos_pedido()
+{
+	var fecha_hoy = "20/08/2025";
+	var recepcion=document.form1.elements['txtfrecepcion'].value;
+	
+	var cadena=document.form1.elements['txtiddec'].value;
+	
+	var fecha_pedido=document.form1.elements['int_fpedantec'].value;
+	var nota_nro=document.form1.elements['int_nropedido'].value;
+	
+	var responsable=document.form1.elements['responsable'].value;
+	
+	var p_nomjur = document.form1.elements['p_nomjur'].value;
+	var p_oficina = document.form1.elements['p_oficina'].value;
+	
+	var texto_pedido = document.form1.elements['txtpedido'].value;
+	
+	respuesta=true;
+
+
+	//Si el texto del pedido no existe, es xq va a redactar uno nuevo
+	//entonces tengo q verificar q todos los datos necesarios esten cargados
+	if(texto_pedido.length==0)
+	{
+
+		if (fecha_pedido.length!=10)
+		{
+			if (fecha_pedido.length==0)
+			{
+				alert('ERROR: Debe completar la Fecha de Pedido antes de generar el Pedido de Antecedentes'); 
+			}
+			else 
+			{		
+				alert('ERROR en el formato de la Fecha de Pedido (dd/mm/yyyy)') 
+			}
+			
+			document.form1.elements['int_fpedantec'].focus();
+			return false;
+		}
+		else
+		{
+			if (mayor(fecha_pedido, fecha_hoy))
+			{
+				alert("ERROR: Fecha de pedido es mayor a fecha actual");
+				document.form1.elements['int_fpedantec'].focus();
+				return false;
+			}
+			if (mayor(recepcion, fecha_pedido))
+			{
+				alert("ERROR: Fecha de pedido es menor a fecha de recepción");
+				document.form1.elements['int_fpedantec'].focus();
+				return false;
+			}
+		}
+
+		if (nota_nro.length==0)
+		{
+			alert('ERROR: Debe completar el número de nota antes de redactar el Pedido de Antecedentes'); 
+			document.form1.elements['int_nropedido'].focus();
+			return false;
+		}
+		else
+		{
+			
+			if(nota_nro!=0)
+			{
+				if (!/^([0-9])*$/.test(nota_nro))
+				{
+					alert('ERROR: El número de nota debe ser numérico'); 
+					document.form1.elements['int_nropedido'].focus();
+					return false;
+				}
+			}
+			else
+			{
+				alert('ERROR: El número de nota debe ser distinto de 0'); 
+				document.form1.elements['int_nropedido'].focus();
+				return false;
+			}
+			
+		}
+
+		//Se lee el responsable del decisorio... pero puede ser q seleccione decisorios sin responsables cargados
+		if (responsable.length==0)
+		{
+			responsable = 0;
+			respuesta=confirm('Este decisorio no posee Resp.de Comunicación, redacta igualmente el pedido sin responsable?'); 
+		}
+		
+		if (respuesta==false)
+		{	return false;	}
+
+		
+		
+		//si llega acá todo esta bien
+		//tengo q pasarle a la redaccion un texto_existe = false para saber que tiene q generar lo basico del texto
+		texto_existe = 0;
+	}
+	else
+	{
+		//Se va a editar el texto de un pedido ya existente
+		//no es necesario verificar nada xq voy a mostrar el texto actual
+		//tengo q pasarle a la redaccion un texto_existe = true para saber que solo tiene q mostrar el texto ya existente
+		texto_existe=1;
+	}
+	
+	
+	ancho=screen.availWidth;
+	alto=screen.availHeight;
+
+	//Le mando ampliacion=1 xq si no existe texto se esta generando una ampliación de antecendentes
+	hija_pedido_int = window.open('redactar_pedido.php?ampliacion=1&texto_existe='+texto_existe+'&fecha_pedido='+fecha_pedido+'&nota_nro='+nota_nro+'&responsable='+responsable+'&cadena='+cadena+'&p_nomjur='+p_nomjur+'&p_oficina='+p_oficina+'','aviso_pedido_int','width='+ancho+',height='+alto+', top=0, left=0, scrollbars=yes, resizable=1');
+	
+	return respuesta;
+
+
+}
+
+function verificar_datos_dictamen()
+{
+
+	//Antes de redactar el dictamen el tipo del mismo deben haberse ingresado de forma correcta
+	//La fecha y el nro del dictamen pueden no ingresarse... pero si se ingresan deben hacerlo de la forma correcta
+	
+	var fecha_hoy = "20/08/2025";
+
+	/*FECHA DE RECEPCION*/ 
+	var recepcion=document.form1.elements['txtfrecepcion'].value;
+	/*FECHA DEL DICTAMEN*/ 
+	var f_dictamen=document.form1.elements['txtfdictamen'].value;
+	/*TIPO DEL DICTAMEN*/ 
+	var t_dictamen=document.form1.elements['tipo_dictamen'].value;
+	/*NRO DE DICTAMEN*/ 
+	var nro_dictamen=document.form1.elements['txtnrodictamen'].value;
+		
+	
+	var texto_aux = tinyMCE.get('txtdictamen').getContent();
+	
+	/*if(texto_aux.length!=0)
+		texto_aux=1;*/
+
+	//Si no existe texto ingresado, valido los datos de fecha, tipo y nro de dictamen
+	if(texto_aux.length==0)
+	{
+		//SI NO INGRESA TIPO DE DICTAMEN -> ERROR
+		if(t_dictamen==0)
+		{
+				alert("ERROR: Debe especificar el tipo del dictamen");
+				document.form1.elements['tipo_dictamen'].focus();
+				return false;
+		}
+
+
+		//SI NO INGRESA FECHA O NRO NOTA DEJO CONTINUAR xq las Salas lo ingresan primero al dictamen sin estos datos
+
+		//SI INGRESO FECHA VERIFICO QUE LO QUE INGRESO ES CORRECTO
+		if(f_dictamen.length==10)
+		{
+			if (mayor(f_dictamen, fecha_hoy))
+			{
+				alert("ERROR: Fecha de dictamen es mayor a fecha actual");
+				document.form1.elements['txtfdictamen'].focus();
+				return false;
+			}
+			
+			if(mayor(recepcion,f_dictamen))
+			{
+					alert("ERROR: Fecha de dictamen es menor a fecha de recepción");
+					document.form1.elements['txtfdictamen'].focus();
+					return false;
+			}
+
+			//Si ingreso fecha tiene que ingresar nro de nota en formato correcto
+			if(nro_dictamen.length==0 || nro_dictamen==0)
+			{
+				alert('ERROR: Ingreso la fecha del dictamen, por ello debe ingresar también el número de dictamen correspondiente.'); 
+				document.form1.elements['txtnrodictamen'].focus();
+				return false;
+			}
+		}
+		else 
+		{  
+			if (f_dictamen.length!=0)
+			{
+				alert('Error en el formato de la Fecha del dictamen (dd/mm/yyyy)');
+				document.form1.elements['txtfdictamen'].focus();
+				return false;
+			}
+		}
+
+		//SI INGRESO NRO DE DICTAMEN VERIFICO QUE LO QUE INGRESO ES CORRECTO
+		if(nro_dictamen.length!=0)
+		{
+			if(nro_dictamen!=0)
+			{
+				if (!/^([0-9])*$/.test(nro_dictamen))
+				{
+					alert('ERROR: El número del dictamen debe ser numérico'); 
+					document.form1.elements['txtnrodictamen'].focus();
+					return false;
+				}
+
+				//Si ingreso nro de dictamen tiene que ingresar la fecha en formato correcto
+				if(f_dictamen.length==0)
+				{
+					alert('ERROR: Ingreso el número del dictamen, por ello debe ingresar también la fecha de dictamen correspondiente.'); 
+					document.form1.elements['txtfdictamen'].focus();
+					return false;
+					
+				}
+			}
+
+		}
+	}
+	else
+	{
+		//En este caso ya existe texto ingresado, por ello no necesito los datos referentes a la fecha, tipo y nro dictamen
+		texto_aux=1;
+	}
+	
+	ancho=screen.availWidth;
+	alto=screen.availHeight;
+	hija = window.open('dictamen.php?txtiddec='+document.form1.txtiddec.value+'&id_intervencion='+document.form1.txtidint.value+'&p_nomjur='+document.form1.p_nomjur.value+'&p_jurisdiccion='+document.form1.p_jurisdiccion.value+'&f_dictamen='+document.form1.txtfdictamen.value+'&t_dictamen='+document.form1.tipo_dictamen.value+'&nro_dictamen='+document.form1.txtnrodictamen.value+'&texto_dictamen='+texto_aux+'&cmbcontador='+document.form1.cmbcontador.value+'&p_oficina='+document.form1.p_oficina.value+'','aviso2','width='+ancho+',height='+alto+', top=0, left=0, scrollbars=yes, resizable=1');
+	
+	return true;
+		
+}
+function addslashes1(ch) {
+	ch = ch.replace(/\\/g,"\\\\")
+	ch = ch.replace(/\'/g,"\\'")
+	ch = ch.replace(/\"/g,"\\\"")
+	return ch;
+	} 
+
+function ver_dictamen(url)
+{
+	ancho=screen.availWidth;
+	alto=screen.availHeight;
+	window.open(url,'aviso','width='+ancho+',height='+alto+', top=0, left=0, scrollbars=yes, resizable=1');
+	return true;
+}
+
+
+function Eliminar (){
+if(confirm('Esta seguro que desea eliminar esta intervención?'))
+	{
+		document.form1.action="intervencion_abm.php";
+		document.form1.submit ();
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+	
+}
+
+
+
+function comprobar(rad) 
+{
+	if(rad.checked)
+	{
+		document.form1.txtfsalida.disabled=false;
+		document.form1.elements['txtfsalida'].focus();
+		document.getElementById('link').style.display='';
+	}
+	else
+	{
+		document.form1.txtfsalida.value="";
+		document.form1.txtfsalida.disabled=true;
+		document.getElementById('link').style.display='none';
+	}	
+}
+
+
+function comprobar_subir_con_firma(rad) 
+{
+	if(rad.checked)
+	{
+		//document.form1.archivo.disabled=false;
+		//document.form1.elements['archivo'].focus();
+		document.getElementById('archivo').style.display='';
+		document.getElementById('archivo_texto').style.display='';
+		document.getElementById('archivo_advertencia').style.display='';
+		
+	}
+	else
+	{
+		//document.form1.archivo.value="";
+		//document.form1.archivo.disabled=true;
+		document.getElementById('archivo').style.display='none';
+		document.getElementById('archivo_texto').style.display='none';
+		document.getElementById('archivo_advertencia').style.display='none';
+	}	
+}
+
+function valida_campos () 
+{	
+var fecha_hoy = "20/08/2025";
+var fecha_actualizacion_sistema = "17/12/2015";
+var respuesta1=true;
+
+/*FECHA DE RECEPCION*/ 
+var recepcion=document.form1.elements['txtfrecepcion'].value;
+/*CI*/ 
+var ci=document.form1.elements['cmbnominterv'].value;
+/*FECHA DE PEDIDO*/ 
+var pedido=document.form1.elements['int_fpedantec'].value;
+/*FECHA DE PLAZO*/ 
+var fplazo=document.form1.elements['int_fplaantec'].value;
+/*FECHA DE RESPUESTA*/ 
+var respuesta=document.form1.elements['int_fresantec'].value;
+/*TEXTO DEL DICTAMEN*/
+var texto_dictamen=document.form1.elements['txtdictamen'].value;
+/*FECHA DEL DICTAMEN*/ 
+var f_dictamen=document.form1.elements['txtfdictamen'].value;
+/*TIPO DEL DICTAMEN*/ 
+var t_dictamen=document.form1.elements['tipo_dictamen'].value;
+/*NRO DE DICTAMEN*/ 
+var nro_dictamen=document.form1.elements['txtnrodictamen'].value;
+/*FECHA DE SALIDA*/ 
+var salida=document.form1.elements['txtfsalida'].value;
+/*ID Decisorio*/
+var id_decisorio=document.form1.elements['txtiddec'].value;
+/*Oficina*/
+var id_oficina=document.form1.elements['p_oficina'].value;
+/*Empleado*/
+var id_empleado=document.form1.elements['p_empleado'].value;
+/*Intervencion*/
+var id_intervencion=document.form1.elements['txtidint'].value;
+/*Pedido intervencion*/
+var pedido_interv=document.form1.elements['pedido_interv'].value;
+/*Digito de control*/
+var digito_control=document.form1.elements['digito_control'].value;
+/*Antecedentes*/
+var anteced=document.form1.elements['anteced'].value;
+/*Suspension minima*/
+var suspension_minima=document.form1.elements['suspension_minima'].value;
+/*Cantidad Respuesta*/
+var cantidad_respuesta=document.form1.elements['cantidad_respuesta'].value;
+/*intervencion que genera el plazo cuando decisorio tiene DC*/
+var genera_plazo=document.form1.elements['genera_plazo'].value;
+/*Plazo General*/
+var plazo_general=document.form1.elements['int_fechapgen'].value;
+/*Cantidad de pedidos*/
+var cantidad_pedido=document.form1.elements['cantidad_pedido'].value;
+/*Existe nota extemporanea*/
+var existe_nota=document.form1.elements['existe_nota'].value;
+
+var indice = document.form1.cmbnominterv.selectedIndex;
+var cod= document.form1.cmbnominterv.options[indice].value;
+var cod_novigente= document.getElementById('cmbinterv_novigente');
+
+var tope_df=document.form1.elements['tope_df'].value;
+var tope_fg=document.form1.elements['tope_fg'].value;
+var tope_dc=document.form1.elements['tope_dc'].value;
+
+var generar_dc=document.form1.elements['generar_dc'].value;
+
+var fecha_carga=document.form1.elements['fecha_carga'].value;
+
+document.form1.int_fpedantec.disabled=false;	
+document.form1.int_fplaantec.disabled=false;	
+document.form1.int_fresantec.disabled=false;	
+
+var txtimporte = document.form1.elements['txtimporte'].value;
+
+//VALIDAR FECHA DE RECEPCION
+if(recepcion.length==10)
+{
+	if (mayor(recepcion, fecha_hoy))
+	{
+		alert("ERROR: Fecha de recepción es mayor a fecha actual");
+		document.form1.elements['txtfrecepcion'].focus();
+		return false;
+	}		
+}
+else 
+{  
+	if (recepcion.length==0)
+		alert('ERROR: Debe completar la Fecha de Recepción antes de Guardar'); 
+	else 
+		alert('Error en el formato de la Fecha de Recepción (dd/mm/yyyy)'); 
+	
+	document.form1.elements['txtfrecepcion'].focus();
+	return false;
+}
+
+//VALIDAR FECHA DE PEDIDO
+
+if(pedido.length==10)
+{
+	if (mayor(pedido, fecha_hoy))
+	{
+		alert("ERROR: Fecha de pedido es mayor a fecha actual");
+		document.form1.elements['int_fpedantec'].focus();
+		return false;
+	}
+	if (mayor(recepcion, pedido))
+	{
+		alert("ERROR: Fecha de pedido es menor a fecha de recepción");
+		document.form1.elements['int_fpedantec'].focus();
+		return false;
+	}
+	
+/*	if (document.form1.plazo_suspendido.value=='NO')
+		{
+			if (!(digito_control!='NO' && anteced=='NO' && primera_interv==id_intervencion))
+			{
+				alert('Ha ingresado un PA - Verifique los plazos')
+			}
+		}
+*/
+
+	
+
+}
+else 
+{  
+	if (pedido.length!=0)
+	{
+	alert('Error en el formato de la Fecha de pedido (dd/mm/yyyy)'); 
+	document.form1.elements['int_fpedantec'].focus();
+	return false;
+	}
+	// el pedido esta vacio
+	else
+	{
+		if (cantidad_pedido == 1 && suspension_minima!= '')
+		{
+			if (id_intervencion==pedido_interv)
+			{		
+				alert('ERROR: Es el unico pedido generado. Para eliminarlo, debe eliminar los intervalos de suspensión');
+				document.form1.elements['int_fpedantec'].focus();
+				return false;	
+			}	
+		}
+	
+	}
+	
+}
+
+
+//VALIDAR FECHA DE PLAZO DE RESPUESTA
+
+if(id_oficina==92 || id_oficina==93)
+{
+	if(fplazo.length==10)
+	{
+		if(pedido.length==10)
+		{
+			if (mayor(pedido, fplazo))
+			{
+				alert("ERROR: Fecha de plazo de respuesta es menor a fecha de pedido");
+				document.form1.elements['int_fplaantec'].focus();
+				return false;
+			}	
+		}	
+		else
+			{
+			alert("ERROR: No ingreso la fecha de pedido");
+			document.form1.elements['int_fpedantec'].focus();
+			return false;
+			}	
+	}
+	else 
+	{  
+		if (fplazo.length!=0)
+		{
+		alert('Error en el formato de la Fecha de plazo de respuesta (dd/mm/yyyy)'); 
+		document.form1.elements['int_fplaantec'].focus();
+		return false;
+		}
+	}
+}
+
+
+//VALIDAR FECHA DE RESPUESTA
+
+if(respuesta.length==10)
+{
+	if(pedido.length==10)
+	{
+		if (mayor(respuesta, fecha_hoy))
+		{
+			alert("ERROR: Fecha de respuesta es mayor a fecha actual");
+			document.form1.elements['int_fresantec'].focus();
+			return false;
+		}
+		if (mayor(pedido, respuesta))
+		{
+			alert("ERROR: Fecha de respuesta es menor a fecha de pedido");
+			document.form1.elements['int_fresantec'].focus();
+			return false;
+		}
+		
+		//if ((digito_control!='NO' && anteced=='NO' && genera_plazo =='SI'))
+		if (((digito_control!='NO' || (txtimporte>0 && txtimporte<=tope_dc)) && anteced=='NO' && genera_plazo == 'SI'))
+		{
+			if (suspension_minima.length != 0)
+			{
+				if (mayor(respuesta, suspension_minima))
+				{
+					alert("ERROR: Fecha de respuesta es mayor a fecha de suspensión");
+					document.form1.elements['int_fresantec'].focus();
+					return false;
+				}
+			}	
+		}
+		
+		if (document.form1.plazo_suspendido.value=='SI')
+		{
+				alert('RECORDATORIO: Ha ingresado una respuesta a PA - Verifique los plazos')
+		}
+
+	}
+	else
+	{
+		alert("ERROR: No ingreso la fecha de pedido");
+		document.form1.elements['int_fpedantec'].focus();
+		return false;
+	}			
+}
+else 
+{  
+
+	if (respuesta.length!=0)
+	{
+		alert('Error en el formato de la Fecha de respuesta (dd/mm/yyyy)') 
+		document.form1.elements['int_fresantec'].focus();
+		return false;
+	}
+	else
+	{
+		if (existe_nota==1)
+		{
+			alert("ERROR: Existe un informe extemporáneo asociado a la respuesta. Si desea borrarla, ingrese por botón Respuesta");
+			document.form1.elements['int_fresantec'].focus();
+			return false;
+		}
+		
+		
+		//if ((digito_control!='NO' && anteced=='NO' && genera_plazo =='SI'))
+			
+		if (((digito_control!='NO' || (txtimporte>0 && txtimporte<=tope_dc)) && anteced=='NO' && genera_plazo == 'SI'))
+		{
+			if (suspension_minima.length != 0)
+			{
+				alert("ERROR: El plazo ya tiene intervalos de suspensión ingresados");
+				document.form1.elements['int_fresantec'].focus();
+				return false;
+			}	
+		}
+		if (plazo_general.length!=0)
+		{
+			if(genera_plazo == 'NO')
+			{
+				if(pedido.length==10)
+				{
+					if (document.form1.plazo_suspendido.value=='NO')
+					{
+						alert('RECORDATORIO: Ha ingresado un PA - Verifique los plazos');
+					}
+				}
+			}
+			else
+			{
+				if(cantidad_respuesta > 1)
+				{
+					alert("ERROR: Esta respuesta genera el plazo. ¨Y como existen pedidos de antecedentes con respuestas ingresados, no puede ser eliminada");
+					document.form1.elements['int_fresantec'].focus();
+					return false;
+				}
+				else
+				{	
+					alert('ALERTA: Elimino la respuesta que genera el plazo general, este será blanqueado');
+				}
+			}
+		}
+		
+	
+	}
+}
+
+
+//VALIDAR FECHA DEL DICTAMEN , TIPO DE DICTAMEN , NRO DE DICTAMEN
+
+//SI INGRESA FECHA DICTAMEN
+if(f_dictamen.length==10)
+{
+	if (mayor(f_dictamen, fecha_hoy))
+	{
+		alert("ERROR: Fecha de dictamen es mayor a fecha actual");
+		document.form1.elements['txtfdictamen'].focus();
+		return false;
+	}
+	
+	if(mayor(recepcion,f_dictamen))
+	{
+			alert("ERROR: Fecha de dictamen es menor a fecha de recepción");
+			document.form1.elements['txtfdictamen'].focus();
+			return false;
+	}
+
+	//Si ingreso fecha, tiene que existir tipo dictamen
+	if(t_dictamen==0)
+	{
+			alert("ERROR: Debe especificar el tipo del dictamen");
+			document.form1.elements['tipo_dictamen'].focus();
+			return false;
+	}
+
+	//Si ingreso fecha, tiene que existir nro nota
+	if(nro_dictamen.length==0 || nro_dictamen==0)
+	{
+		alert('ERROR: El número del dictamen debe ser numérico y distinto de 0.'); 
+		document.form1.elements['txtnrodictamen'].focus();
+		return false;
+	}
+}
+else 
+{  
+	if (f_dictamen.length!=0)
+	{
+		alert('Error en el formato de la Fecha del dictamen (dd/mm/yyyy)');
+		document.form1.elements['txtfdictamen'].focus();
+		return false;
+	}
+}
+
+//SI INGRESA TIPO DICTAMEN -> No se valida nada xq se permite no ingresar la fecha ni el nro por pedido de las Salas
+
+
+//SI INGRESA NRO DICTAMEN
+if(nro_dictamen.length!=0 && nro_dictamen!=0)
+{
+	if (!/^([0-9])*$/.test(nro_dictamen))
+	{
+		alert('ERROR: El número del dictamen debe ser numérico.'); 
+		document.form1.elements['txtnrodictamen'].focus();
+		return false;
+	}
+
+	//Si ingreso nro, tiene que existir tipo dictamen
+	if(t_dictamen==0)
+	{
+			alert("ERROR: Debe especificar el tipo del dictamen");
+			document.form1.elements['tipo_dictamen'].focus();
+			return false;
+	}
+
+	//Si ingreso nro, debe existir fecha
+	if(f_dictamen.length==0)
+	{
+		alert('ERROR: Debe ingresar la fecha de dictamen.'); 
+		document.form1.elements['txtfdictamen'].focus();
+		return false;
+		
+	}
+	
+}
+
+//Si esta cargado el tipo del Dictamen pero no se cargo texto -> pregunto si desea cargase texto
+if(t_dictamen!=0)
+{
+	// Quito los espacios en blanco al principio del dictamen
+	for(i=0; i<texto_dictamen.length; ) 
+	{ 
+		if(texto_dictamen.charCodeAt(i)==10) 
+			texto_dictamen=texto_dictamen.substring(i+1, texto_dictamen.length); 
+		else	
+			if(texto_dictamen.charCodeAt(i)==13) 
+				texto_dictamen=texto_dictamen.substring(i+1, texto_dictamen.length);
+			else
+				if(texto_dictamen.charAt(i)==" ") 
+					texto_dictamen=texto_dictamen.substring(i+1, texto_dictamen.length); 
+				else
+					break;
+	} 
+	if (texto_dictamen.length == 0)
+	{	
+		respuesta1=confirm('No ingresó el texto del dictamen. ¿Desea ingresarlo?'); 
+		if (respuesta1)
+		{
+			return false;	
+		}
+			
+	}
+}
+
+/*
+if(nro_dictamen.length!=0 && nro_dictamen!=0 && f_dictamen.length==0)
+{
+	alert('ERROR: Debe ingresar la fecha del dictamen'); 
+	document.form1.elements['txtfdictamen'].focus();
+	return false;
+}
+
+
+if(texto_dictamen.length!=0 && f_dictamen.length==0)
+{
+	alert('ERROR: Debe ingresar la fecha del dictamen'); 
+	document.form1.elements['txtfdictamen'].focus();
+	return false;
+}*/
+
+
+// VALIDAR CI 
+
+
+if (ci==0)
+{	
+	if (!cod_novigente)
+	{
+		alert('ERROR: Debera Seleccionar Un Codigo de Intervención antes de Guardar'); 
+		document.form1.elements['cmbnominterv'].focus();
+		return false;
+	}
+}
+else
+{
+
+	if(pedido.length==10 && respuesta.length==0 && f_dictamen.length==0)
+	{
+			if (ci != 18 && ci != 23)
+			{
+				/*if(document.form1.elements['p_oficina'].value==92 || document.form1.elements['p_oficina'].value==93)
+				{
+					alert('ALERTA: C.I no apropiado, será modificado a Nota con Suspensión');
+					document.form1.elements['cmbnominterv'].value=23;
+				}
+				else
+				{
+					alert('ALERTA: C.I no apropiado, será modificado a Pendiente por Ampliación de Antecedentes');
+					document.form1.elements['cmbnominterv'].value=18;
+				}*/
+				alert('ERROR: C.I no apropiado, hay una fecha de pedido cargada. Modifique el Código de Intervención según corresponda.'); 
+				document.form1.elements['cmbnominterv'].focus();
+				return false;
+			}  						
+	}
+			
+	if(f_dictamen.length==10)
+	{
+		if(ci==11)
+		{
+		alert('ERROR: C.I no apropiado.'); 
+		document.form1.elements['cmbnominterv'].focus();
+		return false;		
+		}
+		
+		
+		if(pedido.length==10 && respuesta.length==10)
+			if (ci == 18 || ci == 23)
+			{
+				alert('ERROR: C.I no apropiado.'); 
+				document.form1.elements['cmbnominterv'].focus();
+				return false;		
+			} 
+		
+	}
+
+}
+
+
+// VALIDAR FECHA DE SALIDA
+if(salida.length==10)
+{
+/*	if (mayor(salida, fecha_hoy))
+	{
+		alert("Fecha de salida es mayor a fecha actual");
+		document.form1.elements['txtfsalida'].focus();
+		return false;
+	}
+*/	
+	if(f_dictamen.length==10)
+	{
+		if (mayor(f_dictamen, salida))
+		{
+			alert("ERROR: Fecha de salida es menor a fecha del dictamen");
+			document.form1.elements['txtfsalida'].focus();
+			return false;
+		}
+	}
+	else
+	{
+			alert("ERROR: Debe completar los datos del dictamen para cargar la fecha de salida (fecha de elevación)");
+			document.form1.elements['txtfdictamen'].focus();
+			return false;
+	}
+		
+}
+else 
+{  
+	if (salida.length!=0)
+	{
+	alert('Error en el formato de la Fecha de salida (dd/mm/yyyy)') 
+	document.form1.elements['txtfsalida'].focus();
+	return false;
+	}
+	else
+	{
+		if(f_dictamen.length==10 && document.form1.elevar.checked)
+		{
+
+				alert('ERROR: Debe completar la fecha de salida - Este dictamen es para elevar !!'); 
+				document.form1.elements['txtfsalida'].focus();
+				return false;	
+		}				  	
+	}
+}
+
+
+// Incorporado Version 1.12.0  (no alertar si es FG o Sala - en la versión 1.11.1 se alertaba para cualquier oficina)
+
+//Primero pregunto si se genero los DC para la fecha de carga del decisorio
+//si no se generan para esa fecha, este control no tiene que hacerse
+
+//Esta validación estuvo vigente hasta la versión 2.5.0 (no se permitia analizar decisorios no marcados con DC
+//con importe dentro del rango tope_dc
+
+
+//Ahora, a partir de la resolución 91/19 se permite analizar decisorios no marcados por DC
+//con importe dentro del rango tope_dc
+//por lo tanto este codigo esta deshabilitado
+
+
+/*
+if(generar_dc==1)
+{
+	if(id_oficina!=92 && id_oficina!=93 && id_oficina!=95 && id_oficina!=96 && id_oficina!=90 && id_oficina!=420)
+{
+
+		if(digito_control=='NO' && cod != 11 && parseFloat(document.form1.txtimporte.value)>0 && parseFloat(document.form1.txtimporte.value) <= parseFloat(tope_dc))
+		{
+
+			if (mayor(fecha_carga, fecha_actualizacion_sistema))
+			{
+				alert("ERROR:  El decisorio no fue seleccionado por DC  - no corresponde intervenir, cambiar CI a IV-Comunicado (Sin Análisis del Contador Fiscal) - ");
+				document.form1.elements['cmbnominterv'].focus();
+				return false;
+			}
+			
+		}
+}
+}
+*/
+
+
+// Hasta acá
+
+
+if(cod == 1) 
+{
+	if(id_oficina!=92 && id_oficina!=93 && id_oficina!=95 && id_oficina!=96 && id_oficina!=90 && id_oficina!=420)
+	{
+		if(parseFloat(document.form1.txtimporte.value) >= parseFloat(tope_df))
+		{
+			alert("ERROR: El importe excede el tope de la DF (No se puede archivar) - cambiar CI -  ");
+			document.form1.elements['cmbnominterv'].focus();
+			return false;
+		}	
+	}
+	
+	if(id_oficina==95 || id_oficina==96)
+	{
+		if(parseFloat(document.form1.txtimporte.value) >= parseFloat(tope_fg))
+		{
+			alert("ERROR: El importe excede el tope de la FG (No se puede archivar) - cambiar CI -  ");
+			document.form1.elements['cmbnominterv'].focus();
+			return false;
+		}	
+	}
+		
+}
+
+
+if(cod == 30) 
+{
+	if(id_oficina!=92 && id_oficina!=93 && id_oficina!=95 && id_oficina!=96 && id_oficina!=90 && id_oficina!=420)
+	{
+		if(parseFloat(document.form1.txtimporte.value) < parseFloat(tope_df) && parseFloat(document.form1.txtimporte.value)!=0)
+		{
+			alert("ERROR: El importe es menor al tope de la DF (Se puede archivar si no hay reparo) - cambiar CI Sin Reparo (Archivo) -  ");
+			document.form1.elements['cmbnominterv'].focus();
+			return false;
+		}
+	}
+
+	/*if(id_oficina==95 || id_oficina==96)
+	{
+		if(parseFloat(document.form1.txtimporte.value) < parseFloat(tope_fg) && parseFloat(document.form1.txtimporte.value)!=0)
+		{
+			alert("ERROR: El importe es menor al tope de la FG (Se puede archivar si no hay reparo) - cambiar CI Sin Reparo (Archivo) -  ");
+			document.form1.elements['cmbnominterv'].focus();
+			return false;
+		}
+	}*/
+	
+	
+	if(f_dictamen.length!=10)
+	{
+		/*alert("ERROR: El CI ingresado requiere Datos Dictamen -  ");
+		document.form1.elements['txtfdictamen'].focus();
+		return false;*/
+		alert("RECORDATORIO: El CI ingresado requiere Datos Dictamen -  ");
+	}
+	
+}
+
+if(cod == 31 || cod==39 || cod==40 || cod==41) 
+{
+	if(f_dictamen.length!=10)
+	{
+		/*alert("ERROR: El CI ingresado requiere Datos Dictamen -  ");
+		document.form1.elements['txtfdictamen'].focus();
+		return false;*/
+		alert("RECORDATORIO: El CI ingresado requiere Datos Dictamen -  ");
+	}
+	
+}
+
+
+//Con reparo < 200.000
+//Sin Reparo <200.000
+if(cod == 3 || cod == 6 ) 
+{
+	if(document.form1.txtimporte.value > 200000)
+	{
+		alert("ERROR: El importe debe ser menor a 200.000");
+		document.form1.elements['cmbnominterv'].focus();
+		return false;
+	}
+	if(document.form1.txtimporte.value == 0)
+	{
+		alert("ERROR: El importe debe ser mayor a 0 y menor a 200.000");
+		document.form1.elements['cmbnominterv'].focus();
+		return false;
+	}
+}
+
+//Con Reparo >=200.000 y <500.000
+//Sin Reparo >=200.000 y <500.000
+if(cod == 4 || cod == 7) 
+{
+	if(document.form1.txtimporte.value < 200000)
+	{
+		alert("ERROR: El importe debe ser mayor o igual a 200.000");
+		document.form1.elements['cmbnominterv'].focus();
+		return false;
+	}
+	if(document.form1.txtimporte.value > 500000)
+	{
+		alert("ERROR: El importe debe ser menor a 500.000");
+		document.form1.elements['cmbnominterv'].focus();
+		return false;
+	}
+}
+
+//Con Reparo >=500.000
+//Sin Reparo >=500.000
+if(cod == 13 || cod == 14) 
+{
+	if(document.form1.txtimporte.value < 500000)
+	{
+		alert("ERROR: El importe debe ser mayor o igual a 500.000");
+		document.form1.elements['cmbnominterv'].focus();
+		return false;
+	}
+}
+
+//Con Reparo Sin Monto
+//Sin Reparo Sin Monto
+if(cod == 2 || cod == 5) 
+{
+	if(document.form1.txtimporte.value != 0)
+	{
+		alert("ERROR:  El importe debe ser 0");
+		document.form1.elements['cmbnominterv'].focus();
+		return false;
+	}
+}
+
+//Verificación del tamaño del archivo si se subio un dictamen firmado digitalmente
+	
+		
+	//Si se cargo un archivo
+	if ($('#archivo')[0].files[0])
+	{
+		var tam_archivo = document.form1.elements['tam_archivo'].value;
+		var siezekiloByte = tam_archivo*1024*1024;
+		
+		var fileSize = $('#archivo')[0].files[0].size;
+
+		if($('#archivo')[0].files[0].type != "application/pdf")
+		{
+			alert("El dictamen con firma digital no tiene la extensión correcta, debe ser PDF");
+			return false;
+		}
+				
+		if (siezekiloByte <  fileSize ) {
+			alert("El dictamen con firma digital es muy grande, recuerde que el máximo permitido es "+tam_archivo+"M");
+			return false;
+		}
+	}
+
+	
+if(confirm('¿Confirma la operación?'))
+{
+
+	if (opener.location.href == 'http://'+window.location.host+'/decisorio_alta.php')
+	{ 
+		opener.document.form1.nuevo.click();
+		//opener.window.refresh;
+	}
+	return true;
+}
+else
+{
+	return false;
+}
+}
+
+
+function generar_nombre_archivo()
+{
+	var tipo= document.form1.tipo_dictamen.options[document.form1.tipo_dictamen.selectedIndex].text;
+	var nuevo_tipo=tipo.substring(0,1);
+	nuevo_tipo=nuevo_tipo.toLowerCase();
+	
+	if(nuevo_tipo=='r')
+	{
+		var aux=document.form1.tipo_dictamen.options[document.form1.tipo_dictamen.selectedIndex].text;
+		var aux_tipo=tipo.substring(0,3);
+		aux_tipo=aux_tipo.toLowerCase();
+		
+		if(aux_tipo=='res')
+			nuevo_tipo='r';
+		else
+			nuevo_tipo='v';
+	}
+	
+	
+	var oficina=document.form1.elements['p_oficina'].value;
+	var gestion=document.form1.elements['txtgestion'].value;
+	var numero=document.form1.elements['txtnrodictamen'].value;
+	var n=document.form1.elements['txtnrodictamen'].value.length;
+	
+	if (n<4) 
+	{
+		for(var i=1 ; i <= 4-n ; i++)
+	 	{ 
+			numero='0' + numero; 
+		}	 
+ 	}
+
+	var anio= document.form1.elements['txtfdictamen'].value;
+
+	
+	//Si no existe texto ingresado puede ser q existan los datos del dictamen
+	//pero no se tiene q generar ningun archivo de normativa
+	var texto_dictamen=document.form1.elements['txtdictamen'].value;
+	if (texto_dictamen.length == 0)
+	{
+		archivo_dictamen='';
+		carpeta='';
+		
+		document.form1.elements['archivo_dictamen'].value = archivo_dictamen;
+		document.form1.elements['carpeta'].value = carpeta;
+		
+		document.getElementById('miEnlace').href='';
+		document.getElementById('miEnlace').style.display="none"; 
+	}
+	else
+	{
+		//En este caso hay texto ingresado, pero:
+		//Si no ingreso año del dictamen (ahora esto se permite por pedido de Salas) no se genera ningun archivo de normativa
+		//por no contar con los datos necesarios para hacerlo
+		if(anio.length==0)
+		{
+			archivo_dictamen='';
+			carpeta='';
+			document.getElementById('miEnlace').href='';
+			document.getElementById('miEnlace').style.display="none"; 
+		}
+		else
+		{
+			var anio_dictamen=anio.substring(8,anio.length);
+			var carpeta=anio.substring(6,anio.length);
+			var archivo_dictamen='';
+			archivo_dictamen=archivo_dictamen+nuevo_tipo;
+
+			if ((oficina)==92)
+			{
+				archivo_dictamen=archivo_dictamen+'s1';
+			}	
+			if ((oficina)==93)
+			{
+				archivo_dictamen=archivo_dictamen+'s2';
+			}
+			if ((oficina)==90 || (oficina)==420)
+			{
+				archivo_dictamen=archivo_dictamen+'ss';
+			}
+			
+
+			archivo_dictamen=archivo_dictamen+gestion+numero+anio_dictamen+'.pdf';
+			document.form1.elements['archivo_dictamen'].value = archivo_dictamen;
+			
+			if ((document.form1.elements['archivo_dictamen'].value.length != 14) || (numero==0))
+			{
+				
+				archivo_dictamen='';
+				carpeta='';
+				document.getElementById('miEnlace').href='';
+				document.getElementById('miEnlace').style.display="none"; 
+			}
+			else
+			{
+				document.getElementById('miEnlace').href='http://normativas.tcuentas.sfnet/normativas_html/'+carpeta+'/'+archivo_dictamen;
+			}
+			
+		}
+
+		document.form1.elements['archivo_dictamen'].value = archivo_dictamen;
+		document.form1.elements['carpeta'].value = carpeta;
+	}
+
+}
+
+function validar_eliminar_dictamen()
+{
+	var texto_dictamen=document.form1.elements['txtdictamen'].value;
+	if (texto_dictamen.length == 0)
+	{
+		alert("ERROR: Debe existir el texto del dictamen para que este sea eliminado.");
+		return false;
+	}
+	
+	return confirm('Va a eliminar el dictamen y si tiene asociado un archivo firmado digitalmente también será eliminado. ¿Confirma la eliminación completa?');
+}
+
+function confirmarEliminarDigital () 
+{
+	x=confirm("Esta por eliminar un archivo con firma digital, ¿Esta seguro de la operación a realizar?");
+	return x;
+}
+
+</script>
+<script language='javascript' src="js/popcalendar.js"></script> 
+</head>
+<SCRIPT LANGUAGE="JavaScript">
+
+// ---------------------------------------------------------------------- //
+//           FormCheq.js (c) ChaTo@usa.net, simplificacion/traduccion     //
+//              para Tejedores del Web http://www.dic.uchile.cl/~manual/  //
+//              FormChek.js (c) Eric Krock (c) 1997 Netscape              //
+// ---------------------------------------------------------------------- //
+// Rutinas para verificacion de formularios, basado en FormChek.js
+// 18 Feb 97 creado por Eric Krock (c) 1997
+//   Netscape Communications Corporation
+// 18 Aug 98 modificado por Carlos Castillo (c) 1998 ChaTo
+//   Los principales cambios son: esta version es simplificada, para
+//   propositos de ensennanza y validacion basica de formularios, y esta
+//   adaptada para recibir caracteres del alfabeto espannol (acentos, etc.)
+// 
+// ---------------------------------------------------------------------- //
+//                             RESUMEN                                    //
+// ---------------------------------------------------------------------- //
+// 
+// El objetivo de las siguientes FUNCIONES en JavaScript es
+// validar los ingresos del usuario en un formulario antes
+// de que estos datos vayan al servidor.
+//
+// Varias de ellas toman un parametro opcional E.O.K (eok) (emptyOK
+// - true si se acepta que el valor este vacio, false si no
+// se acepta). El valor por omision es el que indique la
+// variable global defaultEmptyOK definida mas abajo.
+//
+// ---------------------------------------------------------------------- //
+//                      SINTAXIS DE LAS FUNCIONES                         //
+// ---------------------------------------------------------------------- //
+//
+// FUNCION PARA CHEQUEAR UN CAMPO DE INGRESO:
+//
+// checkField (theField, theFunction, [, s] [,eok])
+//        verifica que el campo de ingreso theField cumpla con la
+//        condicion indicada en la funcion theFunction (que puede ser
+//        una de las descritas en "FUNCIONES DE VALIDACION" o cualquier
+//        otra provista por el usuario). En caso contrario despliega el
+//        string "s" (opcional, hay mensajes por default para las
+//        FUNCIONES de validacion provistas aqui).
+//
+// FUNCIONES DE VALIDACION:
+//
+// isInteger (s [,eok])                s representa un entero
+// isNumber (s [,eok])                 s es entero o tiene punto decimal
+// isAlphabetic (s [,eok])             s tiene solo letras
+// isAlphanumeric (s [,eok])           s tiene solo letras y/o numeros
+// isPhoneNumber (s [,eok])            s tiene solo numeros, (,),-
+// isEmail (s [,eok])                  s es una direccion de e-mail
+//
+// FUNCIONES INTERNAS:
+//
+// isWhitespace (s)                    s es vacio o solo son espacios
+// isLetter (c)                        c es una letra
+// isDigit (c)                         c es un digito
+// isLetterOrDigit (c)                 c es letra o digito
+//
+// FUNCIONES PARA REFORMATEAR DATOS:
+//
+// stripCharsInBag (s, bag)            quita de s los caracteres en bag
+// stripCharsNotInBag (s, bag)         quita de s los caracteres NO en bag
+// stripWhitespace (s)                 quita el espacio dentro de s
+// stripInitialWhitespace (s)          quita el espacio al principio de s
+//
+// FUNCIONES PARA PREGUNTARLE AL USUARIO:
+//
+// statBar (s)                         pone s en la barra de estado
+// warnEmpty (theField, s)             indica que theField esta vacio
+// warnInvalid (theField, s)           indica que theField es invalido
+//
+// ---------------------------------------------------------------------- //
+//                                VARIABLES                               //
+// ---------------------------------------------------------------------- //
+
+// Esta variable indica si est� bien dejar las casillas
+// en blanco como regla general
+var defaultEmptyOK = false
+
+// listas de caracteres
+var digits = "0123456789";
+var lowercaseLetters = "abcdefghijklmnopqrstuvwxyz�������"
+var uppercaseLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ������"
+var whitespace = " \t\n\r";
+
+// caracteres admitidos en nos de telefono
+var phoneChars = "()-+ ";
+
+// ---------------------------------------------------------------------- //
+//                     TEXTOS PARA LOS MENSAJES                           //
+// ---------------------------------------------------------------------- //
+
+// m abrevia "missing" (faltante)
+var mMessage = "Error: no puede dejar este espacio vacio"
+
+// p abrevia "prompt"
+var pPrompt = "Error: ";
+var pAlphanumeric = "ingrese un texto que contenga solo letras y/o numeros";
+var pAlphabetic   = "ingrese un texto que contenga solo letras";
+var pInteger = "ingrese un numero entero";
+var pNumber = "ingrese un numero";
+var pPhoneNumber = "ingrese un n�mero de tel�fono";
+var pEmail = "ingrese una direcci�n de correo electr�nico v�lida";
+var pName = "ingrese un texto que contenga solo letras, numeros o espacios";
+
+// ---------------------------------------------------------------------- //
+//                FUNCIONES PARA MANEJO DE ARREGLOS                       //
+// ---------------------------------------------------------------------- //
+
+// JavaScript 1.0 (Netscape 2.0) no tenia un constructor para arreglos,
+// asi que ellos tenian que ser hechos a mano. Desde JavaScript 1.1 
+// (Netscape 3.0) en adelante, las FUNCIONES de manejo de arreglos no
+// son necesarias.
+
+function makeArray(n) {
+//*** BUG: If I put this line in, I get two error messages:
+//(1) Window.length can't be set by assignment
+//(2) daysInMonth has no property indexed by 4
+//If I leave it out, the code works fine.
+//   this.length = n;
+   for (var i = 1; i <= n; i++) {
+      this[i] = 0
+   } 
+   return this
+}
+
+// ---------------------------------------------------------------------- //
+//                  CODIGO PARA FUNCIONES BASICAS                         //
+// ---------------------------------------------------------------------- //
+
+
+// s es vacio
+function isEmpty(s)
+{   return ((s == null) || (s.length == 0))
+}
+
+// s es vacio o solo caracteres de espacio
+function isWhitespace (s)
+{   var i;
+    if (isEmpty(s)) return true;
+    for (i = 0; i < s.length; i++)
+    {   
+        var c = s.charAt(i);
+        // si el caracter en que estoy no aparece en whitespace,
+        // entonces retornar falso
+        if (whitespace.indexOf(c) == -1) return false;
+    }
+    return true;
+}
+
+// Quita todos los caracteres que que estan en "bag" del string "s" s.
+function stripCharsInBag (s, bag)
+{   var i;
+    var returnString = "";
+
+    // Buscar por el string, si el caracter no esta en "bag", 
+    // agregarlo a returnString
+    
+    for (i = 0; i < s.length; i++)
+    {   var c = s.charAt(i);
+        if (bag.indexOf(c) == -1) returnString += c;
+    }
+
+    return returnString;
+}
+
+// Lo contrario, quitar todos los caracteres que no estan en "bag" de "s"
+function stripCharsNotInBag (s, bag)
+{   var i;
+    var returnString = "";
+    for (i = 0; i < s.length; i++)
+    {   
+        var c = s.charAt(i);
+        if (bag.indexOf(c) != -1) returnString += c;
+    }
+
+    return returnString;
+}
+
+// Quitar todos los espacios en blanco de un string
+function stripWhitespace (s)
+{   return stripCharsInBag (s, whitespace)
+}
+
+// La rutina siguiente es para cubrir un bug en Netscape
+// 2.0.2 - seria mejor usar indexOf, pero si se hace
+// asi stripInitialWhitespace() no funcionaria
+
+function charInString (c, s)
+{   for (i = 0; i < s.length; i++)
+    {   if (s.charAt(i) == c) return true;
+    }
+    return false
+}
+
+// Quita todos los espacios que antecedan al string
+function stripInitialWhitespace (s)
+{   var i = 0;
+    while ((i < s.length) && charInString (s.charAt(i), whitespace))
+       i++;
+    return s.substring (i, s.length);
+}
+
+// c es una letra del alfabeto espanol
+function isLetter (c)
+{
+    return( ( uppercaseLetters.indexOf( c ) != -1 ) ||
+            ( lowercaseLetters.indexOf( c ) != -1 ) )
+}
+
+// c es un digito
+function isDigit (c)
+{   return ((c >= "0") && (c <= "9"))
+}
+
+// c es letra o digito
+function isLetterOrDigit (c)
+{   return (isLetter(c) || isDigit(c))
+}
+
+// ---------------------------------------------------------------------- //
+//                          NUMEROS                                       //
+// ---------------------------------------------------------------------- //
+
+// s es un numero entero (con o sin signo)
+function isInteger (s)
+{   var i;
+    if (isEmpty(s)) 
+       if (isInteger.arguments.length == 1) return defaultEmptyOK;
+       else return (isInteger.arguments[1] == true);
+    
+    for (i = 0; i < s.length; i++)
+    {   
+        var c = s.charAt(i);
+        if( i != 0 ) {
+            if (!isDigit(c)) return false;
+        } else { 
+            if (!isDigit(c) && (c != "-") || (c == "+")) return false;
+        }
+    }
+    return true;
+}
+
+// s es un numero (entero o flotante, con o sin signo)
+function isNumber (s)
+{   var i;
+    var dotAppeared;
+    dotAppeared = false;
+    if (isEmpty(s)) 
+       if (isNumber.arguments.length == 1) return defaultEmptyOK;
+       else return (isNumber.arguments[1] == true);
+    
+    for (i = 0; i < s.length; i++)
+    {   
+        var c = s.charAt(i);
+        if( i != 0 ) {
+            if ( c == "." ) {
+                if( !dotAppeared )
+                    dotAppeared = true;
+                else
+                    return false;
+            } else     
+                if (!isDigit(c)) return false;
+        } else { 
+            if ( c == "." ) {
+                if( !dotAppeared )
+                    dotAppeared = true;
+                else
+                    return false;
+            } else     
+                if (!isDigit(c) && (c != "-") || (c == "+")) return false;
+        }
+    }
+    return true;
+}
+
+// ---------------------------------------------------------------------- //
+//                        STRINGS SIMPLES                                 //
+// ---------------------------------------------------------------------- //
+
+// s tiene solo letras
+function isAlphabetic (s)
+{   var i;
+
+    if (isEmpty(s)) 
+       if (isAlphabetic.arguments.length == 1) return defaultEmptyOK;
+       else return (isAlphabetic.arguments[1] == true);
+    for (i = 0; i < s.length; i++)
+    {   
+        // Check that current character is letter.
+        var c = s.charAt(i);
+
+        if (!isLetter(c))
+        return false;
+    }
+    return true;
+}
+
+
+// s tiene solo letras y numeros
+function isAlphanumeric (s)
+{   var i;
+
+    if (isEmpty(s)) 
+       if (isAlphanumeric.arguments.length == 1) return defaultEmptyOK;
+       else return (isAlphanumeric.arguments[1] == true);
+
+    for (i = 0; i < s.length; i++)
+    {   
+        var c = s.charAt(i);
+        if (! (isLetter(c) || isDigit(c) ) )
+        return false;
+    }
+
+    return true;
+}
+
+// s tiene solo letras, numeros o espacios en blanco
+function isName (s)
+{
+    if (isEmpty(s)) 
+       if (isName.arguments.length == 1) return defaultEmptyOK;
+       else return (isAlphanumeric.arguments[1] == true);
+    
+    return( isAlphanumeric( stripCharsInBag( s, whitespace ) ) );
+}
+
+// ---------------------------------------------------------------------- //
+//                           FONO o EMAIL                                 //
+// ---------------------------------------------------------------------- //
+
+// s es numero de telefono valido
+function isPhoneNumber (s)
+{   var modString;
+    if (isEmpty(s)) 
+       if (isPhoneNumber.arguments.length == 1) return defaultEmptyOK;
+       else return (isPhoneNumber.arguments[1] == true);
+    modString = stripCharsInBag( s, phoneChars );
+    return (isInteger(modString))
+}
+
+// s es una direccion de correo valida
+function isEmail (s)
+{
+    if (isEmpty(s)) 
+       if (isEmail.arguments.length == 1) return defaultEmptyOK;
+       else return (isEmail.arguments[1] == true);
+    if (isWhitespace(s)) return false;
+    var i = 1;
+    var sLength = s.length;
+    while ((i < sLength) && (s.charAt(i) != "@"))
+    { i++
+    }
+
+    if ((i >= sLength) || (s.charAt(i) != "@")) return false;
+    else i += 2;
+
+    while ((i < sLength) && (s.charAt(i) != "."))
+    { i++
+    }
+
+    if ((i >= sLength - 1) || (s.charAt(i) != ".")) return false;
+    else return true;
+}
+
+// ---------------------------------------------------------------------- //
+//                  FUNCIONES PARA RECLAMARLE AL USUARIO                  //
+// ---------------------------------------------------------------------- //
+
+// pone el string s en la barra de estado
+function statBar (s)
+{   window.status = s
+}
+
+// notificar que el campo theField esta vacio
+function warnEmpty (theField)
+{   theField.focus()
+    alert(mMessage)
+    statBar(mMessage)
+    return false
+}
+
+// notificar que el campo theField es invalido
+function warnInvalid (theField, s)
+{   theField.focus()
+    theField.select()
+    alert(s)
+    statBar(pPrompt + s)
+    return false
+}
+
+// el corazon de todo: checkField
+function checkField (theField, theFunction, emptyOK, s)
+{   
+    var msg;
+    if (checkField.arguments.length < 3) emptyOK = defaultEmptyOK;
+    if (checkField.arguments.length == 4) {
+        msg = s;
+    } else {
+        if( theFunction == isAlphabetic ) msg = pAlphabetic;
+        if( theFunction == isAlphanumeric ) msg = pAlphanumeric;
+        if( theFunction == isInteger ) msg = pInteger;
+        if( theFunction == isNumber ) msg = pNumber;
+        if( theFunction == isEmail ) msg = pEmail;
+        if( theFunction == isPhoneNumber ) msg = pPhoneNumber;
+        if( theFunction == isName ) msg = pName;
+    }
+    
+    if ((emptyOK == true) && (isEmpty(theField.value))) return true;
+
+    if ((emptyOK == false) && (isEmpty(theField.value))) 
+        return warnEmpty(theField);
+
+    if (theFunction(theField.value) == true) 
+        return true;
+    else
+        return warnInvalid(theField,msg);
+
+}
+
+// ---------------------------------------------------------------------- //
+//                  FUNCIONES PARA VALIDAR F E C H A S                    //
+// ---------------------------------------------------------------------- //
+
+function IsNumero(valor) 
+{ 
+var log=valor.length; var sw="S"; 
+for (x=0; x<log; x++) 
+{ v1=valor.substr(x,1); 
+v2 = parseInt(v1); 
+//Compruebo si es un valor num�rico 
+if (isNaN(v2)) { sw= "N";} 
+} 
+if (sw=="S") {return true;} else {return false; } 
+} 
+
+var primerslap=false; 
+var segundoslap=false; 
+function formateafecha(fecha) 
+{ 
+var long = fecha.length; 
+var dia; 
+var mes; 
+var ano; 
+
+if ((long>=2) && (primerslap==false)) { dia=fecha.substr(0,2); 
+if ((IsNumero(dia)==true) && (dia<=31) && (dia!="00")) { fecha=fecha.substr(0,2)+"/"+fecha.substr(3,7); primerslap=true; } 
+else { fecha=""; primerslap=false;} 
+} 
+else 
+{ dia=fecha.substr(0,1); 
+if (IsNumero(dia)==false) 
+{fecha="";} 
+if ((long<=2) && (primerslap=true)) {fecha=fecha.substr(0,1); primerslap=false; } 
+} 
+if ((long>=5) && (segundoslap==false)) 
+{ mes=fecha.substr(3,2); 
+if ((IsNumero(mes)==true) &&(mes<=12) && (mes!="00")) { fecha=fecha.substr(0,5)+"/"+fecha.substr(6,4); segundoslap=true; } 
+else { fecha=fecha.substr(0,3);; segundoslap=false;} 
+} 
+else { if ((long<=5) && (segundoslap=true)) { fecha=fecha.substr(0,4); segundoslap=false; } } 
+if (long>=7) 
+{ ano=fecha.substr(6,4); 
+if (IsNumero(ano)==false) { fecha=fecha.substr(0,6); } 
+else { if (long==10){ if ((ano==0) || (ano<1900) || (ano>2100)) { fecha=fecha.substr(0,6); } } } 
+} 
+
+if (long>=10) 
+{ 
+fecha=fecha.substr(0,10); 
+dia=fecha.substr(0,2); 
+mes=fecha.substr(3,2); 
+ano=fecha.substr(6,4); 
+// A�o no viciesto y es febrero y el dia es mayor a 28 
+if ( (ano%4 != 0) && (mes ==02) && (dia > 28) ) { fecha=fecha.substr(0,2)+"/"; } 
+} 
+return (fecha); 
+} 
+
+//* Valida formato dd-mm-aaaa y que sea fecha valida de calendario
+
+function isFormat(dateVal){
+      re=/^\d{1,2}\/\d{1,2}\/\d{4}$/
+      if(re.test(dateVal)){
+		alert('dateval '+dateVal)	
+		isValid(dateVal)
+	  	return true;
+	  }	 
+      else { 
+	  	alert('Formato de Fecha Incorrecto'); 
+		return false;
+	  }
+}
+</SCRIPT>
+
+<!-- <SCRIPT LANGUAGE="VBScript">
+function isValid(dateStr)
+        msgbox isDate(dateStr)
+		
+/*
+    x=isDate(dateStr)
+	if x=false then
+		msgbox "Fecha Calendario Incorrecta"
+	end if
+*/	
+end function
+</SCRIPT>
+ -->
+ <script language="JavaScript" >
+
+function mayor(fecha, fecha2)
+{
+
+		var xMes=fecha.substring(3, 5);
+		var xDia=fecha.substring(0, 2);
+		var xAnio=fecha.substring(6,10);
+		var yMes=fecha2.substring(3, 5);
+		var yDia=fecha2.substring(0, 2);
+		var yAnio=fecha2.substring(6,10);
+		
+		if (xAnio > yAnio)
+		{
+			return(true);
+		}
+		else
+		{
+			if (xAnio == yAnio)
+			{
+				if (xMes > yMes)
+				{
+					return(true);
+				}
+				if (xMes == yMes)
+				{
+					if (xDia > yDia)
+					{
+						return(true);
+					}
+					else
+					{
+						return(false);
+					}
+				}
+				else
+				{
+					return(false);
+				}
+			}
+			else
+			{
+				return(false);
+			}
+		}
+}
+
+</script>  
+
+<!----------------------------------------------------------------->
+<!-- Declaracion de la pagina de estilos utilizada -->
+<link href="css/decisorios-1.css" media="screen" rel="stylesheet" type="text/css">
+<!----------------------------------------------------------------->
+</HTML>
+<BODY BGCOLOR="#FFEEDD">
+
+<FORM NAME="form1" METHOD="post" ACTION="intervencion_alta.php" enctype="multipart/form-data" onSubmit="return valida_campos ();">
+<!-- Aca empieza el corte -->
+<div align="center">
+<TABLE WIDTH=100% BORDER=0 CELLPADDING=0 CELLSPACING=0 bgcolor="#EFF7FF">
+	<tr BGCOLOR="#8FCBCA">
+		<td colspan="10"><hr color="#EFF7FF" ></td>
+	</tr>	
+	<tr>
+		<td colspan="10" bgcolor="#B5B4B4" align="center" style="border: 3px solid  #8FCBCA">&nbsp;
+				</td>
+	</tr>
+	<TR>
+		<TD colspan="5" align="center" height="30px">
+		<FONT COLOR="#2323dc">Jurisdiccion:</FONT>
+	   		<INPUT TYPE="TEXT" NAME="txtjurisdiccion" readonly SIZE=50 VALUE="Empresa Provincial de la Energía (EPE)"></TD>
+		<TD colspan="5" align="center" height="30px">
+		<FONT COLOR="#2323dc">Sector:</FONT>
+			<INPUT TYPE="TEXT" NAME="txtsector" readonly SIZE=50 VALUE="Area Abastecimiento (EPE - SFE)"></TD>
+	</TR>
+	<TR>
+		<td colspan="10" align="center" height="30px">
+			&nbsp;Tipo Decisorio:&nbsp;
+			<INPUT TYPE="TEXT" NAME="txtnomtipodec" readonly SIZE=15 VALUE="Disposicion">
+			&nbsp;&nbsp;Gestion:&nbsp;
+				<input name="txtgestion" size="1" value="0">
+			&nbsp;&nbsp;Nro.Decisorio:&nbsp;
+				<INPUT TYPE=TEXT NAME="txtnrodec" SIZE=8 readonly VALUE="130" >
+			&nbsp;&nbsp;Emisión:&nbsp;
+				<INPUT TYPE=TEXT NAME="txtfemision" SIZE=10 readonly value="07/08/2025">
+			&nbsp;&nbsp;Identif.:
+			    <INPUT TYPE=TEXT NAME="txtidentificador" SIZE=5 readonly value="">				
+		</td>
+	</TR>
+</table>
+
+<TABLE WIDTH=100% BORDER=0 CELLPADDING=0 CELLSPACING=0 bgcolor="#EFF7FF">
+	<TR><td bgcolor="#B5B4B4" colspan="8" align="center" style="border: 4px solid  #8FCBCA">&nbsp;
+	<strong>Editando Intervención - Estamento: DF. EPE (1 intervenciones)</strong>
+  </td></TR>
+	<TR>
+		<TD width="2%" >&nbsp;</TD>
+		<TD colspan="2" height="30px"><FONT COLOR="#2323dc">&nbsp;Recepción:&nbsp;</FONT> 
+			<INPUT TYPE=TEXT NAME="txtfrecepcion" value="12/08/2025" SIZE=10 maxlength=10 
+		 		onFocus="foco(this); siguienteCampo ='cmbnominterv';"  readonly>
+				</TD>
+	<td align="left">&nbsp;&nbsp;
+		</td>
+		<TD align="right" colspan="3" height="30px">&nbsp;
+		<FONT COLOR='#2323dc'>&nbsp;Plazo General Actual:</&nbsp; </FONT>			<INPUT TYPE=text NAME="int_fechapgen" readonly value="01/10/2025" SIZE=10 ></td>
+		<TD width="2%">&nbsp;</TD>				
+	</tr>
+	
+	<TR >
+		<TD width="2%">&nbsp;</TD>
+		<TD colspan=3 ><FONT COLOR="#2323dc">&nbsp;Cód.Intervención:&nbsp;</FONT>
+			<select class="seleccion" name="cmbnominterv" style="width:230px;" onFocus="foco(this); siguienteCampo='int_fpedantec'" onBlur="no_foco(this);" >
+			<option value=22>DRA - Devolucion con recomendacion y archivo</option>
+<option value=1>I-1 - Sin Reparo u Observación (Archivo)</option>
+<option value=39>I-2OL - Pasible de Observación Legal</option>
+<option value=40>I-2RA - Pasible de Reparo Administrativo</option>
+<option value=30>I-3 - Sin Reparo u Observación</option>
+<option value=18>I-4 - Pendientes (Ampliacion de Antecedentes)</option>
+<option value=19>I-5 - Sin Analizar</option>
+<option value=9>II - Sin Efecto Hacendal (Archivo)</option>
+<option value=11>IV - Comunicado (Sin Analisis del Contador Fiscal)</option>
+<option value=24>RS - Respuesta a sequimiento</option>
+<option value=0>  -  </option>
+<SCRIPT>document.form1.cmbnominterv.selectedIndex = 5;</SCRIPT><SCRIPT>document.form1.cmbnominterv.options[document.form1.cmbnominterv.selectedIndex].selected;</SCRIPT>			</select>
+			
+				
+		</td>
+		<TD align="right" colspan="3" height="30px">	
+		<INPUT readonly style='text-align: center; border: 2px solid #808080; background-color: #ffffcc; font-size:10pt' TYPE=text NAME=comentario value='[Restan 29 ds. para dictaminar]' SIZE=35></FONT>				
+		</TD>
+		<TD width="2%">&nbsp;</TD>
+	</TR>
+	
+	<TR>
+		<TD >&nbsp;</TD>
+	<td colspan="6">
+	<fieldset id="fieldset_pedido" style="border: 2px solid #8FCBCA;" >
+		<legend>Datos Antecedentes</legend>
+		<div align="center">
+		<table width="95%" border="0">
+		<tr>
+			<td><FONT COLOR="#2323dc">Fecha Pedido:&nbsp;
+			<INPUT TYPE="text" NAME="int_fpedantec" value="13/08/2025" SIZE=10 onKeyUp="this.value=formateafecha(this.value);"
+			 onFocus="foco(this); siguienteCampo ='txtpedido';"  onBlur="no_foco(this);">
+	   		<a id="enlace" href="#" onClick="popUpCalendar(this, form1.int_fpedantec, 'dd/mm/yyyy');return false" TITLE='Elegir fecha'>
+			<IMG align="middle" height=20 width="20" src="imagenes/show-calendar.gif" border=0></A>
+			</td>
+							<td><FONT COLOR="#2323dc">Plazo Respuesta:&nbsp;
+				<INPUT TYPE=TEXT readonly NAME="int_fplaantec" value="21/08/2025" SIZE=10 onKeyUp="this.value=formateafecha(this.value);" 
+					onFocus="foco(this); siguienteCampo ='int_fresantec';" onBlur="no_foco(this);">
+				</td>
+						
+			<td><FONT COLOR="#2323dc">&nbsp;Dígito Control:&nbsp;
+			 <img src="imagenes/check_no.gif"> 			<FONT COLOR="#2323dc">&nbsp;Com.c/Anteced.:&nbsp;
+			<img src="imagenes/check_yes.gif"> 			</td>
+		</tr>	
+		<tr>
+		<td><FONT COLOR="#2323dc">Prórroga:&nbsp;
+			<INPUT TYPE=TEXT NAME="int_fecha2vto" readonly value="" SIZE=10
+				onFocus="siguienteCampo ='int_fresantec';" onBlur="no_foco(this);">
+		</td>
+		<td><FONT COLOR="#2323dc">Fecha Respuesta:&nbsp;
+			<INPUT TYPE=TEXT NAME="int_fresantec" value="20/08/2025" SIZE=10 onKeyUp="this.value=formateafecha(this.value);"
+				onFocus="foco(this); siguienteCampo ='cmbcontador';" onBlur="no_foco(this); "> 
+	   		<a id="enlace3" href="#" onClick="popUpCalendar(this, form1.int_fresantec, 'dd/mm/yyyy');return false" TITLE='Elegir fecha'>
+			<IMG align="middle" height=20 width="20" src="imagenes/show-calendar.gif" border=0></A>
+		</td>
+		<td><FONT COLOR="#2323dc">&nbsp;Importe:&nbsp;<INPUT TYPE="text" NAME="txtimporte" readonly value="123870165.00" SIZE=15>
+		</td>
+		</tr>
+		<tr>
+		<td colspan="2"><FONT COLOR="#2323dc">Responsable:&nbsp;
+			<INPUT TYPE=TEXT NAME="responsable" readonly value="PEREYRA, &nbsp;MONICA" SIZE=56>
+		</td>
+		<td><FONT COLOR="#2323dc">&nbsp;Plazo Requer.de Antec.:&nbsp;
+			<INPUT TYPE=TEXT NAME="int_fechareq" readonly value="20/08/2025" SIZE=10
+			onFocus="foco(this)" onBlur="no_foco(this);">
+		</td>
+		</tr>
+		<tr>
+		<td colspan="3">
+		<FONT COLOR="#2323dc">Nro.Nota:&nbsp;</FONT>
+			<INPUT TYPE=TEXT NAME="int_nropedido" value="118" SIZE=10 maxlength=5
+			 onFocus="foco(this); siguienteCampo ='cmbcontador';" onBlur="no_foco(this);" >	
+		</td>
+		</tr>
+		<tr>
+		<td colspan="3">
+		<FONT COLOR="#2323dc">Pedido Antec.:&nbsp;</FONT><br>
+		<TEXTAREA class="mceEditor" id="txtpedido" NAME="txtpedido" ROWS=2 COLS=135 onFocus="foco(this); siguienteCampo ='';" onBlur="no_foco(this);"><table border="1" cellspacing="0" cellpadding="0" align="right">
+<tbody>
+<tr class="mceNonEditable">
+<td style="text-align: right;"><span style="font-size: medium; font-family: times new roman;"><strong> Form.: DEC - 9B  </strong></span></td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p>
+<p style="text-align: right;"><strong><em><span style="text-decoration: underline;">PEDIDO DE ANTECEDENTES - Empresa Provincial de la Energía (EPE) 118/25</span></em></strong></p>
+<p> </p>
+<p style="text-align: right;"><strong>Ref.: </strong><strong>Disposicion 130/25</strong><br />Exp. Jur.: 16201-1171853-V<br />Comunicación al TCP: 12/08/2025</p>
+<p> </p>
+<p><strong><em>Sr/a </em></strong></p>
+<p><strong><em>MONICA PEREYRA</em></strong></p>
+<p><strong><em>Empresa Provincial de la Energía (EPE)</em></strong></p>
+<p><strong><span style="text-decoration: underline;"><em>Su Despacho</em></span></strong></p>
+<p> </p>
+<p class="western" style="font-weight: normal; line-height: 114%;" align="justify"><span style="font-family: Arial, sans-serif;">En el marco del análisis de legalidad del acto administrativo de la referencia, mediante el cual se aprueba el llamado a Licitación Privada WEB para la "Adquisición de UPS" (Expte. EPE N° 1-2025-1.171.853), por un monto de $123.870.165,00, se ha constatado la tramitación y aprobación simultánea de la Disposición (AA) N° 120/25 (Expte. EPE N° 1-2025-1.174.853), correspondiente al llamado a Licitación Pública WEB para la "Adquisición de Baterías del tipo VRLA y Litio", cuyo presupuesto oficial asciende a la suma de $151.515.911,68.</span></p>
+<p class="western" style="font-weight: normal; line-height: 114%;" align="justify"><span style="font-family: Arial, sans-serif;">Considerando que:</span></p>
+<ol>
+<li>
+<p class="western" style="border: none; padding: 0cm; font-weight: normal; line-height: 114%;" align="justify"><span style="font-family: Arial, sans-serif;">El objeto de ambos procedimientos posee una manifiesta unidad y complementariedad funcional, refiriendo en su conjunto a un sistema de respaldo energético para equipos críticos de la Empresa.</span></p>
+</li>
+<li>
+<p class="western" style="border: none; padding: 0cm; font-weight: normal; line-height: 114%;" align="justify"><span style="font-family: Arial, sans-serif;">Ambas gestiones fueron aprobadas por esa misma Jefatura de Área con una diferencia de seis (6) días (01/08/2025 y 07/08/2025), evidenciando una clara simultaneidad temporal.</span></p>
+</li>
+<li>
+<p class="western" style="border: none; padding: 0cm; font-weight: normal; line-height: 114%;" align="justify"><span style="font-family: Arial, sans-serif;">La suma de ambos presupuestos ($123.870.165,00 + $151.515.911,68) arroja un total consolidado de $275.386.076,68.</span></p>
+</li>
+<li>
+<p class="western" style="border: none; padding: 0cm; font-weight: normal; line-height: 114%;" align="justify"><span style="font-family: Arial, sans-serif;">Dicho monto consolidado excede el límite de competencia para la aprobación y adjudicación de contrataciones delegado a esa Jefatura de Área por la Resolución N° 652/2025 ($173.250.000), correspondiendo en tal caso la intervención del Directorio de la Empresa.</span></p>
+</li>
+</ol>
+<p class="western" style="font-weight: normal; line-height: 114%;" align="justify"><span style="font-family: Arial, sans-serif;">En virtud de lo expuesto, y en uso de las facultades conferidas por la Resolución N° 103/2021 de este Tribunal, se solicita sirva remitir a esta Delegación Fiscal, en el plazo perentorio de cinco (5) días hábiles, una justificación fundada sobre las razones que motivaron la tramitación de las mencionadas adquisiciones mediante procedimientos de contratación separados, circunstancia que podría configurar un desdoblamiento de la contratación en presunta vulneración de la normativa vigente.</span></p>
+<p class="western" style="font-weight: normal; line-height: 114%;" align="justify"><span style="font-family: Arial, sans-serif;"> </span></p>
+<p class="western" style="font-weight: normal; line-height: 114%;" align="justify"><span style="font-family: Arial, sans-serif;">Se le hace saber que, conforme lo dispuesto por el artículo 208° de la Ley N° 12.510, el plazo para que este Tribunal se expida sobre la legalidad del acto ha quedado suspendido hasta tanto se satisfaga el presente requerimiento.</span></p>
+<p class="western" style="font-weight: normal; line-height: 114%;" align="justify"><span style="font-family: Arial, sans-serif;"> </span></p>
+<p class="western" style="font-weight: normal; line-height: 114%;" align="justify"><span style="font-family: Arial, sans-serif;">Sin otro particular, saluda a Ud. atentamente.</span></p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p>Delegación Fiscal, 13 de agosto de 2025 .-</p></TEXTAREA>
+		</td>
+		<td>
+			<INPUT enabled TYPE="button" NAME="Redactar" VALUE="Editar Pedido" 
+				 class="boton" style="width: 120px; height: 23px" onclick="verificar_datos_pedido()"
+				 onMouseOver="this.style.backgroundColor='#FFCC99'" 
+				 onMouseOut="this.style.backgroundColor='#8FCBCA'">
+			
+			<input type="button" id="obtenerpdf_pedido" name="obtenerpdf_pedido" value="Pedido en PDF" 
+			 class="boton" style="width: 120px; height: 23px" onclick="obtener_pdf('txtpedido')"
+			 onMouseOver="this.style.backgroundColor='#FFCC99'" 
+			 onMouseOut="this.style.backgroundColor='#8FCBCA'">
+		</td>
+		</tr>			
+	</table>
+		</div>
+		</fieldset><br>
+		</td>
+		<TD >&nbsp;</TD>
+	</tr>
+	<TR>
+		<TD >&nbsp;</TD>
+		<td colspan="6">
+			<fieldset id="fieldset_dictamen" style="border: 2px solid #8FCBCA;">
+			<legend>Datos Dictamen</legend>
+			<div align="center">
+			<table width="95%" border="0"><tr>
+				<td colspan="3">
+						<FONT COLOR="#2323dc">Autor del Dictamen:&nbsp;
+				<select class="seleccion" name="cmbcontador" width="500px" 
+					onFocus="foco(this); siguienteCampo ='txtfdictamen';" onBlur="no_foco(this);">
+				<option value=2>Aguirre, Sergio Fabian</option>
+<option value=360>Ajun, Paula</option>
+<option value=298>Alconchel, Manuel Ignacio</option>
+<option value=418>Alfano, Romina Andrea</option>
+<option value=534>Anza, Luciano Martin</option>
+<option value=446>Arietti, María Cecilia</option>
+<option value=607>Baccega, Yanet Maribel</option>
+<option value=560>Batalla, Carlos Esteban</option>
+<option value=599>Beccari, Sergio Orlando</option>
+<option value=27>Becerra, Pablo Daniel</option>
+<option value=32>Besaccia, Juan Pablo</option>
+<option value=34>Biagioni, Oscar Marcos</option>
+<option value=469>Bolcatto, María Victoria</option>
+<option value=37>Braga, Ibis  Elina</option>
+<option value=42>Brunet, Jorge Luis</option>
+<option value=468>Caballero, Mercedes</option>
+<option value=53>Carignano, Mauricio Sebastian</option>
+<option value=66>Collado, Maria Virginia</option>
+<option value=337>Corazza, Analía Rosa</option>
+<option value=70>Costa, Maria Delia</option>
+<option value=407>Crescimanno, Maria del Carmen</option>
+<option value=549>Da Silva Loureiro, Luis Alejandro</option>
+<option value=387>Dallaglio, Matias Hugo Alejandr</option>
+<option value=78>Defagot, Martin Ignacio</option>
+<option value=389>Dellacqua, Juan Pablo</option>
+<option value=325>Dipangrasio, Diego Raúl</option>
+<option value=391>Donda, María Laura</option>
+<option value=300>Fantini, Maria Lucila</option>
+<option value=390>Fassero, Laura Teresa</option>
+<option value=347>Fava, Eduardo Roque</option>
+<option value=99>Feraudo, Ariel Luis</option>
+<option value=394>Fernández, Sandra Mariela</option>
+<option value=434>Fumo, Roberto Carlos</option>
+<option value=113>Gasparrini, Gerardo</option>
+<option value=118>Giani, Marcelo Gustavo</option>
+<option value=121>Giudici, Angel Luis</option>
+<option value=123>Godino, Maria Gabriela </option>
+<option value=353>Illescas, Valeria Susana</option>
+<option value=137>Ingaramo, Gustavo Marcelo</option>
+<option value=323>Izquierdo, Débora</option>
+<option value=383>Letieri Farias, Mariela Mercedes</option>
+<option value=573>Lisa, Federico José</option>
+<option value=393>López, María Agustina</option>
+<option value=152>Lotto Gómez, Karina</option>
+<option value=154>Madoery, Hector Marcelo</option>
+<option value=544>Mahieu, Josefina</option>
+<option value=528>Mancinelli, María Agustina</option>
+<option value=164>Micheletti, Eduardo Javier</option>
+<option value=392>Milt, Pablo Ariel</option>
+<option value=168>Molinas, Alberto José</option>
+<option value=178>Moya, Maria Alejandra</option>
+<option value=184>Noriega, Marcelo Hector</option>
+<option value=397>Oitana, Marcela Alicia</option>
+<option value=400>Ordiz, Antonio</option>
+<option value=196>Palud, Pablo</option>
+<option value=197>Pancera, Leonardo Enrique</option>
+<option value=201>Pedriel, Monica del Valle</option>
+<option value=368>Perren, Fernando</option>
+<option value=552>Piaggio, Eduardo Martín</option>
+<option value=211>Quintana, Claudia Patricia</option>
+<option value=395>Rabellino, Mariano Sebastián</option>
+<option value=333>Re, Patricia Inés</option>
+<option value=499>Ricci, Lizet Daiana</option>
+<option value=223>Ringa, Maria Belen</option>
+<option value=334>Rogiano, Betania</option>
+<option value=338>Salas, María Juliana</option>
+<option value=241>Salzman, Diego</option>
+<option value=637>San Martin Giuliani, Gonzalo Sebastian</option>
+<option value=247>Santa Cruz, Gustavo Enrique</option>
+<option value=465>Santos, Marcelo Claudio</option>
+<option value=386>Savant, Rosana Gabriela</option>
+<option value=359>Scarafia, María Mercedes</option>
+<option value=252>Serricchio, Fernando Luis</option>
+<option value=361>Soriano, Angel Francisco</option>
+<option value=260>Tavernier, Maria del Huerto</option>
+<option value=674>Terenzio, Marcelo Luis</option>
+<option value=326>Thomas, Ana Carla</option>
+<option value=265>Trejo, Maria Laura</option>
+<option value=529>Vassallo, Mauro Edgardo</option>
+<option value=462>Verano, Elena Beatríz</option>
+<option value=521>Vicentini, Juan Pablo</option>
+<option value=600>Villar, Lisandro Mariano</option>
+<option value=343>Walpen, Dario Luis</option>
+<option value=346>Zapata, Valeria María J.</option>
+<option value=279>Zuchiatti Riestra, Nestor Luis</option>
+</select><SCRIPT>document.form1.cmbcontador.selectedIndex = 51;</SCRIPT><SCRIPT>document.form1.cmbcontador.options[document.form1.cmbcontador.selectedIndex].selected;</SCRIPT>				</td></tr>
+			<tr>
+			<td><FONT COLOR="#2323dc">Fecha Dictamen:&nbsp;
+				<INPUT TYPE=TEXT NAME="txtfdictamen" value="" SIZE=10 onKeyUp = "this.value=formateafecha(this.value);" 
+				onFocus="foco(this); siguienteCampo ='tipo_dictamen';" onBlur="no_foco(this);" >
+	   		<a id="cal_dic" href="#" onClick="popUpCalendar(this, form1.txtfdictamen, 'dd/mm/yyyy');return false" TITLE='Elegir fecha'>
+			<IMG align="middle" height=20 width="20" src="imagenes/show-calendar.gif" border=0></A>
+		   	</td>
+			<td><FONT COLOR="#2323dc">Tipo de Dictamen:&nbsp;
+				<select class="seleccion" name="tipo_dictamen" width="480px" 
+				onFocus="foco(this); siguienteCampo ='txtnrodictamen';" onBlur="no_foco(this);" >
+				<option value=0></option>
+<option value=1>Analisis Decisorio</option>
+<option value=7>Dictamen</option>
+<option value=4>Hoja de Ruta</option>
+<option value=2>Informe</option>
+<option value=3>Nota</option>
+<option value=8>Observación Legal</option>
+<option value=10>Pedido de Informe</option>
+<option value=5>Proveido</option>
+<option value=9>Reparo Administrativo</option>
+<option value=6>Resolucion</option>
+</select><SCRIPT>document.form1.tipo_dictamen.selectedIndex = 0;</SCRIPT><SCRIPT>document.form1.tipo_dictamen.options[document.form1.tipo_dictamen.selectedIndex].selected;</SCRIPT>			</td>
+			<td><FONT COLOR="#2323dc">Nro.de Dictamen:&nbsp;
+				<INPUT TYPE=TEXT NAME="txtnrodictamen" value="" SIZE=10 maxlength=4
+				 onFocus="foco(this); siguienteCampo ='txtdictamen';" onBlur="no_foco(this);" >			
+			</td>
+			</tr>
+			
+			
+			
+							<tr>
+				<td colspan="3"><FONT COLOR="#2323dc">Dictamen:&nbsp;
+					<TEXTAREA class="mceEditor" id="txtdictamen" NAME="txtdictamen" ROWS=2 COLS=135 onFocus="foco(this); siguienteCampo ='';" onBlur="no_foco(this);"></TEXTAREA>
+				</td>
+				<td>
+				<INPUT enabled TYPE="button" NAME="Redactar" VALUE="Editar Dictamen" 
+					 class="boton" style="width: 120px; height: 23px" onclick="verificar_datos_dictamen()"
+					 onMouseOver="this.style.backgroundColor='#FFCC99'" 
+					 onMouseOut="this.style.backgroundColor='#8FCBCA'">
+					 
+				<INPUT enabled TYPE="submit" NAME="eliminar_dictamen" VALUE="Eliminar Dictamen"  onclick="return validar_eliminar_dictamen();"
+					 class="boton" style="width: 120px; height: 23px"
+					 onMouseOver="this.style.backgroundColor='#FFCC99'" 
+					 onMouseOut="this.style.backgroundColor='#8FCBCA'">
+
+				<input type="button" id="obtenerpdf" name="obtenerpdf" value="Dictamen en PDF" 
+					 class="boton" style="width: 120px; height: 23px" onclick="obtener_pdf('txtdictamen')"
+					 onMouseOver="this.style.backgroundColor='#FFCC99'" 
+					 onMouseOut="this.style.backgroundColor='#8FCBCA'"> 
+				</td>
+				</tr>
+				<tr><td></td></tr>
+			
+				
+		
+	</table>
+	</fieldset>
+</td>
+<tr><td>&nbsp;</td></tr>
+</tr>
+	<tr>
+		<td>&nbsp;</td>
+		<td colspan="2">
+			<FONT COLOR=#2323dc>Plazo de la Oficina para dictaminar:&nbsp;
+					<INPUT TYPE=TEXT NAME=txtfplazoint 
+					value='26/08/2025' 
+					SIZE=10 readonly
+					onFocus=foco(this); siguienteCampo ='txtfsalida'; onBlur=no_foco(this);>		</td>
+	
+		<td colspan="2" align="right" style="vertical-align: top;"><FONT COLOR="#2323dc">Movimiento de Expediente?:&nbsp;
+			<input type="checkbox" name="elevar" value="NO"  
+			onclick="comprobar(this)" >
+		</td>
+		<td colspan="3" >
+			<FONT COLOR="#2323dc">&nbsp;&nbsp;Fecha del Movimiento:&nbsp;</FONT>	
+			<INPUT TYPE=TEXT NAME="txtfsalida" value="" SIZE=10 onKeyUp="this.value=formateafecha(this.value);"
+			onFocus="foco(this); siguienteCampo ='guardar';" onBlur="no_foco(this);"
+			disabled	>
+			<a href="#" id="link" style="display: none" onClick="popUpCalendar(this, form1.txtfsalida, 'dd/mm/yyyy');return false" TITLE='Elegir fecha'>
+			<IMG align="middle" height=20 width="20" src="imagenes/show-calendar.gif" border=0></A>	
+		</td>	
+	</tr>
+
+</TABLE>
+
+
+<TABLE  align="center" WIDTH=100% BORDER=0 CELLPADDING=1 CELLSPACING=0 bgcolor="#EFF7FF">
+	<TR align="center" VALIGN=TOP>
+		<TD >&nbsp;</TD>
+		<TD COLSPAN=5 ><hr></TD>
+		<TD >&nbsp;</TD>
+	</TR>
+	<TR align="center" VALIGN=TOP>
+		<TD >&nbsp;</TD>
+		<TD>
+		
+			<INPUT disabled TYPE="submit" NAME="guardar" VALUE="Guardar" 
+				 class="boton" style="width: 80px; height: 23px"
+				 onMouseOver="this.style.backgroundColor='#FFCC99'" 
+				 onMouseOut="this.style.backgroundColor='#8FCBCA'">
+			    &nbsp;
+		</TD>
+		<TD>	    
+			<INPUT enabled TYPE="submit" NAME="modificar" VALUE="Modificar" 
+				 class="boton" style="width: 80px; height: 23px"
+				 onMouseOver="this.style.backgroundColor='#FFCC99'" 
+				 onMouseOut="this.style.backgroundColor='#8FCBCA'">
+			    &nbsp;
+			
+
+	   		<INPUT TYPE="hidden" NAME="p_jurisdiccion" VALUE="24"> 
+	   		<INPUT TYPE="hidden" NAME="p_nomjur" VALUE="Empresa Provincial de la Energía (EPE)"> 
+	   		<INPUT TYPE="hidden" NAME="p_empleado" VALUE="184"> 
+	   		<INPUT TYPE="hidden" NAME="p_oficina" VALUE="24"> 
+	   		<INPUT TYPE="hidden" NAME="txtiddec" VALUE="1829495"> 
+			<INPUT TYPE="hidden" NAME="txtidint" value="2000875">
+			<INPUT TYPE="hidden" NAME="txtoficina" value="24">			
+			<INPUT TYPE="hidden" NAME="plazo_suspendido" VALUE="NO"> 			
+			<INPUT TYPE="hidden" NAME="digito_control" VALUE="NO"> 
+			<INPUT TYPE="hidden" NAME="anteced" VALUE="SI"> 									
+			<INPUT TYPE="hidden" NAME="suspension_minima" VALUE="13/08/2025"> 
+			<INPUT TYPE="hidden" NAME="cantidad_respuesta" VALUE="1"> 
+			<INPUT TYPE="hidden" NAME="genera_plazo" VALUE="NO">
+			<INPUT TYPE="hidden" NAME="cantidad_pedido" VALUE="1">
+			<INPUT TYPE="hidden" NAME="pedido_interv" VALUE="2000875">
+			<INPUT TYPE="hidden" NAME="existe_nota" VALUE="0">
+			<INPUT TYPE="hidden" NAME="tope_df" VALUE="90000000">
+			<INPUT TYPE="hidden" NAME="tope_fg" VALUE="180000000">
+			<INPUT TYPE="hidden" NAME="tope_dc" VALUE="3000000">
+			<INPUT TYPE="hidden" NAME="generar_dc" VALUE="0">
+			<INPUT TYPE="hidden" NAME="fecha_carga" VALUE="12/08/2025">
+		</FORM>
+		</TD>
+		
+		<TD>
+		<FORM NAME="formEliminar" METHOD="post" ACTION="intervencion_abm.php" onSubmit="return Eliminar()">	
+	   		<INPUT TYPE="hidden" NAME="p_nomjur" VALUE="Empresa Provincial de la Energía (EPE)"> 
+	   		<INPUT TYPE="hidden" NAME="p_jurisdiccion" VALUE="24"> 
+	   		<INPUT TYPE="hidden" NAME="p_empleado" VALUE="184"> 
+	   		<INPUT TYPE="hidden" NAME="p_oficina" VALUE="24"> 
+	   		<INPUT TYPE="hidden" NAME="txtiddec" VALUE="1829495"> 
+			<INPUT TYPE="hidden" NAME="txtidint" value="2000875">
+			<INPUT disabled TYPE="submit" NAME="eliminar1" VALUE="Eliminar" 
+				  class="boton" style="width: 80px; height: 23px"
+				 onMouseOver="this.style.backgroundColor='#FFCC99'" 
+				 onMouseOut="this.style.backgroundColor='#8FCBCA'">
+		</FORM>
+		</TD>
+
+		<td>
+		<form name=plazos action="plazos.php" METHOD="POST">
+			<INPUT TYPE=SUBMIT NAME="plazo1" VALUE="Plazos" class="boton" style="width: 80px; height: 23px"
+			onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'">
+			<INPUT TYPE="hidden" NAME="p_nomjur" SIZE=72 VALUE="Empresa Provincial de la Energía (EPE)"> 
+	   		<INPUT TYPE="hidden" NAME="p_jurisdiccion" SIZE=2 VALUE="24"> 
+	   		<INPUT TYPE="hidden" NAME="p_oficina" SIZE=2 VALUE="24"> 
+	   		<INPUT TYPE="hidden" NAME="p_empleado" SIZE=2 VALUE="184"> 
+			<INPUT TYPE="hidden" NAME="txtiddec" VALUE="1829495"> 
+			<INPUT TYPE="hidden" NAME="txtidint" value="2000875">
+			<INPUT TYPE="hidden" NAME="hab_gua" value="disabled">
+			<INPUT TYPE="hidden" NAME="hab_mod" value="enabled">
+			<INPUT TYPE="hidden" NAME="hab_eli" value="disabled">
+			<INPUT TYPE="hidden" NAME="hab_dic" value="enabled">
+		</form>
+		</td>
+		
+		<td>
+		<FORM NAME="volver" METHOD="post" ACTION="intervencion_abm.php">	
+		<input type="submit" name="volver" value="Volver" class="boton"
+		   style="width: 80px; height: 23px" 
+		   onMouseOver="this.style.backgroundColor='#FFCC99'" 
+	   	   onMouseOut="this.style.backgroundColor='#8FCBCA'">
+	   		<!-- Variables para mostrar en la pantalla anterior al presionar volver	-->
+	   		<INPUT TYPE="hidden" NAME="p_nomjur" VALUE="Empresa Provincial de la Energía (EPE)"> 
+	   		<INPUT TYPE="hidden" NAME="p_jurisdiccion" VALUE="24"> 
+	   		<INPUT TYPE="hidden" NAME="p_empleado" VALUE="184"> 
+	   		<INPUT TYPE="hidden" NAME="p_oficina" VALUE="24"> 
+	   		<INPUT TYPE="hidden" NAME="txtiddec" VALUE="1829495"> 
+		
+		</FORM>	
+		</TD>
+		<TD >&nbsp;</TD>
+	</TR>
+	
+	<TR BGCOLOR="#8FCBCA">
+		<TD COLSPAN=7 ><hr color="#EFF7FF"></TD>
+	</TR>
+</TABLE>
+<script>
+// si se entro a la pagina para consultar, deshabilito todos los campos del form
+if (document.form1.desabilitar.value=='si'){
+	var campos=document.form1.elements.length;
+	for (i=0;i<campos;i++){  // resto 19 por los botones y hidden que no se desabilitan
+		document.form1.elements[i].disabled=true;
+	}
+	
+	if ($('#archivo')[0].files[0])
+		{
+			document.form1.obtenerpdf.disabled=true;
+		}
+		else
+		{
+			document.form1.obtenerpdf.disabled=false;
+		}
+
+		document.form1.fieldset_pedido.disabled=false;
+		//document.form1.obtenerpdf_pedido.disabled=false;
+		
+		document.form1.fieldset_dictamen.disabled=false;
+		document.form1.obtenerpdf.disabled=false;
+		
+		document.getElementById('cal_dic').style.visibility = 'hidden';
+		document.getElementById('enlace').style.visibility = 'hidden';
+		document.getElementById('enlace3').style.visibility = 'hidden';
+		document.getElementById('link').style.visibility = 'hidden';
+		
+		if (document.getElementById('cal_recep'))
+		{
+			document.getElementById('cal_recep').style.visibility = 'hidden';
+		}
+		
+		if (document.getElementById('cal_pres'))
+		{
+			document.getElementById('cal_pres').style.visibility = 'hidden';
+		}
+		
+		
+		document.getElementById('eliminar_firma_digital').style.visibility = 'hidden';
+		
+		
+		
+		
+}	
+</script>
+<!-- Aca termina el corte -->
+</div>	
+</BODY>
+</HTML>

@@ -1,0 +1,58 @@
+﻿<html>
+<head>
+<title>Listado Resumen</title>
+<meta http-equiv="Content-Type" content="text/html;">
+<!----------------------------------------------------------------->
+<!-- Declaracion de la pagina de estilos utilizada -->
+<link href="css/decisorios-1.css" media="screen" rel="stylesheet" type="text/css">
+<link href="css/estilos.css" rel="stylesheet" type="text/css" media="print"> 
+<!----------------------------------------------------------------->
+</head>
+<SCRIPT LANGUAGE="JavaScript">
+function Anterior () 
+{
+  	document.form1.action="listado_menu.php"
+	document.form1.submit ()
+	return true
+}
+function nueva_ventana()
+{
+  // se crea la ventana
+window.open("", "aviso", "width=1000, height=650, top=0, left=0, scrollbars=yes, resizable=1");
+}
+
+</script>
+
+<body bgcolor="#F0F0F0">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+ <tr>
+    <td align="left" valign="top" colspan="4">
+      <table width='100%'><tr><td><img src="imagenes/flecha.gif"><font face="verdana" size="-1" color="#006699">
+	Consulta de Decisorios por Temas<hr noshade color=#819CBE>&nbsp;&nbsp;&nbsp;&nbsp;<u>Jurisdicción</u>: Adminstración Provincial de Impuestos - <br>&nbsp;&nbsp;&nbsp;&nbsp;<u>Período (Fecha de Emisión)</u>: 01-08-2025 al 20-08-2025<br>	  </td></tr></table></td></font>
+ </tr>
+ <tr>
+    <td style="border-bottom: 2px dashed  #CCCCCC" align="left" valign="top" colspan="4">&nbsp;</td>
+ </tr>
+</table>
+<br>
+<div align='center'><font face='verdana' size='-1'>No se encontraron decisorios para el Tema</font></div><! -- Botones de comando disponibles -->
+<table align="center" border="0" width="100%" height="15%">
+ <tr>
+    <td style="border-bottom: 2px dashed  #CCCCCC" align="left" valign="top" colspan="4">&nbsp;</td>
+ </tr>
+<tr><p align=center>
+	<td align="right">
+	  <img src="imagenes/volver.gif" align="middle">
+      <input class="boton" type="button" name="cierre" value="Atrás" onclick="javascript:window.history.back()" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'"> </td>
+	<td align="right">
+		<form name="form1">
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+	    <input class="boton" type="submit" name="salir" value="Cerrar" onclick="Anterior()" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'"> </td></p>
+	</form>
+<td align='right'><font face='verdana' size='-2'><a class='enlace' href='listado_menu_general.php?anio_ini=2025&mes_ini=08&dia_ini=01&anio_fin=2025&mes_fin=08&dia_fin=20&opcion=opcion1&p_jurisdiccion=24&p_nomjur=Empresa Provincial de la Energía (EPE)&p_empleado=184&p_oficina=24'TITLE='Volver a listado general'>Listado General</a></td></tr>
+</table>
+</body>
+</html>

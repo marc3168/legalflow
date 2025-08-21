@@ -1,0 +1,139 @@
+﻿<html>
+<head>
+<title>Listado Resumen Salidas de FG</title>
+<meta http-equiv="Content-Type" content="text/html;">
+<!----------------------------------------------------------------->
+<!-- Declaracion de la pagina de estilos utilizada -->
+<link href="css/decisorios-1.css" media="screen" rel="stylesheet" type="text/css">
+<link href="css/estilos.css" rel="stylesheet" type="text/css" media="print"> 
+<!----------------------------------------------------------------->
+<SCRIPT LANGUAGE="JavaScript">
+function Anterior () 
+{
+  	document.form1.action="listado_menu6.php"
+	document.form1.submit ()
+	return true
+}
+function nueva_ventana()
+{
+  // se crea la ventana
+window.open("", "aviso", "width=1200, height=650, top=0, left=0, scrollbars=yes, resizable=1");
+}
+</script>
+</head>
+<body bgcolor="#F0F0F0">
+
+<script>
+function carga_lista(formu,list_origen,list_destino,filtro,value,text){
+/* Autor : Carla Periotti */
+/* Fecha de Creaci�n:            Versi�n: 1 */
+	
+	var valor_elegido
+	var vec_filtro = new Array(); 
+	var vec_value = new Array(); 
+	var vec_text = new Array(); 
+
+    string_select="document."+formu+"." + list_origen  /*ej: document.form1.nombreselect_origen*/
+    string_select1="document."+formu+"." + list_destino 
+
+	//valor_elegido = document.form1.sistema[document.form1.sistema.selectedIndex].value
+	valor_elegido=eval(string_select + "[" + string_select + ".selectedIndex].value")
+
+/*    para quitar el ultimo cardinal	*/
+	filtro1 = filtro.substring(0,filtro.length-1);
+	value1 = value.substring(0,value.length-1);
+	text1 = text.substring(0,text.length-1);	
+
+/* separo en partes la cadena buscando las comas	*/
+	vec_filtro = filtro1.split('#'); 
+	vec_value = value1.split('#'); 
+	vec_text = text1.split('#'); 
+	
+	if (valor_elegido != 0) {
+		
+		cant_elem = vec_filtro.length		
+		cont=0
+        /* determino la longitud o cantidad de elementos de la nueva lista a cargar*/
+		for(i=0;i < cant_elem;i++){
+			if (valor_elegido==vec_filtro[i]){
+		   			cont++
+			}
+		   
+		}
+		/* le sumo 1 a cont porque le voy a agregar manualmente a la lista el elemento 'sin_datos' */
+//        cont++
+
+    	/*defino la longitud de la lista destino  ej:document.form1.barra_menu.length = cont*/
+		y=eval(string_select1+".length="+cont)
+		j=0
+
+		//cargo la lista
+		for(i=0;i<cant_elem;i++){
+
+			if (vec_filtro[i] == valor_elegido) {
+			   eval(string_select1 + ".options"+ "[" + j + "].value=vec_value["+i+"]")
+  			   eval(string_select1 + ".options"+ "[" + j + "].text=vec_text["+i+"]")
+			   j++
+			}   
+		}	
+		//luego de haber generado la lista desplegable, le agrego manualmente el elemento 'sin_datos'
+ //       eval(string_select1 + ".options" + "[" + j + "].value=0")
+// 	    eval(string_select1 + ".options" + "[" + j + "].text='sin_datos'")
+// 	    eval(string_select1 + ".options" + "[" + j + "].selected=true")		
+
+	}else{ /* valor seleccionado = 0 */
+		
+     string_select1.length = 1
+	   eval(string_select1 + ".options[0].value=0")
+ 	   eval(string_select1 + ".options[0].text='sin_datos'")
+       eval(string_select1+".options[0].selected=true")
+	}
+
+}
+/************************     Fin de la funci�n : carga_lista()      ***********************/
+</script>
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+ <tr>
+    <td align="left" valign="top" colspan="4">
+      <table width='100%'><tr><td><img src="imagenes/flecha.gif"><font face="verdana" size="-1" color="#006699">
+	Consulta de Decisorios con salida de Fiscalía General<hr noshade color=#819CBE>&nbsp;&nbsp;&nbsp;&nbsp;<u>Decisorios con salida dentro del período:</u> 01-08-2025 al 20-08-2025<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;<u>Código de intervención:</u> Sin seleccionar<br><br>&nbsp;&nbsp;&nbsp;<font color='#FF6600'>(*) = Tratamiento excepcional por criterio técnico del Contador Fiscal</font>	  </td></tr></table></td></font>
+ </tr>
+  <tr>
+    <td style="border-bottom: 2px dashed  #CCCCCC" align="left" valign="top" colspan="4">&nbsp;</td>
+ </tr>
+ <tr>
+    <td align="left" valign="top" colspan="4">&nbsp;</td>
+ </tr>
+</table>
+
+	<!--Resultados ---->
+	<table align="center" width="95%" border="0" cellspacing="0" cellpadding="1">
+	<tr>
+		<td colspan=5  BGCOLOR="#CEE8E7" style='border-bottom: 2px groove  #CCCCCC'><img src="imagenes/mo.gif" align='absmiddle'><font face="Verdana, Arial, Helvetica, sans-serif" size="1">
+	<b>DF.  Ambiente y Cambio Climático</b>: 3 Decisorios </td></tr></font><tr>&nbsp;</tr></table><table align='center' width='95%' border='0' cellspacing='1' cellpadding='2'><tr><th colspan=4 width='25%' bgcolor='#8FCBCA' style='border-bottom: 2px solid #CCCCCC'><font face='Arial' size='-2' color='#C9EEFA'>Decisorio</font></th><th width='40%' bgcolor='#8FCBCA' style='border-bottom: 2px solid #CCCCCC'><font face='Arial' size='-2' color='#C9EEFA'>Concepto</font><th width='10%' bgcolor='#8FCBCA' style='border-bottom: 2px solid #CCCCCC'><font face='Arial' size='-2' color='#C9EEFA'>Importe</font><th width='10%' bgcolor='#8FCBCA' style='border-bottom: 2px solid #CCCCCC'><font face='Arial' size='-2' color='#C9EEFA'>Exp.Jurisd.</font></th><th width='10%' bgcolor='#8FCBCA' style='border-bottom: 2px solid #CCCCCC'><font face='Arial' size='-2' color='#C9EEFA'>Exp.TCP</font><th width='5%' bgcolor='#8FCBCA' style='border-bottom: 2px solid #CCCCCC'><font face='Arial' size='-2' color='#C9EEFA'>Trat.Sala</font></tr>			<tr onMouseOver="this.style.backgroundColor='#CEE8E7'" onMouseOut="this.style.backgroundColor='#F0F0F0'">
+			<td colspan=4 width='25%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'><a class='enlace' href='biblio_decisorios_buscar.php?cmbtipodec=1&dec_gestion=0&nrodecisorio=197&aniodecisorio=2025&dec_identificador=&txtcodjurisdiccion=133&cmbsector=707&p_jurisdiccion=24&p_nomjur=Empresa Provincial de la Energía (EPE)&p_empleado=184&p_oficina=24'TITLE='Ver detalles del decisorio' onclick='nueva_ventana()' target='aviso'>Resolucion Nº 0 197/2025  </a></td><td width='40%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>SANCIONAR A LA FIRMA AR ZINC S.A. </td><td width='10%' align='right' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>$490.368.000,00</td><td width='10%' align='center' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>02102-0013951-4</td><td align='center' width='10%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>00901-*0138440-4</td><td align='center' width='5%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>-</td></tr>			<tr onMouseOver="this.style.backgroundColor='#CEE8E7'" onMouseOut="this.style.backgroundColor='#F0F0F0'">
+			<td colspan=4 width='25%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'><a class='enlace' href='biblio_decisorios_buscar.php?cmbtipodec=1&dec_gestion=0&nrodecisorio=199&aniodecisorio=2025&dec_identificador=&txtcodjurisdiccion=133&cmbsector=707&p_jurisdiccion=24&p_nomjur=Empresa Provincial de la Energía (EPE)&p_empleado=184&p_oficina=24'TITLE='Ver detalles del decisorio' onclick='nueva_ventana()' target='aviso'>Resolucion Nº 0 199/2025  </a></td><td width='40%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>SANCIONAR A LA FIRMA PILAY S.A. CUIT Nº 30-57381925-6 CON DOMICILIO LEGAL EN CALLE SAN MARTIN 1878 DE LA CIUDAD DE SANTA FE, QUE PRESENTA EL PROYECTO DE URBANIZACIóN RESIDENCIAL DENOMINADO “SANTOMAS ETAPA 2” UBICADO EN LA
+LOCALIDAD DE SANTO TOMé. </td><td width='10%' align='right' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>$127.700.000,00</td><td width='10%' align='center' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'> 02101-0035344-9</td><td align='center' width='10%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>00901-0138439-0</td><td align='center' width='5%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>-</td></tr>			<tr onMouseOver="this.style.backgroundColor='#CEE8E7'" onMouseOut="this.style.backgroundColor='#F0F0F0'">
+			<td colspan=4 width='25%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'><a class='enlace' href='biblio_decisorios_buscar.php?cmbtipodec=4&dec_gestion=0&nrodecisorio=1298&aniodecisorio=2025&dec_identificador=&txtcodjurisdiccion=133&cmbsector=644&p_jurisdiccion=24&p_nomjur=Empresa Provincial de la Energía (EPE)&p_empleado=184&p_oficina=24'TITLE='Ver detalles del decisorio' onclick='nueva_ventana()' target='aviso'>Decreto Nº 0 1298/2025  </a></td><td width='40%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>OTóRGASE AL CONSORCIO REGIONAL DE GIRSU MICRORREGIóN 1 “A” UN APORTENO REINTEGRABLE DE PESOS TRESCIENTOS CINCUENTA MILLONES SEISCIENTOS SETENTA Y OCHO MIL CUATROCIENTOS OCHENTA Y DOS DESTINADO A LA ADQUISICIóN DE MAQUINARIA PESADA PARA OPERACIóN EN CELDAS DE DISPOSICIóN FINAL (RETROEXCAVADORA SOBRE ORUGA DE 14 TONELADAS), VEHíCULOS Y HERRAMIENTAS PARA LA RECOLECCIóN Y TRANSPORTE DE RESIDUOS SóLIDOS URBANOS (CAMIóN CON CAJA COMPACTADORA DE 17 M3), SISTEMAS DE BOMBEO Y CONDUCCIóN PARA LíQUIDOS LIXIVIADOS (TANQUE CISTERNA DE 1500 LITROS, MOTOBOMBA
+CAUDAL MáXIMO 300 I/H, MANGUERAS Y CAñOS..."</td><td width='10%' align='right' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>$350.678.482,00</td><td align='center' width='10%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>-</td><td align='center' width='10%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>00901-0138245-1</td><td align='center' width='5%' style='border-bottom: 1px dashed #CCCCCC'><font face='Arial' size='-2' color='#3E61A2'>-</td></tr></table></font><br>
+<! -- Botones de comando disponibles -->
+<table align="center" border="0" width="100%" height="15%">
+ <tr>
+    <td style="border-bottom: 2px dashed  #CCCCCC" align="left" valign="top" colspan="4">&nbsp;</td>
+ </tr>
+<tr>
+	<td ><p align=center>
+	<form name="form1">
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+		  <img src="imagenes/volver.gif" align="middle">
+	    <input class="boton" type="submit" name="salir" value="Cerrar" onclick="Anterior()" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'"> </td></p>
+	</form>
+</tr>
+</table>
+</body>
+</html>

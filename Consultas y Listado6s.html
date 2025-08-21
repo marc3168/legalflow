@@ -1,0 +1,299 @@
+﻿
+<html>
+	<head>
+		<title>Consultas y Listados</title>
+		<meta http-equiv="Content-Type" content="text/html;">
+		<!----------------------------------------------------------------->
+		<!-- Declaracion de la pagina de estilos utilizada -->
+		<link href="css/decisorios-1.css" media="screen" rel="stylesheet" type="text/css">
+		<link href="css/estilos.css" rel="stylesheet" type="text/css" media="print"> 
+		<!----------------------------------------------------------------->
+		<script>
+		    function Anterior () 
+			{
+   			  	document.form1.action="menu_principal.php"
+				document.form1.submit ()
+   	   			return true
+    		}
+		</script>
+	</head>
+	<body bgcolor="#F0F0F0">
+
+
+<script>
+function carga_lista(formu,list_origen,list_destino,filtro,value,text){
+/* Autor : Carla Periotti */
+/* Fecha de Creaci�n:            Versi�n: 1 */
+	
+	var valor_elegido
+	var vec_filtro = new Array(); 
+	var vec_value = new Array(); 
+	var vec_text = new Array(); 
+
+    string_select="document."+formu+"." + list_origen  /*ej: document.form1.nombreselect_origen*/
+    string_select1="document."+formu+"." + list_destino 
+
+	//valor_elegido = document.form1.sistema[document.form1.sistema.selectedIndex].value
+	valor_elegido=eval(string_select + "[" + string_select + ".selectedIndex].value")
+
+/*    para quitar el ultimo cardinal	*/
+	filtro1 = filtro.substring(0,filtro.length-1);
+	value1 = value.substring(0,value.length-1);
+	text1 = text.substring(0,text.length-1);	
+
+/* separo en partes la cadena buscando las comas	*/
+	vec_filtro = filtro1.split('#'); 
+	vec_value = value1.split('#'); 
+	vec_text = text1.split('#'); 
+	
+	if (valor_elegido != 0) {
+		
+		cant_elem = vec_filtro.length		
+		cont=0
+        /* determino la longitud o cantidad de elementos de la nueva lista a cargar*/
+		for(i=0;i < cant_elem;i++){
+			if (valor_elegido==vec_filtro[i]){
+		   			cont++
+			}
+		   
+		}
+		/* le sumo 1 a cont porque le voy a agregar manualmente a la lista el elemento 'sin_datos' */
+//        cont++
+
+    	/*defino la longitud de la lista destino  ej:document.form1.barra_menu.length = cont*/
+		y=eval(string_select1+".length="+cont)
+		j=0
+
+		//cargo la lista
+		for(i=0;i<cant_elem;i++){
+
+			if (vec_filtro[i] == valor_elegido) {
+			   eval(string_select1 + ".options"+ "[" + j + "].value=vec_value["+i+"]")
+  			   eval(string_select1 + ".options"+ "[" + j + "].text=vec_text["+i+"]")
+			   j++
+			}   
+		}	
+		//luego de haber generado la lista desplegable, le agrego manualmente el elemento 'sin_datos'
+ //       eval(string_select1 + ".options" + "[" + j + "].value=0")
+// 	    eval(string_select1 + ".options" + "[" + j + "].text='sin_datos'")
+// 	    eval(string_select1 + ".options" + "[" + j + "].selected=true")		
+
+	}else{ /* valor seleccionado = 0 */
+		
+     string_select1.length = 1
+	   eval(string_select1 + ".options[0].value=0")
+ 	   eval(string_select1 + ".options[0].text='sin_datos'")
+       eval(string_select1+".options[0].selected=true")
+	}
+
+}
+/************************     Fin de la funci�n : carga_lista()      ***********************/
+</script>
+
+
+	<div align="center">
+		<font face="verdana" size="-1" color="#006699">
+			<strong>Información de Decisorios por Nro. de Decisorio - Consultas y Listados</strong>
+		</font>
+	</div>
+	<hr noshade color=#819CBE>
+	<div align="center">
+	<table align="center" width="90%" border="0" cellspacing="0" cellpadding="0" bgcolor="#EFF7FF">
+		<tr BGCOLOR="#8FCBCA">
+			<td colspan="4"><hr color="#EFF7FF" ></td>
+		</tr>	
+		<tr>
+			<td width="2%"></td>
+			<td colspan="3" align="center">
+				Para la consulta se podra seleccionar por sector y tipo de decisorio, ingresar
+				el identificador o rango de fecha o nro. de decisorio. 
+			</td>
+		</tr>
+		<tr>
+			<td width="2%"></td>
+			<td width="20%">&nbsp;</td>
+			<td width="70%">&nbsp;</td>
+			<td width="8%">&nbsp;</td>	  
+		</tr>
+		<tr>
+<!--	Principio del Formulario	-->
+		<form name="form1" method="POST" action="listado_detalle_graldec.php">
+							<td width="2%"></td>
+			<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jurisdiccion:</td>
+			<td width="70%">
+					<input TYPE="HIDDEN" name="Pasada" readonly size="50" value="  ">
+					<input type="HIDDEN" name="txtcodjurisdiccion" readonly size="5" value=" 24 ">
+					<input TYPE="TEXT" name="txtnomjurisdiccion" readonly size="50" value=" Empresa Provincial de la Energía (EPE) ">
+			</td>
+			<td width="8%">&nbsp;</td>	  
+		</tr>
+		<tr>
+			<td width="2%"></td>
+			<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sector:</td>
+			<td colspan="2">
+    				<select class="seleccion" name="cmbsector" width="500px">
+						<option value="0"></option>
+   						<option value=402>Area Abastecimiento (EPE - Rosario)</option>
+<option value=269>Area Abastecimiento (EPE - SFE)</option>
+<option value=404>Area Contaduría (EPE - Rosario)</option>
+<option value=173>Area Contaduria (EPE Santa Fe)</option>
+<option value=829>Área de Relaciones Laborales</option>
+<option value=172>Area Finanzas (EPE Santa Fe)</option>
+<option value=783>Area Gestion Operativa de Recuersos Humanos</option>
+<option value=403>Area Logistica (EPE - Rosario)</option>
+<option value=167>Area Logistica (EPE - SFE)</option>
+<option value=830>Área Medio Ambiente, Seguridad y Salud Ocupacional</option>
+<option value=487>Area Obras (EPE - SFE)</option>
+<option value=164>Area Proyectos (Ex Ingenieria) (EPE Santa Fe)</option>
+<option value=271>Directorio</option>
+<option value=174>Ejecutivo  (EPE - SFE)</option>
+<option value=168>Gerencia Comercial (EPE Santa Fe)</option>
+<option value=175>Gerencia de Administración (EPE Santa Fe)</option>
+<option value=421>Gerencia de Asuntos Jurídicos (EPE Santa Fe)</option>
+<option value=169>Gerencia de Desarrollo (EPE Santa Fe)</option>
+<option value=330>Gerencia de Desarrollo Tecnológico  (EPE - SFE)</option>
+<option value=432>Gerencia de Explotación</option>
+<option value=329>Gerencia de Infraestructura (EPE - SFE)</option>
+<option value=170>Gerencia de Recursos Humanos (EPE Santa Fe)</option>
+<option value=771>Gerencia Ejecutiva de Desarrollo Organizacional</option>
+<option value=785>Gerencia Ejecutiva de Desarrollo Organizacional y Capital Humano</option>
+<option value=770>Gerencia Ejecutiva de Gestion Tecnica</option>
+<option value=171>Gerencia Gral. (EPE Santa Fe)</option>
+<option value=784>Gestion Operativa de Recursos Humanos y Relaciones Laborales</option>
+<option value=166>Interventor  (EPE - SFE)</option>
+<option value=273>Presidente del Directorio  (EPE - SFE)</option>
+<option value=165>Unidad Cooperativas y Electrificación Rural (EPE Santa Fe)</option>
+        			</select> 
+			</td>
+		</tr>
+
+		<tr>
+			<td width="2%"></td>
+			<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tipo Decisorio:</td>
+			<td colspan="2">
+				    <select class="seleccion" name="cmbtipodec" width="500px" onFocus="siguienteCampo ='sector';">
+						  <option value="0"></option>
+						  <option value=7>Acta</option>
+<option value=3>Actos</option>
+<option value=6>Decisiones</option>
+<option value=4>Decreto</option>
+<option value=2>Disposicion</option>
+<option value=5>Ordenes</option>
+<option SELECTED value=1>Resolucion</option>        			</select>
+			</td>
+		</tr>
+		<tr>
+			<td width="2%"></td>
+			<td width="20%">
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Identificador:				
+			</td>
+			<td width="70%">
+				<input name="txtidentificador" size="6" maxlength="5" value="">
+				
+				<input name="chktodos" type="checkbox" checked>Todos
+			</td>
+			<td width="8%">&nbsp;</td>	  
+		</tr>
+		<tr>
+			<td width="2%"></td>
+			<td width="20%">
+				&nbsp;&nbsp;&nbsp;&nbsp;
+				<INPUT type="radio" name="opctipo" value="0" checked>&nbsp;Ninguno:
+			</td>
+			<td width="70%">
+				<div align=left> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Desde 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hasta 
+          </div>
+			</td>
+			<td width="8%">&nbsp;</td>	  
+		</tr>
+		<tr>
+			<td width="2%"></td>
+			<td width="20%">
+				&nbsp;&nbsp;&nbsp;&nbsp;
+				<INPUT type="radio" name="opctipo" value="1" >&nbsp;Numero Dec.:
+			</td>
+			<td width="70%">
+				<input name="txtnrodesde" size="6" maxlength="5" value="">
+          / 
+          <input name="txtfecnrodesde" size="11" maxlength="10" value="">
+				&nbsp;&nbsp;
+				<input name="txtnrohasta" size="6" maxlength="5" value="">
+          / 
+          <input name="txtfecnrohasta" size="11" maxlength="10" value="">
+          (99999 / Fecha Emision) </td>
+			<td width="8%">&nbsp;</td>	  
+		</tr>
+		<tr>
+			<td width="2%"></td>
+			<td width="20%">
+				&nbsp;&nbsp;&nbsp;&nbsp;
+				<INPUT type="radio" name="opctipo" value="2" >&nbsp;Fec. Emision:
+			</td>
+			<td width="70%">
+				<input name="txtfecdesdee" size="24" maxlength="15" value="">
+				&nbsp;&nbsp;&nbsp;
+				<input name="txtfechastae" size="24" maxlength="15" value="">
+				&nbsp;(dd/mm/aaaa)
+			</td>
+			<td width="8%">&nbsp;</td>	  
+		</tr>
+		<tr>
+			<td width="2%"></td>
+			<td width="20%">
+				&nbsp;&nbsp;&nbsp;&nbsp;
+				<INPUT type="radio" name="opctipo" value="3" >
+          &nbsp;Fec. Recepc. : </td>
+			<td width="70%">
+				<input name="txtfecdesder" size="24" maxlength="15" value="">
+				&nbsp;&nbsp;&nbsp;
+				<input name="txtfechastar" size="24" maxlength="15" value="">
+				&nbsp;(dd/mm/aaaa)
+			</td>
+			<td width="8%">&nbsp;</td>	  
+		</tr>
+		<tr>
+			<td width="2%"></td>
+			<td width="20%">&nbsp;</td>
+			<td width="70%">&nbsp;</td>
+			<td width="8%">&nbsp;</td>	  
+		</tr>
+		<tr>
+			<td width="2%"></td>
+			<td colspan="2">
+				<div align="center">
+				
+				<img src="imagenes/search.gif">
+					<input type="hidden" name="opcion" value="opcion1"> 
+					<input type="hidden" name="p_jurisdiccion" value="24"> 
+					<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)"> 
+					<input type="hidden" name="p_empleado" value="184"> 
+					<input type="hidden" name="p_oficina" value="24"> 
+					<input class="boton" type="submit" name="listado1" value="Resultados" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'">
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+					<img src="imagenes/home2.gif" width='22' height='22' align='absmiddle' border='0' alt='Menu Principal'>
+					<input class="boton" type="submit" name="menuppal" value="Menu Principal" onClick="Anterior ()" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'">
+					
+					
+				</div>
+			</td>
+			<td width="8%">&nbsp;</td>
+		</tr>
+		</form>
+<!--	Fin del Formulario	-->
+		<tr>
+			<td colspan="4">&nbsp;</td>
+		</tr>
+		<tr BGCOLOR="#8FCBCA">
+	 		<td colspan="4"></td>
+	 		<TD></TD>
+			<TD></TD>
+		</tr>	
+		<tr BGCOLOR="#8FCBCA">
+			<td colspan="4"><hr color="#EFF7FF" ></td>
+		</tr>	
+	</table>
+	</div>
+	</body>
+</html>

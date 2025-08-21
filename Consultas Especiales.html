@@ -1,0 +1,331 @@
+﻿<html>
+<head>
+<title>Consultas Especiales</title>
+</head>
+
+<!----------------------------------------------------------------->
+<!-- Declaracion de la pagina de estilos utilizada -->
+<link href="css/decisorios-1.css" media="screen" rel="stylesheet" type="text/css">
+<link href="css/estilos.css" rel="stylesheet" type="text/css" media="print"> 
+<!----------------------------------------------------------------->
+
+<script languaje="javascript">
+function Carga_fecha(valor, formulario){ 
+var febrero;
+
+if ( 0 == 0 ) {
+	febrero = 29; }
+else { febrero = 28; }
+
+  if (valor==01) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==02) { 
+   eval("document."+formulario+".elements['dia_fin'].value = febrero;"); }
+  if (valor==03) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==04) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==05) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==06) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==07) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==08) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==09) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==10) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==11) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==12) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+
+  eval("document."+formulario+".elements['mes_fin'].selectedIndex = valor - 1;");
+ // eval("document."+formulario+".elements['mes_fin'].options[document."+formulario+".elements['mes_fin'].selectedIndex].selected;";
+
+} 
+function nueva_ventana()
+{
+  // se crea la ventana
+window.open("", "aviso", "width=1000, height=650, top=0, left=0, scrollbars=yes, resizable=1");
+}
+
+function Anterior () 
+{
+  	document.form2.action="menu_principal.php"
+	document.form2.submit ()
+	return true
+}
+
+</script>
+
+<body bgcolor="#F0F0F0">
+<!----------------------------------------------------------------->
+<!----------------------------------------------------------------->
+<!-- Titulos -->
+<div align="center">
+<font face="verdana" size="-1" color="#006699"><strong>Consulta Decisorios por Concepto y Fecha de Emisión</strong></font>
+<hr noshade color=#819CBE>
+
+<div align="center">
+<table align="center" width="95%" border="0" cellspacing="0" cellpadding="1" bgcolor="#EFF7FF">
+<tr BGCOLOR="#8FCBCA">
+	<td colspan="4"><hr color="#EFF7FF" ></td>
+	<td><img src="imagenes/bullethelp.gif"></td>
+	<td>&nbsp;</td>
+</tr>	
+<tr><td width="2%"></td>
+<td colspan="3">Seleccione la Jurisdicción, la <b>fecha de recepción</b> desde-hasta del decisorio, la cadena a buscar y presione el botón Consultar 
+para obtener los resultados.</td></tr>
+<tr><td colspan="4">&nbsp;</td></tr>
+
+<form name="form1" method="get" action="">
+<tr>
+<td width="2%"></td>
+<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jurisdicción:</td>
+<td width="70%">
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+    	<select name="jurisdiccion" style= "width:372px;">
+        <option value=18>Adminstración Provincial de Impuestos</option>
+<option value=10>Aeropuerto Internacional de Rosario</option>
+<option value=125>Aeropuerto Sauce Viejo - Ente Autárquico</option>
+<option value=104>Agencia Santafesina de Seguridad Alimentaria</option>
+<option value=126>Aguas Santafesinas S.A.</option>
+<option value=147002>APRAD LEY 13579</option>
+<option value=26>Banco de Santa Fe SAPEM (e.l.)</option>
+<option value=4>Caja de Asistencia Social (Lotería)</option>
+<option value=20>Caja de Jubilaciones y Pensiones de la Provincia</option>
+<option value=14>Caja Ley 5110 - Dirección Provincial</option>
+<option value=49>Cámara de Diputados</option>
+<option value=48>Cámara de Senadores</option>
+<option value=123>Centro de Especialidades Médicas Ambulatorias de Santa Fe-CEMAFE</option>
+<option value=37>Colonia Psiquiátrica Dr. Irigoyen Freyre - Oliveros</option>
+<option value=50>Defensoría del Pueblo</option>
+<option value=64>Dirección General de Bromatología y Química</option>
+<option value=23>Dirección Provincial de Vialidad</option>
+<option value=21>Dirección Provincial de Vivienda y Urbanismo</option>
+<option value=24>Empresa Provincial de la Energía (EPE)</option>
+<option value=25>Ente Regulador de Servicios Sanitarios(ENRESS)</option>
+<option value=11>Fiscalía de Estado</option>
+<option value=148001>Fondo KUWAIT para el Desarrollo Económico Árabe (MOP)</option>
+<option value=59>Hospital Agudo Ávila - Rosario</option>
+<option value=56>Hospital Central - Reconquista</option>
+<option value=121>Hospital Ceres</option>
+<option value=57>Hospital de Helvecia</option>
+<option value=43>Hospital de Niños Dr. Orlando Alassia - Santa Fe</option>
+<option value=35>Hospital de Niños Ricardo Gutiérrez (Residual) - Santa Fe</option>
+<option value=40>Hospital de Niños Zona Norte - Rosario</option>
+<option value=41>Hospital de Rehabilitación Dr. Vera Candioti - Santa Fe</option>
+<option value=144>Hospital de San Javier Dr. Guillermo Rawson</option>
+<option value=58>Hospital de Vera</option>
+<option value=42>Hospital del Centenario - Rosario</option>
+<option value=122>Hospital Dr. Alejandro Gutiérrez - Venado Tuerto</option>
+<option value=36>Hospital Escuela Eva Perón - G.Baigorria</option>
+<option value=143>Hospital Especializado Oncología José Bernardo Iturraspe</option>
+<option value=146>Hospital General San Martín de Firmat</option>
+<option value=39>Hospital Geriátrico - Rosario</option>
+<option value=31>Hospital Iturraspe - Santa Fe</option>
+<option value=30>Hospital José María Cullen - Santa Fe</option>
+<option value=135>Hospital Julio César Villanueva - San Cristóbal</option>
+<option value=32>Hospital Protomédico Dr. Manuel Rodríguez - Santa Fe</option>
+<option value=38>Hospital Provincial - Rosario</option>
+<option value=45>Hospital Provincial San Carlos - Casilda</option>
+<option value=33>Hospital Psiquiátrico Mira y López - Santa Fe</option>
+<option value=44>Hospital San José - Cañada de Gómez</option>
+<option value=34>Hospital Sayago - Santa Fe</option>
+<option value=16>Instituto Autárquico Provincial de Industrias Penitenciarias</option>
+<option value=22>Instituto Autárquico Provincial de Obra Social</option>
+<option value=115>Laboratorio Industrial Farmacéutico S.E</option>
+<option value=46>Laboratorio Productor de Fármacos Medicinales S.E.</option>
+<option value=147001>LEY 12969 BOMBEROS</option>
+<option value=100>Ministerio de Aguas Servicios Públicos y Medio Ambiente</option>
+<option value=133>Ministerio de Ambiente y Cambio Climático</option>
+<option value=54>Ministerio de Asuntos Hídricos</option>
+<option value=118>Ministerio de Ciencia, Tecnología e Innovación Productiva</option>
+<option value=132>Ministerio de Cultura</option>
+<option value=149>Ministerio de Desarrollo Productivo</option>
+<option value=95>Ministerio de Desarrollo Social</option>
+<option value=97>Ministerio de Economía</option>
+<option value=5>Ministerio de Educación</option>
+<option value=127>Ministerio de Gestión Pública</option>
+<option value=147>Ministerio de Gobierno e Innovación Pública</option>
+<option value=96>Ministerio de Gobierno y Reforma del Estado</option>
+<option value=2>Ministerio de Gobierno, Justicia y Culto</option>
+<option value=137>Ministerio de Gobierno, Justicia y Derechos Humanos</option>
+<option value=128>Ministerio de Gobierno, Justicia, Derechos Humanos y Diversidad</option>
+<option value=3>Ministerio de Hacienda y Finanzas</option>
+<option value=150>Ministerio de Igualdad y Desarrollo Humano</option>
+<option value=136>Ministerio de Igualdad, Género y Diversidad</option>
+<option value=116>Ministerio de Infraestructura y Transporte</option>
+<option value=129>Ministerio de Infraestructura, Servicios Públicos y Hábitat</option>
+<option value=101>Ministerio de Innovación y Cultura</option>
+<option value=93>Ministerio de Justicia y Derechos Humanos</option>
+<option value=151>Ministerio de Justicia y Seguridad</option>
+<option value=8>Ministerio de la Producción</option>
+<option value=119>Ministerio de Medio Ambiente</option>
+<option value=148>Ministerio de Obras Públicas</option>
+<option value=117>Ministerio de Obras Públicas (hasta 2019)</option>
+<option value=7>Ministerio de Obras, Servicios Públicos y Vivienda</option>
+<option value=130>Ministerio de Producción, Ciencia y Tecnología</option>
+<option value=6>Ministerio de Salud</option>
+<option value=94>Ministerio de Seguridad</option>
+<option value=98>Ministerio de Trabajo y Seguridad Social</option>
+<option value=131>Ministerio de Trabajo, Empleo y Seguridad Social</option>
+<option value=99>Ministerio Obras Públicas y Vivienda</option>
+<option value=113>Ministerio Público de la Acusación</option>
+<option value=1>Poder Ejecutivo - Gobernación</option>
+<option value=17>Poder Judicial de la Provincia</option>
+<option value=51>Programa Materno Infantil (PROMIN)</option>
+<option value=120>Radio y Televisión Santafesina Sociedad del Estado</option>
+<option value=147003>REGISTRO CIVIL</option>
+<option value=82>SAMCO Carcarañá Dr. Carlos Goytia </option>
+<option value=74>SAMCO Esperanza Dr. Daniel Alonso Criado </option>
+<option value=73>SAMCO Gálvez Dr. Alfredo Baetti</option>
+<option value=81>SAMCO Gobernador Gálvez Dr. Anselmo P. Gamen </option>
+<option value=76>SAMCO Las Rosas </option>
+<option value=69>SAMCO Rafaela Dr. Jaime Ferre </option>
+<option value=78>SAMCO Rufino</option>
+<option value=70>SAMCO San Cristóbal Julio César Villanueva</option>
+<option value=71>SAMCO San Javier Dr. G. Rawson </option>
+<option value=72>SAMCO San Jorge </option>
+<option value=79>SAMCO San Lorenzo Granaderos a caballo </option>
+<option value=75>SAMCO Tostado </option>
+<option value=77>SAMCO Venado Tuerto Dr. Alejandro Gutiérrez </option>
+<option value=80>SAMCO Villa Constitución Dr. Juan Esteban Milich </option>
+<option value=68>SAMCO Villa Ocampo</option>
+<option value=84>SAMCO ZONA SALUD I</option>
+<option value=85>SAMCO ZONA SALUD II</option>
+<option value=86>SAMCO ZONA SALUD III</option>
+<option value=87>SAMCO ZONA SALUD IV</option>
+<option value=92>SAMCO ZONA SALUD IX</option>
+<option value=88>SAMCO ZONA SALUD V</option>
+<option value=89>SAMCO ZONA SALUD VI</option>
+<option value=90>SAMCO ZONA SALUD VII</option>
+<option value=91>SAMCO ZONA SALUD VIII</option>
+<option value=124>Santa Fe Gas y Energías Renovables SAPEM</option>
+<option value=102>Secretaría de Estado de Ciencia, Tecnología e Innovación</option>
+<option value=61>Secretaría de Estado de Derechos Humanos</option>
+<option value=134>Secretaría de Estado de Igualdad de Género</option>
+<option value=112>Secretaría de Estado de la Energía</option>
+<option value=63>Secretaría de Estado de Medio Ambiente y Des. Sustentable</option>
+<option value=15>Secretaría de Estado de Promoción Comunitaria</option>
+<option value=13>Secretaría de Estado de Trabajo y Seguridad Social</option>
+<option value=111>Secretaría de Estado del Hábitat</option>
+<option value=19>Servicio de Catastro e Información Territorial</option>
+<option value=148003>Servicio Prov. de Agua Potable y Saneamiento Rural SPAR (MOP)</option>
+<option value=47>Servicio Provincial de Agua Potable y Saneamiento Rural (SPAR)</option>
+<option value=114>Servicio Público de la Defensa Penal</option>
+<option value=103>Sindicatura General de la Provincia</option>
+<option value=62>Tesorería General de la Provincia</option>
+<option value=9>Tribunal de Cuentas de la Provincia</option>
+<option value=110>Túnel Subfluvial</option>
+<option value=66>UEP (Programa de Saneamiento de las Pcias. Argentinas) (HACIENDA)</option>
+<option value=145>Unidad Ejecutora Biprovincial Acueducto Interprovincial SFE-CBA</option>
+<option value=152>Unidad Ejecutora de Infraestructura</option>
+<option value=60>Unidad Ejecutora de Recup de la Emergencia Hídrica y Pluvial</option>
+</select><SCRIPT>document.form1.jurisdiccion.selectedIndex = 87;</SCRIPT><SCRIPT>document.form1.jurisdiccion.options[document.form1.jurisdiccion.selectedIndex].selected;</SCRIPT>      </select></td>
+<td width="8%" >&nbsp;</td>	  
+</tr>
+<tr>
+<td width="2%"></td>
+<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fecha Recepción:</td>
+<td colspan="2" width="78%">
+  		<input name="dia_ini" size="2" maxlength="2" value="01">
+      	<SELECT name="mes_ini">
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form1.elements["mes_ini"].selectedIndex = ((08) - 1);
+		  document.form1.elements["mes_ini"].options[document.form1.elements["mes_ini"].selectedIndex].selected;
+		</script>
+  		<input name="anio_ini" size="4" maxlength="4" value="2025">&nbsp;&nbsp;al&nbsp;&nbsp;
+		<input name="dia_fin" size="2" maxlength="2" value="20">
+      	<SELECT class="seleccion" name="mes_fin">
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form1.elements["mes_fin"].selectedIndex = ((08) - 1);
+		  document.form1.elements["mes_fin"].options[document.form1.elements["mes_fin"].selectedIndex].selected;
+		</script>
+  		<input name="anio_fin" size="4" maxlength="4" value="2025">
+	</td>	
+</tr>
+<tr>
+<td width="2%"></td>
+<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Buscar:</td>
+<td width="70%"><input class="datos" name="buscar" size="50" value="" >
+	    </td>	
+<td width="8%" >&nbsp;</td>	  
+</tr>
+<tr>
+<td colspan="4" align="center">
+
+		&nbsp;&nbsp;&nbsp;&nbsp;<img src="imagenes/search.gif">
+		<input class="boton" type="submit" name="ver" value="Consultar" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'">
+		
+</td>
+</tr>
+<tr><td>&nbsp;</td></tr>
+<tr BGCOLOR="#8FCBCA">
+	<td colspan="4">Decisorios encontrados</td>
+	<td>&nbsp;</td>
+	<td>&nbsp;</td>
+</tr>	
+</form>
+</table>
+</div>
+
+
+<table align="center" border="0" width="100%" height="15%">
+ <tr>
+    <td style="border-bottom: 2px dashed  #CCCCCC" align="left" valign="top" colspan="4">&nbsp;</td>
+ </tr>
+<tr>
+	<td colspan="4" align="center">
+	<form name="form2">
+		<img src="imagenes/home2.gif" width='25' height='25' align='absmiddle' border='0' alt='Menu Principal'>
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+		<input class="boton" type="submit" name="menuppal" value="Menu Principal" onClick="Anterior ()" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'">
+	</form>
+	</td>
+</tr>
+</table>
+
+<table width="95%" border="0" cellspacing="0" cellpadding="0" bordercolorlight="#000000" bordercolordark="#FFFFFF" bordercolor="#000000">
+<tr>
+	<td width="25%">&nbsp;</td>
+			<td colspan="2"></td>
+		<td align="center" width="15%"></td>
+</tr>
+</table>
+</html>

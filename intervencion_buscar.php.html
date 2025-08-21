@@ -1,0 +1,208 @@
+﻿<!---------------------------------------------------------------------------------->
+<!-- Declaracion de la pagina de estilos utilizada 								-->
+<link href="css/decisorios-1.css" media="screen" rel="stylesheet" type="text/css" />
+<!---------------------------------------------------------------------------------->
+<script>
+function Principal () 
+{
+	document.form1.action="menu_principal.php";
+	document.form1.submit ();
+	return true;
+}
+
+function ventana () 
+{	
+	window.open('','ventana','top=0,left=0,width=1200,height=815,scrollbars=YES');
+}
+
+function expte_tcp () 
+{	
+	window.open('','expte_tcp','top=250,left=270,width=270,height=100,scrollbars=YES,resize=YES');
+}
+</script>
+
+		
+<div align=center>
+<font face="verdana" size="-1" color="#006699">
+<strong>Busqueda de Decisorios a Intervenir</strong>
+</font>
+<hr noshade color=#819CBE>
+<table width="100%" border="0" cellspacing="0" cellpadding="1" bgcolor="#EFF7FF">
+	<FORM NAME="form1" METHOD="POST" action="intervencion_buscar.php">
+	<tr BGCOLOR="#8FCBCA">
+		<td colspan="8"><hr color="#EFF7FF" ></td>
+		
+	</tr>	
+	<tr>
+		<td width="2%"></td>
+		<td colspan="7">Para la consulta se podrá seleccionar por sector y tipo de decisorio,
+            se podrá optar por un tema y se debera seleccionar por monto o por
+			fecha de emisión. 
+		</td>
+	</tr>
+	<tr>
+		<td width="2%"></td>
+		<td colspan="7">&nbsp;</td>  
+	</tr>
+	<tr>
+	<!--	Principio del Formulario	-->
+		<td width="2%"></td>
+		<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jurisdiccion:</td>
+		<td colspan="6" width="70%">
+			<input TYPE="hidden" name="p_empleado" size="4" value="184">
+			<input TYPE="hidden" name="p_jurisdiccion" size="4" value="24">
+			<input TYPE="hidden" name="p_oficina" size="4" value="24">						
+			<input TYPE="hidden" name="pasada" size="3" value="1">
+			<input TYPE="TEXT" name="p_nomjur" readonly size="50" value="Empresa Provincial de la Energía (EPE)">
+			<input TYPE="hidden" name="pagina" size="3" value="1">
+		</td>
+	</tr>
+	<tr>
+		<td width="2%"></td>
+		<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sector:</td>
+		<td colspan="6">
+			<select class="seleccion" name="cmbsector" width="500px" >
+			<option value=402>Area Abastecimiento (EPE - Rosario)</option>
+<option value=269>Area Abastecimiento (EPE - SFE)</option>
+<option value=404>Area Contaduría (EPE - Rosario)</option>
+<option value=173>Area Contaduria (EPE Santa Fe)</option>
+<option value=829>Área de Relaciones Laborales</option>
+<option value=172>Area Finanzas (EPE Santa Fe)</option>
+<option value=783>Area Gestion Operativa de Recuersos Humanos</option>
+<option value=403>Area Logistica (EPE - Rosario)</option>
+<option value=167>Area Logistica (EPE - SFE)</option>
+<option value=830>Área Medio Ambiente, Seguridad y Salud Ocupacional</option>
+<option value=487>Area Obras (EPE - SFE)</option>
+<option value=164>Area Proyectos (Ex Ingenieria) (EPE Santa Fe)</option>
+<option value=271>Directorio</option>
+<option value=174>Ejecutivo  (EPE - SFE)</option>
+<option value=168>Gerencia Comercial (EPE Santa Fe)</option>
+<option value=175>Gerencia de Administración (EPE Santa Fe)</option>
+<option value=421>Gerencia de Asuntos Jurídicos (EPE Santa Fe)</option>
+<option value=169>Gerencia de Desarrollo (EPE Santa Fe)</option>
+<option value=330>Gerencia de Desarrollo Tecnológico  (EPE - SFE)</option>
+<option value=432>Gerencia de Explotación</option>
+<option value=329>Gerencia de Infraestructura (EPE - SFE)</option>
+<option value=170>Gerencia de Recursos Humanos (EPE Santa Fe)</option>
+<option value=771>Gerencia Ejecutiva de Desarrollo Organizacional</option>
+<option value=785>Gerencia Ejecutiva de Desarrollo Organizacional y Capital Humano</option>
+<option value=770>Gerencia Ejecutiva de Gestion Tecnica</option>
+<option value=171>Gerencia Gral. (EPE Santa Fe)</option>
+<option value=784>Gestion Operativa de Recursos Humanos y Relaciones Laborales</option>
+<option value=166>Interventor  (EPE - SFE)</option>
+<option value=273>Presidente del Directorio  (EPE - SFE)</option>
+<option value=165>Unidad Cooperativas y Electrificación Rural (EPE Santa Fe)</option>
+<option value=0> </option>
+</select><SCRIPT>document.form1.cmbsector.selectedIndex = 30;</SCRIPT><SCRIPT>document.form1.cmbsector.options[document.form1.cmbsector.selectedIndex].selected;</SCRIPT>	</td>
+	</tr>
+	<tr>
+		<td width="2%"></td>
+		<td width="20%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tipo Decisorio:</td>
+		<td colspan="6">
+			<select class="seleccion" name="cmbtipodec" width="500px">
+			<option value=7>Acta</option>
+<option value=3>Actos</option>
+<option value=6>Decisiones</option>
+<option value=4>Decreto</option>
+<option value=2>Disposicion</option>
+<option value=5>Ordenes</option>
+<option value=1>Resolucion</option>
+<option value=0> </option>
+</select><SCRIPT>document.form1.cmbtipodec.selectedIndex = 7;</SCRIPT><SCRIPT>document.form1.cmbtipodec.options[document.form1.cmbtipodec.selectedIndex].selected;</SCRIPT>	</td>
+	</tr>
+	<tr>
+		<td width="2%"></td>
+		<td width="20%">
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Identificador:				
+		</td>
+		<td width="70%" colspan="6">
+			<input name="txtidentificador" size="6" maxlength="5" value="">
+			<input name="chktodos" type="checkbox" checked>Todos
+		</td> 
+	</tr>
+	<tr>
+		<td width="2%"></td>
+		<td width="20%">
+		&nbsp;&nbsp;&nbsp;&nbsp;
+		<INPUT type="radio" name="opctipo" value="0" checked>&nbsp;Ninguno:
+		</td>
+		<td width="70%" colspan="6">
+		<div align=left>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Desde
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hasta
+		</div>
+		</td>
+	</tr>
+	<tr>
+		<td width="2%"></td>
+		<td width="20%">
+		&nbsp;&nbsp;&nbsp;&nbsp;
+			<INPUT type="radio" name="opctipo" value="1" >&nbsp;Numero Dec.:
+		</td>
+		<td width="70%" colspan="6">
+			<input name="txtnrodesde" size="8" maxlength="6" value="">
+			&nbsp;/&nbsp;
+			<input size="4%" maxlength="4" name="txtaniodesde" value="">
+			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+			<input name="txtnrohasta" size="8" maxlength="6" value="">
+			&nbsp;/&nbsp;
+			<input size="4%" maxlength="4" name="txtaniohasta" value="">
+		</td>  
+	</tr>
+	<tr>
+		<td width="2%"></td>
+		<td width="20%">
+			&nbsp;&nbsp;&nbsp;&nbsp;
+			<INPUT type="radio" name="opctipo" value="2" >&nbsp;Fec. Emision:
+		</td>
+		<td width="70%" colspan="6">
+			<input name="txtfecdesdee" size="21 maxlength="10" value="">
+			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+			<input name="txtfechastae" size="21 maxlength="10" value="">
+		</td>
+	</tr>
+	<tr>
+		<td width="2%"></td>
+		<td colspan="7">&nbsp;</td>  
+	</tr>
+	<tr>
+		<td width="2%"></td>
+		<td colspan="7">
+		<div align="center"> 
+		<img src="imagenes/search.gif"> 
+		<input type="submit" name="Boton" value="Buscar" class="boton" 
+		   onMouseOver="this.style.backgroundColor='#FFCC99'" 
+		   onMouseOut="this.style.backgroundColor='#8FCBCA'">
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	
+		<img src="imagenes/home2.gif" width='22' height='22' align='absmiddle' border='0' alt='Menu Principal'> 
+		<input type="button" name="menuppal" value="Menu Principal" class="boton" onClick="Principal ()" 
+		   onMouseOver="this.style.backgroundColor='#FFCC99'" 
+		   onMouseOut="this.style.backgroundColor='#8FCBCA'">
+		</div>
+		</td>
+	</tr>
+<tr>
+	<td width="2%"></td>
+	<td colspan="7">&nbsp;</td>
+</tr>
+<tr BGCOLOR="#8FCBCA">
+	<td colspan="4"></td>
+	<TD></TD>
+		<TD></TD>
+</tr>	
+<tr BGCOLOR="#8FCBCA">
+	<td colspan="8"><hr color="#EFF7FF" ></td>
+</tr>	
+</table>
+</FORM>
+
+<TABLE WIDTH=100% BORDER=0 CELLPADDING=1 CELLSPACING=0 bgcolor="#EFF7FF"> 
+	
+</BODY>
+</HTML>
+</div>
+
+ 

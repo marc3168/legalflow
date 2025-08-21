@@ -1,0 +1,290 @@
+﻿<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html;">
+<script src="js/jquery-3.4.1.js"></script>
+
+<SCRIPT LANGUAGE="JavaScript">
+function abrir()
+{
+		window.open('','respuesta','top=0,left=100,width=1200,height=600,scrollbars=YES,resize=YES');
+}
+
+function abrir_archivo_respuesta()
+{
+		window.open('','archivo_respuesta','top=0,left=100,width=1200,height=600,scrollbars=YES,resize=YES');
+}
+
+function nueva_ventana()
+{
+  // se crea la ventana
+window.open("", "aviso", "width=1000, height=650, top=0, left=0, scrollbars=yes, resizable=1");
+}
+
+function obtener_pdf_expediente_tcp_f(id_dec)
+{	
+	ancho=screen.availWidth;
+	alto=screen.availHeight;
+	var top = (alto-50)/2;
+	var izquierda = (ancho-100)/2;
+
+	ab = window.open('crear_pdf_expediente_tcp.php?id_decisorio='+id_dec+'','aviso_pdf_dec','width=0,height=0, top='+alto+',left='+ancho+'');
+	ab.blur();
+
+	
+}
+
+</script>
+
+<div align="center">
+	<font face="verdana" size="-1" color="#006699">
+		<strong>Listado de Intervenciones por Decisorio</strong></font>
+<hr noshade color=#819CBE>
+
+<link href="css/decisorios-1.css" media="screen" rel="stylesheet" type="text/css" />
+
+<TABLE WIDTH=100% BORDER=0 CELLPADDING=1 CELLSPACING=0 bgcolor="#EFF7FF">
+<FORM NAME="dec1" METHOD="post" action="intervencion_alta.php">	
+<THEAD>
+<TR BGCOLOR="#8FCBCA">
+	<td colspan="7"><hr color="#EFF7FF" ></td>
+</TR>
+</THEAD>
+<TR>
+	<TD COLSPAN="7">&nbsp;</TD>
+</TR>
+<TR>
+	<TD>&nbsp;</TD>
+	<TD><P ALIGN=LEFT><FONT COLOR="#2323dc">Jurisdicción:</FONT></P></TD>
+	<TD COLSPAN="5">
+		<P ALIGN=LEFT>
+		<INPUT TYPE="text" NAME="txtjurisdiccion" size="87" VALUE="Empresa Provincial de la Energía (EPE)"> 
+		<INPUT TYPE="hidden" NAME="p_nomjur" VALUE="Empresa Provincial de la Energía (EPE)" readonly> 
+   		<INPUT TYPE="hidden" NAME="p_jurisdiccion" VALUE="24"> 
+		<INPUT TYPE="hidden" NAME="p_oficina" VALUE="24"> 
+   		<INPUT TYPE="hidden" NAME="p_empleado" VALUE="184"> 
+   		<INPUT TYPE="hidden" NAME="txtiddec" VALUE="1826681"> 
+		</P>
+	</TD>
+</TR>
+<TR>
+	<TD>&nbsp;</TD>
+	<TD><P ALIGN=LEFT><FONT COLOR="#2323dc">Sector:</FONT></P></TD>
+	<TD COLSPAN="5">
+		<P ALIGN=LEFT>
+   		<INPUT TYPE="TEXT" NAME="txtsector" size="87" VALUE="Directorio" readonly></P>
+	</TD>
+</TR>
+<TR>
+	<TD>&nbsp;</TD>
+	<TD width="15%">
+		<P ALIGN=LEFT><FONT COLOR="#2323dc">Tipo Decisorio: </FONT></P>
+	</TD>
+	<TD width="15%">
+		<P ALIGN=LEFT>
+	   <INPUT TYPE=TEXT NAME="txtnomtipodec" value="Resolucion" SIZE=10 readonly></p>
+	</TD>
+	<TD width="10%">
+		<P><FONT COLOR="#2323dc">Fec. Emisión: </FONT></P>
+	</TD>
+	<td width="10%"><INPUT TYPE=TEXT NAME="txtfemision" value="11/07/2025" SIZE=10 readonly></td>
+	<TD>
+		<P ALIGN=LEFT><FONT COLOR="#2323dc">Importe:
+	</TD>
+	<TD>
+	   	<INPUT TYPE=TEXT NAME="txtimporte" VALUE="0.00" SIZE=10 readonly> </FONT></p>
+	</TD>
+</TR>
+<TR>
+	<TD>&nbsp;</TD>
+	<TD>
+		<P><FONT COLOR="#2323dc">Nro. Decisorio: </FONT></P>
+	</TD>
+	<TD>
+		<P ALIGN=LEFT>
+		<INPUT TYPE=TEXT NAME="txtnrodec" VALUE="606" SIZE=10 readonly></p>
+	</TD>
+	<TD>
+		<FONT COLOR="#2323dc">Gestión: 
+	</TD>
+	<TD>
+	   	<INPUT TYPE=TEXT NAME="txtgestion" VALUE="0" SIZE=10 readonly> </FONT>
+	</TD>
+	<TD WIDTH="10%">
+	<FONT COLOR="#2323dc">Identificador: </FONT>
+	</TD>
+	<TD>
+	   <INPUT TYPE=TEXT NAME="txtidentificador" value="" SIZE=10 readonly></FONT>
+	</TD>
+</TR>
+<TR>
+	<TD>&nbsp;</TD>
+	<TD colspan="6"><P ALIGN=LEFT><FONT COLOR="#2323dc">Comunicado con Antecedentes: </FONT>
+		 <img style="vertical-align: middle;" src="imagenes/check_no.gif"> 		</P>
+	</TD>
+	<!--
+	<TD>
+		<P ALIGN=LEFT><FONT COLOR="#2323dc">Dígito Control: </FONT>
+	</TD>
+	<TD>
+		<P ALIGN=LEFT>
+		 <img src="imagenes/check_no.gif"> 	</TD>
+	-->
+</TR>
+
+<tr><td colspan="7">&nbsp;</td></tr>
+
+		<tr>
+			<td>&nbsp;</td>
+			<td colspan="6">
+				<img src="imagenes/pdf.png" align="top">
+				<a id="link_archivo"  href="decisorios-digital/2025/Empresa Provincial de la Energia (EPE)/S271-Resolucion-0-606-2025.pdf" target="_black">Decisorio DIGITAL - 04/08/2025</a>
+			</td>
+		</tr>
+		
+		
+<TR>
+	<TD COLSPAN="7">
+	<hr noshade color="#8FCBCA" size="2">
+	</TD>
+</TR>
+<TR>
+
+	<TD COLSPAN="7" align="center">
+	<div width="30%" style="display: inline;margin-right: 200px;">
+		<INPUT TYPE="submit" NAME="nueva" VALUE="Nueva" class="boton" 
+			style="width: 100px; height: 23px" onMouseOver="this.style.backgroundColor='#FFCC99'" 
+			onMouseOut="this.style.backgroundColor='#8FCBCA'">
+		</FORM>
+	</div>
+
+
+		<INPUT readonly style='text-align: center; border: 2px solid #808080; background-color: #ffffcc; font-size:10pt' TYPE=text NAME=comentario value=' [ Plazo General: 16/09/2025 ] ' SIZE=30> 	<div width="30%" style="display: inline;margin-left: 200px;">
+	<form name=plazos action="plazos.php" METHOD="POST" style="display: inline;">
+				<INPUT TYPE=SUBMIT NAME="plazo" VALUE="Plazos" class="boton" style="width: 100px; height: 23px"
+				onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'">
+				<INPUT TYPE="hidden" NAME="p_nomjur" SIZE=72 VALUE="Empresa Provincial de la Energía (EPE)"> 
+				<INPUT TYPE="hidden" NAME="p_jurisdiccion" SIZE=2 VALUE="24"> 
+				<INPUT TYPE="hidden" NAME="p_oficina" SIZE=2 VALUE="24"> 
+				<INPUT TYPE="hidden" NAME="p_empleado" SIZE=2 VALUE="184"> 
+				<INPUT TYPE="hidden" NAME="txtiddec" VALUE="1826681"> 
+	</form>
+	</div>
+	</TD>
+</TR>
+
+<TR>
+	<TD COLSPAN="7">&nbsp;</TD>
+</TR>
+</TABLE>
+
+	
+<!-- Tabla del listado de Intervenciones encontradas -->
+<TABLE WIDTH=100% BORDER=0 CELLPADDING=1 CELLSPACING=0 bgcolor="#EFF7FF">
+<THEAD>
+	<tr BGCOLOR="#8FCBCA">
+		<td colspan="11"><hr color="#EFF7FF" ></td>
+	</TR>
+</THEAD>
+	<TR>
+		<TD width="23%" ><P ALIGN=CENTER>Oficina</P></TD>
+		<TD width="10%" ><P ALIGN=CENTER>Recepción</P></TD>
+		<TD width="10%" ><P ALIGN=CENTER>Salida</P></TD>
+		<TD width="5%" ><P ALIGN=CENTER>Interv.</P></TD>
+		<TD width="10%" ><P ALIGN=CENTER>Pedido</P></TD>
+		<TD width="10%" ><P ALIGN=CENTER>Respuesta</P></TD>
+		<TD colspan="4" width="20%"><P ALIGN=CENTER>Acciones</P></TD>
+		<TD><P ALIGN=CENTER>Informe&nbsp;</P></TD>
+	</TR>
+	<TR>
+		<TD COLSPAN=11><hr noshade color=#8FCBCA></TD>
+	</TR>
+				<TR>
+			<TD><input type="text" name="txtoficina" size="35" readonly value="DF. EPE"></TD>
+			<TD><input type="text" name="txtfecharec" size="12" readonly value="04/08/2025"></TD>
+			<TD><input type="text" name="txtfechasal" size="12" readonly value=""></TD>
+			<TD><input type="text" name="txtcodinterv" size="3" readonly value="II"></TD>
+			<TD><input type="text" name="txtfpedantec" size="12" readonly value=""></TD>
+			<TD><input type="text" name="txtfresantec" size="12" readonly value=""></TD>
+								<form name="form1" METHOD="GET" action="intervencion_alta.php">						
+						<td width="5%">
+						   <input type="submit" name="editar" value="Editar" class="boton" 
+							style="width: 60px; height: 23px"
+							onMouseOver="this.style.backgroundColor='#FFCC99'" 
+							onMouseOut="this.style.backgroundColor='#8FCBCA'">
+						</td>
+						<td width="5%">	
+						   <input type="submit" name="eliminar" value="Eliminar" class="boton" 
+							style="width: 60px; height: 23px" 
+							onMouseOver="this.style.backgroundColor='#FFCC99'" 
+							onMouseOut="this.style.backgroundColor='#8FCBCA'">
+						</td>
+						<td width="5%">
+						   <input type="submit" name="consultar" value="Consultar" class="boton" 
+								style="width: 65px; height: 23px"
+								onMouseOver="this.style.backgroundColor='#FFCC99'" 
+								onMouseOut="this.style.backgroundColor='#8FCBCA'">
+						
+							<INPUT TYPE="hidden" NAME="p_nomjur" VALUE="Empresa Provincial de la Energía (EPE)"> 
+							<INPUT TYPE="hidden" NAME="p_jurisdiccion" VALUE="24"> 
+							<INPUT TYPE="hidden" NAME="p_oficina" VALUE="24"> 
+							<INPUT TYPE="hidden" NAME="p_empleado" VALUE="184"> 
+							<INPUT TYPE="hidden" NAME="txtiddec" VALUE="1826681"> 
+							<INPUT TYPE="hidden" NAME="txtidint" VALUE="1997656"> 
+						</td>
+					</form>
+											<td align="center" width="5%">-</td>
+						
+						<td align="center">
+						-						</td>
+							
+									</TR>
+				
+	<TR>
+		<TD COLSPAN=11><P><hr noshade color=#8FCBCA></P></TD>
+	</TR>
+	<TR>
+		<TD COLSPAN=11>&nbsp;</TD>
+	</TR>
+
+	
+		
+</TABLE>
+
+<TABLE WIDTH=100% BORDER=0 CELLPADDING=1 CELLSPACING=0 bgcolor="#EFF7FF">
+	<TR>
+		<td>&nbsp;</td>
+			<form name=f2 action="intervencion_buscar.php" METHOD="POST">
+			<td colspan="2">
+				<div align="center">
+					<INPUT TYPE=SUBMIT NAME="Boton" VALUE="Volver" class="boton" style="width: 100px; height: 23px"
+					onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'" onClick="window.close()">
+					<INPUT TYPE="hidden" NAME="p_nomjur" SIZE=72 VALUE="Empresa Provincial de la Energía (EPE)"> 
+					<INPUT TYPE="hidden" NAME="p_jurisdiccion" SIZE=2 VALUE="24"> 
+					<INPUT TYPE="hidden" NAME="p_oficina" SIZE=2 VALUE="24"> 
+					<INPUT TYPE="hidden" NAME="p_empleado" SIZE=2 VALUE="184"> 
+				</div>
+			</td>
+			</form>
+		
+			<form NAME="Volver" METHOD="POST" action="menu_principal.php">
+			<td COLSPAN="2">
+				<div align="center">
+				   <input type="submit" name="Boton" value="Principal" class="boton" style="width: 100px; height: 23px" 
+				   onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'">
+				</div>
+				<INPUT TYPE="hidden" NAME="p_nomjur" SIZE=72 VALUE="Empresa Provincial de la Energía (EPE)"> 
+				<INPUT TYPE="hidden" NAME="p_jurisdiccion" SIZE=2 VALUE="24"> 
+				<INPUT TYPE="hidden" NAME="p_oficina" SIZE=2 VALUE="24"> 
+				<INPUT TYPE="hidden" NAME="p_empleado" SIZE=2 VALUE="184"> 
+			</td>
+			</form>
+		<td>&nbsp;</td>
+	</TR>
+	<TR>
+		<td colspan="6">&nbsp;</td>
+	</TR>
+
+	<TR BGCOLOR="#8FCBCA">
+		<td colspan="6"><hr color="#EFF7FF"></td>
+	</TR>
+</TABLE>

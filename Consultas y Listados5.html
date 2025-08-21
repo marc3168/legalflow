@@ -1,0 +1,168 @@
+﻿<html>
+<head>
+<title>Consultas y Listados</title>
+<meta http-equiv="Content-Type" content="text/html;">
+<!----------------------------------------------------------------->
+<!-- Declaracion de la pagina de estilos utilizada -->
+<link href="css/decisorios-1.css" media="screen" rel="stylesheet" type="text/css">
+<link href="css/estilos.css" rel="stylesheet" type="text/css" media="print"> 
+<!----------------------------------------------------------------->
+<SCRIPT LANGUAGE="JavaScript">
+function Anterior () 
+{
+  	document.form2.action="menu_principal.php"
+	document.form2.submit ()
+	return true
+}
+
+function Carga(valor, formulario){ 
+var febrero;
+
+if ( 0 == 0 ) {
+	febrero = 29; }
+else { febrero = 28; }
+
+  if (valor==01) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==02) { 
+   eval("document."+formulario+".elements['dia_fin'].value = febrero;"); }
+  if (valor==03) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==04) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==05) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==06) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==07) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==08) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==09) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==10) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+  if (valor==11) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 30;"); }
+  if (valor==12) { 
+   eval("document."+formulario+".elements['dia_fin'].value = 31;"); }
+
+  eval("document."+formulario+".elements['mes_fin'].selectedIndex = valor - 1;");
+ // eval("document."+formulario+".elements['mes_fin'].options[document."+formulario+".elements['mes_fin'].selectedIndex].selected;";
+
+} 
+</script>
+</head>
+<body bgcolor="#F0F0F0">
+
+<div align="center">
+<font face="verdana" size="-1" color="#006699"><strong>Consulta Resumen General de todas las delegaciones por Fecha de Recepción</strong></font>
+</div>
+<hr noshade color=#819CBE>
+
+<!--------------------------------------------------------------------------------------->
+<div align="center">
+<table align="center" width="90%" border="0" cellspacing="0" cellpadding="0" bgcolor="#EFF7FF">
+<tr BGCOLOR="#8FCBCA">
+	<td colspan="4"><hr color="#EFF7FF" ></td>
+</tr>	
+<tr>
+<td colspan="4" align="center">Seleccione la <b>fecha de recepción</b> desde-hasta y presione el botón Consultar 
+para obtener los resultados agrupados por Delegación.</td>
+</tr>
+<tr>
+<td colspan="4">&nbsp;</td>
+</tr>
+<tr>
+<form name="form1" method="POST" action="listado_menu_general.php">
+<tr align="center">
+		<td colspan="4">
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+		Desde:&nbsp;&nbsp;
+  		<input name="dia_ini" size="2" maxlength="2" value="01" >
+      	<SELECT name="mes_ini">
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form1.elements["mes_ini"].selectedIndex = ((08) - 1);
+		  document.form1.elements["mes_ini"].options[document.form1.elements["mes_ini"].selectedIndex].selected;
+		</script>
+  		<input name="anio_ini" size="4" maxlength="4" value="2025" >&nbsp;&nbsp;al&nbsp;&nbsp;
+		<input name="dia_fin" size="2" maxlength="2" value="20" >
+      	<SELECT class="seleccion" name="mes_fin" >
+        <option value="01">Enero</option>
+        <option value="02">Febrero</option>
+		<option value="03">Marzo</option>
+		<option value="04">Abril</option>
+		<option value="05">Mayo</option>
+		<option value="06">Junio</option>
+		<option value="07">Julio</option>
+		<option value="08">Agosto</option>
+		<option value="09">Septiembre</option>
+		<option value="10">Octubre</option>
+		<option value="11">Noviembre</option>
+		<option value="12">Diciembre</option>
+        </select>
+		<script>
+		  document.form1.elements["mes_fin"].selectedIndex = ((08) - 1);
+		  document.form1.elements["mes_fin"].options[document.form1.elements["mes_fin"].selectedIndex].selected;
+		</script>
+  		<input name="anio_fin" size="4" maxlength="4" value="2025" >
+</td>
+</tr>
+
+<tr>
+<td colspan="4">&nbsp;</td>
+</tr>
+
+<tr><td colspan="4" align="center">
+		<img src="imagenes/search.gif">
+		<input type="hidden" name="opcion" value="opcion1"> 
+		<input class="boton" type="submit" name="listado1" value="Resultados" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'">
+</td></tr>
+<tr>
+<td colspan="4">&nbsp;</td>
+</tr>
+
+<tr BGCOLOR="#8FCBCA">
+	 <td colspan="4"></td>
+	 <TD></TD><TD></TD>
+</tr>	
+</table>
+</form>
+</div>
+
+<! -- Botones de comando disponibles -->
+<table align="center" border="0" width="90%" height="15%">
+ <tr>
+    <td style="border-bottom: 2px dashed  #CCCCCC" align="left" valign="top" colspan="4">&nbsp;</td>
+ </tr>
+<tr>
+	<td colspan="4" align="center">
+	<form name="form2">
+		<img src="imagenes/home2.gif" width='25' height='25' align='absmiddle' border='0' alt='Menu Principal'>
+		<input type="hidden" name="p_jurisdiccion" value="24">
+		<input type="hidden" name="p_nomjur" value="Empresa Provincial de la Energía (EPE)">		
+		<input type="hidden" name="p_empleado" value="184">
+		<input type="hidden" name="p_oficina" value="24">
+		<input class="boton" type="submit" name="menuppal" value="Menu Principal" onClick="Anterior ()" onMouseOver="this.style.backgroundColor='#FFCC99'" onMouseOut="this.style.backgroundColor='#8FCBCA'"o"];">
+	</form>
+	</td>
+</tr>
+</table>
+</body>
+</html>
